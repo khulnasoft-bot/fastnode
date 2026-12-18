@@ -1,30 +1,30 @@
 import type { PresetOptions } from "../../presets/index.ts";
-import type { NitroCoreOptions } from "./core.ts";
-import type { NitroFeaturesOptions } from "./features.ts";
-import type { NitroDevOptions } from "./dev.ts";
-import type { NitroRoutingOptions } from "./routing.ts";
-import type { NitroCompilerOptions } from "./compiler.ts";
-import type { NitroAdvancedOptions } from "./advanced.ts";
+import type { FastNodeCoreOptions } from "./core.ts";
+import type { FastNodeFeaturesOptions } from "./features.ts";
+import type { FastNodeDevOptions } from "./dev.ts";
+import type { FastNodeRoutingOptions } from "./routing.ts";
+import type { FastNodeCompilerOptions } from "./compiler.ts";
+import type { FastNodeAdvancedOptions } from "./advanced.ts";
 
 /**
- * Fully resolved Nitro options available on `nitro.options`.
+ * Fully resolved FastNode options available on `fastnode.options`.
  *
  * These are the normalized options after preset defaults and user config
- * have been merged. For the user-facing input type, see {@link NitroConfig}.
+ * have been merged. For the user-facing input type, see {@link FastNodeConfig}.
  *
- * @see https://nitro.build/config
+ * @see https://fastnode.build/config
  */
-export interface NitroOptions
+export interface FastNodeOptions
   extends
     PresetOptions,
-    NitroCoreOptions,
-    NitroFeaturesOptions,
-    NitroDevOptions,
-    NitroRoutingOptions,
-    NitroCompilerOptions,
-    NitroAdvancedOptions {}
+    FastNodeCoreOptions,
+    FastNodeFeaturesOptions,
+    FastNodeDevOptions,
+    FastNodeRoutingOptions,
+    FastNodeCompilerOptions,
+    FastNodeAdvancedOptions {}
 
-export type { NitroOpenAPIConfig } from "../openapi.ts";
+export type { FastNodeOpenAPIConfig } from "../openapi.ts";
 export type {
   BuiltinKVMount,
   CustomKVMount,
@@ -34,11 +34,11 @@ export type {
   StorageMounts,
 } from "../storage.ts";
 export type {
-  NitroCacheConfig,
-  NitroCacheDefaults,
-  NitroCacheDriver,
-  NitroCacheFunctionDefaults,
-  NitroCacheHandlerDefaults,
+  FastNodeCacheConfig,
+  FastNodeCacheDefaults,
+  FastNodeCacheDriver,
+  FastNodeCacheFunctionDefaults,
+  FastNodeCacheHandlerDefaults,
 } from "../cache.ts";
 export type {
   DatabaseConnectionConfig,
@@ -53,4 +53,4 @@ export * from "./routing.ts";
 export * from "./compiler.ts";
 export * from "./advanced.ts";
 export * from "./shared.ts";
-export * from "./nitro-config.ts";
+export * from "./fastnode-config.ts";

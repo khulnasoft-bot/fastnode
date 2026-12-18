@@ -1,6 +1,6 @@
 import { HTTPError, defineHandler } from "h3";
 import type { EventHandler, HTTPMethod } from "h3";
-import type { PublicAsset } from "nitro/types";
+import type { PublicAsset } from "fastnode/types";
 import { decodePath, withLeadingSlash, withoutTrailingSlash } from "ufo";
 import {
   getAsset,
@@ -10,11 +10,11 @@ import {
   isPublicAssetURL,
   readAsset,
   resolveAsset,
-} from "#nitro/virtual/public-assets";
+} from "#fastnode/virtual/public-assets";
 
 const METHODS = new Set(["HEAD", "GET"] as HTTPMethod[]);
 
-// Must match `_exts` of the `#nitro/virtual/public-assets` template: others are never served.
+// Must match `_exts` of the `#fastnode/virtual/public-assets` template: others are never served.
 // Ordered by our own preference on equal client weights.
 const Encodings = { br: ".br", gzip: ".gz", zstd: ".zst", identity: "" } as const;
 

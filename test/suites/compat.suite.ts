@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { resolve, join } from "pathe";
-import { build } from "nitro/builder";
+import { build } from "fastnode/builder";
 import type { CallHandler, Context } from "../tests.ts";
 
 export function compatSuite(ctx: Context, callHandler: CallHandler) {
@@ -26,21 +26,21 @@ export function compatSuite(ctx: Context, callHandler: CallHandler) {
   it.skipIf(ctx.preset === "deno-server")("resolve module version conflicts", async () => {
     const { data } = await callHandler({ url: "/modules" });
     expect(data).toMatchObject({
-      depA: "@fixture/nitro-lib@1.0.0+@fixture/nested-lib@1.0.0",
-      depB: "@fixture/nitro-lib@2.0.1+@fixture/nested-lib@2.0.1",
-      depLib: "@fixture/nitro-lib@2.0.0+@fixture/nested-lib@2.0.0",
-      subpathLib: "@fixture/nitro-lib@2.0.0",
-      extraUtils: "@fixture/nitro-utils/extra",
-      cjsRequirer: "@fixture/nitro-native-mock",
-      bundledDep: "@fixture/nitro-lib@3.0.0",
-      cjsNestedRequirer: "@fixture/nitro-lib@4.0.0",
-      cjsShadowedRequirer: "@fixture/nitro-lib@5.0.0",
+      depA: "@fixture/fastnode-lib@1.0.0+@fixture/nested-lib@1.0.0",
+      depB: "@fixture/fastnode-lib@2.0.1+@fixture/nested-lib@2.0.1",
+      depLib: "@fixture/fastnode-lib@2.0.0+@fixture/nested-lib@2.0.0",
+      subpathLib: "@fixture/fastnode-lib@2.0.0",
+      extraUtils: "@fixture/fastnode-utils/extra",
+      cjsRequirer: "@fixture/fastnode-native-mock",
+      bundledDep: "@fixture/fastnode-lib@3.0.0",
+      cjsNestedRequirer: "@fixture/fastnode-lib@4.0.0",
+      cjsShadowedRequirer: "@fixture/fastnode-lib@5.0.0",
     });
   });
 
   it("inlines bundler-only ESM in packages without `type: module`", async () => {
     const { data } = await callHandler({ url: "/bundler-esm" });
-    expect(data).toBe("@fixture/nitro-bundler-esm");
+    expect(data).toBe("@fixture/fastnode-bundler-esm");
   });
 
   it("requires builtins from bundled CommonJS", async () => {
@@ -50,7 +50,7 @@ export function compatSuite(ctx: Context, callHandler: CallHandler) {
 
   it("externalizes a traced package's root export by its bare name", async () => {
     const { data } = await callHandler({ url: "/traced-root-export" });
-    expect(data).toBe("@fixture/nitro-root-export");
+    expect(data).toBe("@fixture/fastnode-root-export");
   });
 
   it("raw imports", async () => {
@@ -65,7 +65,7 @@ export function compatSuite(ctx: Context, callHandler: CallHandler) {
   });
 
   it("import attributes (bytes and text)", async () => {
-    const textAsset = "this is an asset from a text file from nitro";
+    const textAsset = "this is an asset from a text file from fastnode";
     const { data } = await callHandler({ url: "/import-attributes" });
     expect(data).toMatchObject({
       bin: {
@@ -105,7 +105,7 @@ export function compatSuite(ctx: Context, callHandler: CallHandler) {
       if (
         ctx.preset.includes("cloudflare") &&
         key.startsWith("globals:") &&
-        ["rolldown", "rspack", "bun"].includes(ctx.nitro!.options.builder as string)
+        ["rolldown", "rspack", "bun"].includes(ctx.fastnode!.options.builder as string)
       ) {
         continue;
       }

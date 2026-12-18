@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { build, prerender } from "nitro/builder";
+import { build, prerender } from "fastnode/builder";
 import type { CallHandler, Context } from "../tests.ts";
 
 export function runtimeSuite(ctx: Context, callHandler: CallHandler) {
@@ -32,7 +32,7 @@ export function runtimeSuite(ctx: Context, callHandler: CallHandler) {
       envName: ctx.isDev ? "development" : "production",
       preset: ctx.preset,
       prerender: false,
-      nitro: true,
+      fastnode: true,
       server: true,
       client: false,
       baseURL: "/",
@@ -47,7 +47,7 @@ export function runtimeSuite(ctx: Context, callHandler: CallHandler) {
   });
 
   describe("async context", () => {
-    it.skipIf(!ctx.nitro!.options.node)("works", async () => {
+    it.skipIf(!ctx.fastnode!.options.node)("works", async () => {
       const { data } = await callHandler({ url: "/context?foo" });
       expect(data).toMatchObject({
         context: {

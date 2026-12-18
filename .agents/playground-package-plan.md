@@ -19,11 +19,11 @@ Verified against the current tree (post-src-refactor). All file/line refs checke
 
 ```
 playground/
-├── nitro.config.ts   # defineConfig({ serverDir: "./server" }) — dir does NOT exist yet
-├── package.json      # nitro-playground, scripts: dev/build/preview (vite)
-├── server.ts         # default export { fetch } → "Hello from Nitro playground!"
+├── fastnode.config.ts   # defineConfig({ serverDir: "./server" }) — dir does NOT exist yet
+├── package.json      # fastnode-playground, scripts: dev/build/preview (vite)
+├── server.ts         # default export { fetch } → "Hello from FastNode playground!"
 ├── tsconfig.json
-└── vite.config.ts    # nitro() vite plugin
+└── vite.config.ts    # fastnode() vite plugin
 ```
 
 Root `package.json` already wires it: `"dev": "pnpm -C playground dev"`,
@@ -31,7 +31,7 @@ Root `package.json` already wires it: `"dev": "pnpm -C playground dev"`,
 
 **Key mechanics (verified in source):**
 
-- `serverDir: "./server"` is already set in `nitro.config.ts` — creating
+- `serverDir: "./server"` is already set in `fastnode.config.ts` — creating
   `server/` activates filesystem scanning (`api/`, `routes/`, `middleware/`,
   `plugins/`, `tasks/` under it, per `src/scanner/`).
 - Root `server.ts` is auto-detected as `serverEntry.handler`
@@ -41,7 +41,7 @@ Root `package.json` already wires it: `"dev": "pnpm -C playground dev"`,
   falls through (renderer/404). Specific scanned routes win by route
   specificity, so `server/` routes and `server.ts` coexist correctly.
 - `public/` at rootDir is the default public assets dir — no config needed.
-- Verified live: `pnpm dev` in playground serves "Hello from Nitro playground!"
+- Verified live: `pnpm dev` in playground serves "Hello from FastNode playground!"
   (200) with the current setup.
 
 ### Target structure
@@ -50,7 +50,7 @@ Root `package.json` already wires it: `"dev": "pnpm -C playground dev"`,
 playground/
 ├── README.md            # NEW — purpose, how to extend, boundaries vs test/ and examples/
 ├── package.json
-├── nitro.config.ts      # unchanged (serverDir already "./server")
+├── fastnode.config.ts      # unchanged (serverDir already "./server")
 ├── vite.config.ts       # unchanged
 ├── tsconfig.json        # unchanged
 ├── server.ts            # KEEP at root — custom server entry / catch-all demo
@@ -64,7 +64,7 @@ playground/
 │   ├── middleware/
 │   │   └── request-id.ts         # sets x-request-id header / event.context demo
 │   └── plugins/
-│       └── example.ts            # nitro plugin: addHook/log or runtime config demo
+│       └── example.ts            # fastnode plugin: addHook/log or runtime config demo
 │
 └── public/
     └── .gitkeep           # or a tiny favicon/text file to prove static serving
@@ -74,7 +74,7 @@ playground/
 
 | File | Demonstrates |
 |---|---|
-| `server.ts` | Custom server entry; `fetch(req)` returning `Response \| undefined`; startup options shape (`NitroServerEntry`) |
+| `server.ts` | Custom server entry; `fetch(req)` returning `Response \| undefined`; startup options shape (`FastNodeServerEntry`) |
 | `server/api/health.get.ts` | `apiDir` + `apiBaseURL` convention, `.get.ts` method suffix |
 | `server/routes/index.ts`, `hello.get.ts` | File-based routing under `serverDir` |
 | `server/middleware/request-id.ts` | Global middleware (`/**`), `event.context` |
@@ -111,9 +111,9 @@ Only if multiple genuinely different dev integrations appear, split into
 ```
 lib/
 ├── assets.types.d.mts      # ambient `*?assets` module declarations
-├── h3.d.mts / h3.mjs       # `nitro/h3` subpath (re-export of h3 + types)
+├── h3.d.mts / h3.mjs       # `fastnode/h3` subpath (re-export of h3 + types)
 ├── rsbuild.types.{d.mts,mjs}
-├── tsconfig.json           # shared compilerOptions, exported as `nitro/tsconfig`
+├── tsconfig.json           # shared compilerOptions, exported as `fastnode/tsconfig`
 ├── vite.types.{d.mts,mjs}
 ```
 
@@ -127,7 +127,7 @@ lib/
 | `package.json:52` | `"./tsconfig": "./lib/tsconfig.json"` | → `./package/tsconfig.json` |
 | `package.json:56` | `"./vite/types": "./lib/vite.types.mjs"` | → `./package/exports/vite.types.mjs` |
 | `tsconfig.json:2` | `"extends": "./lib/tsconfig.json"` | → `./package/tsconfig.json` |
-| `test/unit/build-env.test.ts:116` | expects alias `nitro/h3` → `lib/h3.mjs` | → `package/exports/h3.mjs` |
+| `test/unit/build-env.test.ts:116` | expects alias `fastnode/h3` → `lib/h3.mjs` | → `package/exports/h3.mjs` |
 | `.agents/vite.md:252` | doc mentions `lib/assets.types.d.mts` | update path |
 | `automd.config.ts:195` | `./lib/meta.mjs` inside a **commented-out** code block | stale example; update or leave (comment only) |
 
@@ -138,10 +138,10 @@ chunk naming, unrelated — do not touch.
 ### How the alias resolves (why this is safe)
 
 `src/build/env.ts` `selfEnv()` (lines 133-142) builds bundler aliases for every
-`nitro/*` subpath **from `package.json` `exports` at runtime** —
-`nitro/h3` → `<pkgDir>/<export target>`. Updating the exports map automatically
-updates all aliases; no source changes needed. Same for `nitro/vite/types`,
-`nitro/rsbuild/types`, `nitro/tsconfig`.
+`fastnode/*` subpath **from `package.json` `exports` at runtime** —
+`fastnode/h3` → `<pkgDir>/<export target>`. Updating the exports map automatically
+updates all aliases; no source changes needed. Same for `fastnode/vite/types`,
+`fastnode/rsbuild/types`, `fastnode/tsconfig`.
 
 ### Migration map
 
@@ -166,9 +166,9 @@ wrapper.
 
 - **`files` list**: `"package"` must replace `"lib"` or the files won't ship.
   Verify with `pnpm pack --dry-run`.
-- **Published consumers** importing `nitro/h3` etc. are unaffected — subpath
+- **Published consumers** importing `fastnode/h3` etc. are unaffected — subpath
   names don't change, only internal targets.
-- **`nitro/tsconfig` consumers** (`"extends": "nitro/tsconfig"` in user
+- **`fastnode/tsconfig` consumers** (`"extends": "fastnode/tsconfig"` in user
   projects) unaffected — subpath unchanged.
 - Name collision: `package/` vs `package.json` — legal, but slightly unusual.
   Acceptable per decision; alternative would be `pkg/` or `support/` — not
@@ -199,8 +199,8 @@ cd playground && pnpm dev          # manual: /, /hello, /api/health, static asse
 ```
 
 Consumer subpath spot-check (from a temp dir or playground):
-`import "nitro/h3"`, `nitro/vite/types`, `nitro/rsbuild/types`,
-`nitro/tsconfig` resolve correctly.
+`import "fastnode/h3"`, `fastnode/vite/types`, `fastnode/rsbuild/types`,
+`fastnode/tsconfig` resolve correctly.
 
 ### Commit strategy
 

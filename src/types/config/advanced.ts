@@ -1,14 +1,14 @@
 import type { NestedHooks } from "hookable";
 import type { TSConfig } from "pkg-types";
 import type { DeployOptions } from "../../core/deploy.ts";
-import type { NitroHooks } from "../hooks.ts";
-import type { Nitro, NitroFrameworkInfo } from "../nitro.ts";
+import type { FastNodeHooks } from "../hooks.ts";
+import type { FastNode, FastNodeFrameworkInfo } from "../fastnode.ts";
 
-export interface NitroAdvancedOptions {
+export interface FastNodeAdvancedOptions {
   /**
    * TypeScript configuration options.
    *
-   * @see https://nitro.build/config/advanced#typescript
+   * @see https://fastnode.build/config/advanced#typescript
    */
   typescript: {
     /**
@@ -27,18 +27,18 @@ export interface NitroAdvancedOptions {
   };
 
   /**
-   * Nitro lifecycle hooks.
+   * FastNode lifecycle hooks.
    *
-   * @see https://nitro.build/config/advanced#hooks
-   * @see https://nitro.build/docs/lifecycle
+   * @see https://fastnode.build/config/advanced#hooks
+   * @see https://fastnode.build/docs/lifecycle
    * @see https://github.com/unjs/hookable
    */
-  hooks: NestedHooks<NitroHooks>;
+  hooks: NestedHooks<FastNodeHooks>;
 
   /**
    * Preview and deploy command hints (usually filled by deployment presets).
    *
-   * @see https://nitro.build/config/advanced#commands
+   * @see https://fastnode.build/config/advanced#commands
    */
   commands: {
     /** Command to preview the production build locally. */
@@ -49,15 +49,15 @@ export interface NitroAdvancedOptions {
      * Can be a shell command (`./` paths are resolved relative to the output directory)
      * or a function (used by presets that deploy programmatically).
      */
-    deploy?: string | ((nitro: Nitro, opts: DeployOptions) => void | Promise<void>);
+    deploy?: string | ((fastnode: FastNode, opts: DeployOptions) => void | Promise<void>);
   };
 
   /**
-   * Metadata about the higher-level framework using Nitro (e.g. Nuxt).
+   * Metadata about the higher-level framework using FastNode (e.g. Nuxt).
    *
    * Used by presets and included in build info output.
    *
-   * @see https://nitro.build/config/advanced#framework
+   * @see https://fastnode.build/config/advanced#framework
    */
-  framework: NitroFrameworkInfo;
+  framework: FastNodeFrameworkInfo;
 }

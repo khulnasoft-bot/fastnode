@@ -1,4 +1,4 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import type { Compiler, Configuration, Stats, Watching } from "@rspack/core";
 import { existsSync } from "node:fs";
 import { basename, join, normalize, resolve } from "pathe";
@@ -11,7 +11,7 @@ import { pathRegExp } from "../../utils/regex.ts";
 import { RollupPluginsHost } from "./_plugin.ts";
 
 export async function watchDev(
-  nitro: Nitro,
+  fastnode: FastNode,
   config: Configuration,
   rspack: typeof import("@rspack/core")
 ) {
@@ -19,12 +19,12 @@ export async function watchDev(
   let closed = false;
 
   const pluginsHost = config.plugins?.find((plugin) => plugin instanceof RollupPluginsHost);
-  const devWatch = createDevWatch(nitro, {
+  const devWatch = createDevWatch(fastnode, {
     pluginsHost,
     invalidate: () => watching?.invalidate(),
   });
 
-  nitro.hooks.hook("close", async () => {
+  fastnode.hooks.hook("close", async () => {
     closed = true;
     const current = watching;
     watching = undefined;
@@ -35,8 +35,8 @@ export async function watchDev(
     }
   });
 
-  nitro.logger.info(
-    `Starting dev watcher (builder: \`rspack\`, preset: \`${nitro.options.preset}\`, compatibility date: \`${formatCompatibilityDate(nitro.options.compatibilityDate)}\`)`
+  fastnode.logger.info(
+    `Starting dev watcher (builder: \`rspack\`, preset: \`${fastnode.options.preset}\`, compatibility date: \`${formatCompatibilityDate(fastnode.options.compatibilityDate)}\`)`
   );
 
   await devWatch.scan();
@@ -53,7 +53,7 @@ export interface DevWatch {
   scan: () => Promise<boolean>;
   /** Watch `ignored` option (output and virtual module placeholders). */
   ignored: RegExp;
-  /** Reloads Nitro (and renders virtual modules again) when the compiler rebuilds. */
+  /** Reloads FastNode (and renders virtual modules again) when the compiler rebuilds. */
   attach: (compiler: Compiler) => void;
   /** Rebuilds the server, rendering the virtual modules again. */
   rebuild: () => void;
@@ -63,12 +63,12 @@ export interface DevWatch {
 }
 
 /**
- * Dev watch of a compiler building the Nitro server: rescans handlers when files are added or
+ * Dev watch of a compiler building the FastNode server: rescans handlers when files are added or
  * removed in scan dirs (to render the virtual modules again), and reloads the dev server after
  * each build.
  */
 export function createDevWatch(
-  nitro: Nitro,
+  fastnode: FastNode,
   opts: {
     pluginsHost?: RollupPluginsHost;
     invalidate: () => void;
@@ -76,7 +76,7 @@ export function createDevWatch(
     outputChanged?: (stats: Stats) => boolean;
   }
 ): DevWatch {
-  const entry = resolve(nitro.options.output.serverDir, "index.mjs");
+  const entry = resolve(fastnode.options.output.serverDir, "index.mjs");
   const { pluginsHost } = opts;
   // Virtual modules are rendered again by the next build
   let stale = false;
@@ -88,12 +88,12 @@ export function createDevWatch(
 
   function scan() {
     const result = scanning.then(async () => {
-      await scanHandlers(nitro);
-      nitro.routing.sync();
+      await scanHandlers(fastnode);
+      fastnode.routing.sync();
       const scanned = JSON.stringify([
-        nitro.scannedHandlers,
-        nitro.options.plugins,
-        nitro.options.tasks,
+        fastnode.scannedHandlers,
+        fastnode.options.plugins,
+        fastnode.options.tasks,
       ]);
       const changed = scanned !== handlers;
       handlers = scanned;
@@ -112,19 +112,19 @@ export function createDevWatch(
     }
   });
 
-  const handlerDirs = nitro.options.scanDirs.flatMap((dir) => [
-    join(dir, nitro.options.apiDir || "api"),
-    join(dir, nitro.options.routesDir || "routes"),
+  const handlerDirs = fastnode.options.scanDirs.flatMap((dir) => [
+    join(dir, fastnode.options.apiDir || "api"),
+    join(dir, fastnode.options.routesDir || "routes"),
     join(dir, "middleware"),
   ]);
-  const otherDirs = nitro.options.scanDirs.flatMap((dir) => [
+  const otherDirs = fastnode.options.scanDirs.flatMap((dir) => [
     join(dir, "plugins"),
     join(dir, "modules"),
     join(dir, "tasks"),
   ]);
 
   const watchReloadEvents = new Set(["add", "addDir", "unlink", "unlinkDir"]);
-  const scanDirsWatcher = createWatcher(nitro, [...handlerDirs, ...otherDirs], {
+  const scanDirsWatcher = createWatcher(fastnode, [...handlerDirs, ...otherDirs], {
     ignoreInitial: true,
   }).on("all", (event, path) => {
     if (watchReloadEvents.has(event)) {
@@ -136,7 +136,7 @@ export function createDevWatch(
   });
 
   const serverEntryRe = /^server\.[mc]?[jt]sx?$/;
-  const rootDirWatcher = createWatcher(nitro, nitro.options.rootDir, {
+  const rootDirWatcher = createWatcher(fastnode, fastnode.options.rootDir, {
     ignoreInitial: true,
     depth: 0,
   }).on("all", (event, path) => {
@@ -146,7 +146,7 @@ export function createDevWatch(
     }
   });
 
-  nitro.hooks.hook("build:reload", () => {
+  fastnode.hooks.hook("build:reload", () => {
     force = true;
     return reload();
   });
@@ -172,7 +172,7 @@ export function createDevWatch(
     compiler.modifiedFiles = new Set([...(compiler.modifiedFiles || []), ...virtualFiles]);
   }
 
-  const ignored = watchIgnored(nitro, pluginsHost);
+  const ignored = watchIgnored(fastnode, pluginsHost);
 
   function attach(compiler: Compiler) {
     let start: number;
@@ -180,7 +180,7 @@ export function createDevWatch(
     // reports as removed at startup on Windows) only reload the worker when the output changed
     let inputChanged = true;
     let reloaded = false;
-    compiler.hooks.watchRun.tapPromise("nitro:dev", async (compiler) => {
+    compiler.hooks.watchRun.tapPromise("fastnode:dev", async (compiler) => {
       start = Date.now();
       await invalidateVirtual(compiler);
       inputChanged =
@@ -188,15 +188,15 @@ export function createDevWatch(
         !!compiler.modifiedFiles?.size ||
         [...(compiler.removedFiles || [])].some((file) => !existsSync(file));
       if (inputChanged) {
-        nitro.hooks.callHook("dev:start");
+        fastnode.hooks.callHook("dev:start");
       }
     });
-    compiler.hooks.done.tap("nitro:dev", (stats) => {
+    compiler.hooks.done.tap("fastnode:dev", (stats) => {
       if (stats.hasErrors()) {
         reloaded = false;
         const buildError = new Error(stats.toString("errors-only"));
-        nitro.logger.error(buildError);
-        nitro.hooks.callHook("dev:error", buildError);
+        fastnode.logger.error(buildError);
+        fastnode.hooks.callHook("dev:error", buildError);
         return;
       }
       const outputChanged = (opts.outputChanged || hasEmittedAssets)(stats);
@@ -205,18 +205,18 @@ export function createDevWatch(
       }
       reloaded = true;
       if (stats.hasWarnings()) {
-        nitro.logger.warn(stats.toString("errors-warnings"));
+        fastnode.logger.warn(stats.toString("errors-warnings"));
       }
-      nitro.hooks.callHook("compiled", nitro);
-      if (nitro.options.logging.buildSuccess) {
-        nitro.logger.success(`Server built`, start ? `in ${Date.now() - start}ms` : "");
+      fastnode.hooks.callHook("compiled", fastnode);
+      if (fastnode.options.logging.buildSuccess) {
+        fastnode.logger.success(`Server built`, start ? `in ${Date.now() - start}ms` : "");
       }
-      nitro.hooks.callHook("dev:reload", { entry });
+      fastnode.hooks.callHook("dev:reload", { entry });
     });
-    compiler.hooks.failed.tap("nitro:dev", (error) => {
+    compiler.hooks.failed.tap("fastnode:dev", (error) => {
       reloaded = false;
-      nitro.logger.error(error);
-      nitro.hooks.callHook("dev:error", error);
+      fastnode.logger.error(error);
+      fastnode.hooks.callHook("dev:error", error);
     });
   }
 
@@ -242,8 +242,8 @@ export function hasEmittedAssets(stats: Stats): boolean {
 }
 
 /** Watch `ignored` option: virtual module placeholders are marked as modified by `invalidateVirtual`. */
-export function watchIgnored(nitro: Nitro, pluginsHost?: RollupPluginsHost): RegExp {
-  const ignoredDirs = [nitro.options.output.dir, pluginsHost?.virtual.dir]
+export function watchIgnored(fastnode: FastNode, pluginsHost?: RollupPluginsHost): RegExp {
+  const ignoredDirs = [fastnode.options.output.dir, pluginsHost?.virtual.dir]
     .filter((dir) => dir !== undefined)
     .map((dir) => pathRegExp(dir.replace(/[/\\]+$/, "")));
   return new RegExp(String.raw`[/\\]node_modules[/\\]|^(?:${ignoredDirs.join("|")})(?:[/\\]|$)`);

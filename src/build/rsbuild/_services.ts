@@ -1,14 +1,14 @@
 import type { EnvironmentConfig, RsbuildConfig, Rspack } from "@rsbuild/core";
-import type { Nitro, NitroServiceLoader } from "nitro/types";
-import type { NitroRsbuildContext } from "./_context.ts";
+import type { FastNode, FastNodeServiceLoader } from "fastnode/types";
+import type { FastNodeRsbuildContext } from "./_context.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { join, resolve } from "pathe";
-import { runtimeDir } from "#nitro/meta";
+import { runtimeDir } from "#fastnode/meta";
 import { prettyPath } from "../../utils/fs.ts";
 import { checkServerEntry, findSSREntry, useSSRServiceRenderer } from "../services.ts";
-import { useNitro } from "./_context.ts";
-import { NITRO_RUNTIME_IDS, RUNTIME_MODULES_ID, runtimeModulesTemplate } from "./_virtual.ts";
+import { useFastNode } from "./_context.ts";
+import { FASTNODE_RUNTIME_IDS, RUNTIME_MODULES_ID, runtimeModulesTemplate } from "./_virtual.ts";
 import { ASSETS_ID, assetsTemplate } from "./_assets.ts";
 
 const SSR_OUTLET = "<!--ssr-outlet-->";
@@ -19,30 +19,30 @@ export interface RsbuildService {
 }
 
 /**
- * Builds the Nitro `services` with server environments (`target: "node"`): an environment is added
+ * Builds the FastNode `services` with server environments (`target: "node"`): an environment is added
  * for each service (and `ssr` for an `entry-server` file in `app/`, `src/` or the root dir), and
  * the other server environments are registered as services.
  */
 export function configureServices(
-  ctx: NitroRsbuildContext,
+  ctx: FastNodeRsbuildContext,
   config: RsbuildConfig,
   environments: Record<string, EnvironmentConfig>,
   reservedEnvs: string[]
 ) {
-  const nitro = useNitro(ctx);
-  const services = nitro.options.services;
+  const fastnode = useFastNode(ctx);
+  const services = fastnode.options.services;
 
   if (!environments.ssr && !services.ssr) {
-    const ssrEntry = findSSREntry(nitro);
+    const ssrEntry = findSSREntry(fastnode);
     if (ssrEntry) {
       services.ssr = { entry: ssrEntry };
-      nitro.logger.info(`Using \`${prettyPath(ssrEntry)}\` as rsbuild ssr entry.`);
+      fastnode.logger.info(`Using \`${prettyPath(ssrEntry)}\` as rsbuild ssr entry.`);
     }
   }
   for (const [name, service] of Object.entries(services)) {
     if (reservedEnvs.includes(name)) {
       throw new Error(
-        `Service \`${name}\` cannot be built with Rsbuild: \`${name}\` is a client or the \`nitro\` environment.`
+        `Service \`${name}\` cannot be built with Rsbuild: \`${name}\` is a client or the \`fastnode\` environment.`
       );
     }
     const env = environments[name];
@@ -60,8 +60,8 @@ export function configureServices(
     }
     const entry = env.source?.entry ?? config.source?.entry;
     const [entryName = "index", entryImport] = Object.entries(entry || {})[0] || [];
-    services[name] ??= { entry: sourceEntry(nitro, entryImport) ?? name };
-    const outDir = resolve(nitro.options.buildDir, "rsbuild/services", name);
+    services[name] ??= { entry: sourceEntry(fastnode, entryImport) ?? name };
+    const outDir = resolve(fastnode.options.buildDir, "rsbuild/services", name);
     ctx.services[name] = { entry: join(outDir, `${entryName}.mjs`) };
     environments[name] = mergeEnv(env, {
       output: {
@@ -69,38 +69,38 @@ export function configureServices(
         module: true,
         distPath: { root: outDir },
         filename: { js: "[name].mjs" },
-        externals: [nitroRuntimeExternals(ctx)],
+        externals: [fastNodeRuntimeExternals(ctx)],
       },
       dev: { writeToDisk: true, hmr: false, liveReload: false },
-      // Bundled into the server output (printed by Nitro)
+      // Bundled into the server output (printed by FastNode)
       performance: { printFileSize: false },
-      // One module per entry: Nitro bundles it (chunk loading would import every output file)
+      // One module per entry: FastNode bundles it (chunk loading would import every output file)
       tools: {
         rspack: (config) => void (config.output = { ...config.output, asyncChunks: false }),
       },
     });
   }
 
-  nitro._serviceLoader = (name) => serviceLoader(ctx, name);
+  fastnode._serviceLoader = (name) => serviceLoader(ctx, name);
   if (ctx.dev && Object.keys(ctx.services).length > 0) {
-    nitro.options.virtual[RUNTIME_MODULES_ID] = () => runtimeModulesTemplate(ctx);
-    nitro.options.plugins.push(RUNTIME_MODULES_ID);
+    fastnode.options.virtual[RUNTIME_MODULES_ID] = () => runtimeModulesTemplate(ctx);
+    fastnode.options.plugins.push(RUNTIME_MODULES_ID);
   }
-  nitro.options.virtual[ASSETS_ID] = () => assetsTemplate(ctx);
-  checkServerEntry(nitro);
+  fastnode.options.virtual[ASSETS_ID] = () => assetsTemplate(ctx);
+  checkServerEntry(fastnode);
 
   // Renderer: the HTML generated from the Rsbuild HTML template (when it is the renderer template,
   // or has an SSR outlet), compiled into the renderer template (`_pageTemplate`). Otherwise the
   // `ssr` service itself (unless a renderer is set)
-  const renderer = (nitro.options.renderer ??= {});
+  const renderer = (fastnode.options.renderer ??= {});
   const templateHandler = join(
     runtimeDir,
-    "internal/routes/renderer-template" + (nitro.options.dev ? ".dev" : "")
+    "internal/routes/renderer-template" + (fastnode.options.dev ? ".dev" : "")
   );
   const customHandler = renderer.handler && renderer.handler !== templateHandler;
   const htmlTemplate = environments[ctx.clientEnvs[0]!]?.html?.template ?? config.html?.template;
   const htmlTemplatePath =
-    typeof htmlTemplate === "string" ? resolve(nitro.options.rootDir, htmlTemplate) : undefined;
+    typeof htmlTemplate === "string" ? resolve(fastnode.options.rootDir, htmlTemplate) : undefined;
   const hasOutlet = () =>
     !!htmlTemplatePath &&
     existsSync(htmlTemplatePath) &&
@@ -113,18 +113,18 @@ export function configureServices(
     ctx.pageTemplate = true;
     renderer.template = htmlTemplatePath;
     renderer.handler = templateHandler;
-    nitro._pageTemplate = { ...nitro._pageTemplate, html: () => ctx.pageHTML };
-    nitro.routing.sync();
+    fastnode._pageTemplate = { ...fastnode._pageTemplate, html: () => ctx.pageHTML };
+    fastnode.routing.sync();
   } else {
-    useSSRServiceRenderer(nitro);
+    useSSRServiceRenderer(fastnode);
   }
 }
 
 /**
- * Production: the service output is bundled by Nitro. Development: the dev worker imports it from
+ * Production: the service output is bundled by FastNode. Development: the dev worker imports it from
  * disk (again after a reload).
  */
-function serviceLoader(ctx: NitroRsbuildContext, name: string): NitroServiceLoader {
+function serviceLoader(ctx: FastNodeRsbuildContext, name: string): FastNodeServiceLoader {
   const entry = ctx.services?.[name]?.entry;
   if (!entry) {
     throw new Error(`Service \`${name}\` is not built by Rsbuild.`);
@@ -133,35 +133,35 @@ function serviceLoader(ctx: NitroRsbuildContext, name: string): NitroServiceLoad
 }
 
 /** Source entry of a service environment (the first module of its first entry). */
-function sourceEntry(nitro: Nitro, entry: unknown): string | undefined {
+function sourceEntry(fastnode: FastNode, entry: unknown): string | undefined {
   const value =
     typeof entry === "object" && entry && !Array.isArray(entry)
       ? (entry as { import?: unknown }).import
       : entry;
   const first = Array.isArray(value) ? value[0] : value;
   if (typeof first === "string") {
-    return first.startsWith(".") ? resolve(nitro.options.rootDir, first) : first;
+    return first.startsWith(".") ? resolve(fastnode.options.rootDir, first) : first;
   }
 }
 
 /**
- * Services import the Nitro runtime from the Nitro server: in production, the service output is
- * bundled by Nitro (imports are kept). In development, it is loaded by the dev worker as is, so the
- * runtime modules of the dev server are passed with a global (`__nitro_rsbuild_modules__`).
+ * Services import the FastNode runtime from the FastNode server: in production, the service output is
+ * bundled by FastNode (imports are kept). In development, it is loaded by the dev worker as is, so the
+ * runtime modules of the dev server are passed with a global (`__fastnode_rsbuild_modules__`).
  */
-function nitroRuntimeExternals(ctx: NitroRsbuildContext) {
+function fastNodeRuntimeExternals(ctx: FastNodeRsbuildContext) {
   return (
     { request }: Rspack.ExternalItemFunctionData,
     callback: (error?: Error, result?: string, type?: Rspack.ExternalsType) => void
   ) => {
-    if (!request || !NITRO_RUNTIME_IDS.includes(request)) {
+    if (!request || !FASTNODE_RUNTIME_IDS.includes(request)) {
       return callback();
     }
     ctx.runtimeIds.add(request);
     if (ctx.dev) {
       return callback(
         undefined,
-        `globalThis.__nitro_rsbuild_modules__[${JSON.stringify(request)}]`,
+        `globalThis.__fastnode_rsbuild_modules__[${JSON.stringify(request)}]`,
         "var"
       );
     }

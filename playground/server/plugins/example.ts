@@ -1,7 +1,7 @@
-import { definePlugin } from "nitro";
+import { definePlugin } from "fastnode";
 
-export default definePlugin((nitroApp) => {
-  nitroApp.hooks.hook("response", (res) => {
+export default definePlugin((fastNodeApp) => {
+  fastNodeApp.hooks.hook("response", (res) => {
     res.headers.set("x-playground-plugin", "example");
   });
 });

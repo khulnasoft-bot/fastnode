@@ -1,7 +1,7 @@
 import { existsSync, promises as fsp } from "node:fs";
 import { glob } from "tinyglobby";
 import { isDirectory, prettyPath } from "../utils/fs.ts";
-import type { Nitro, NitroOptions } from "nitro/types";
+import type { FastNode, FastNodeOptions } from "fastnode/types";
 import { join, relative, resolve } from "pathe";
 import { withoutTrailingSlash } from "ufo";
 import { compressPublicAssets } from "../utils/compress.ts";
@@ -10,26 +10,26 @@ import { addClientAssetsRouteRule } from "../config/resolvers/assets.ts";
 const NEGATION_RE = /^(!?)(.*)$/;
 const PARENT_DIR_GLOB_RE = /!?\.\.\//;
 
-export async function scanUnprefixedPublicAssets(nitro: Nitro) {
+export async function scanUnprefixedPublicAssets(fastnode: FastNode) {
   const scannedPaths: string[] = [];
-  for (const asset of nitro.options.publicAssets) {
+  for (const asset of fastnode.options.publicAssets) {
     if (asset.baseURL && asset.baseURL !== "/" && !asset.fallthrough) {
       // we can statically detect these without scanning
       continue;
     }
-    const publicAssets = await globPublicAssets(nitro, asset);
+    const publicAssets = await globPublicAssets(fastnode, asset);
     scannedPaths.push(...publicAssets.map((file) => join(asset.baseURL || "/", file)));
   }
   return scannedPaths;
 }
 
-export async function copyPublicAssets(nitro: Nitro) {
-  if (nitro.options.noPublicDir) {
+export async function copyPublicAssets(fastnode: FastNode) {
+  if (fastnode.options.noPublicDir) {
     return;
   }
-  for (const asset of nitro.options.publicAssets) {
-    const dstDir = join(nitro.options.output.publicDir, asset.baseURL!);
-    const publicAssets = await globPublicAssets(nitro, asset);
+  for (const asset of fastnode.options.publicAssets) {
+    const dstDir = join(fastnode.options.output.publicDir, asset.baseURL!);
+    const publicAssets = await globPublicAssets(fastnode, asset);
     await Promise.all(
       publicAssets.map(async (file) => {
         const src = join(asset.dir, file);
@@ -40,10 +40,10 @@ export async function copyPublicAssets(nitro: Nitro) {
       })
     );
   }
-  if (nitro.options.compressPublicAssets) {
-    await compressPublicAssets(nitro);
+  if (fastnode.options.compressPublicAssets) {
+    await compressPublicAssets(fastnode);
   }
-  nitro.logger.success("Generated public " + prettyPath(nitro.options.output.publicDir));
+  fastnode.logger.success("Generated public " + prettyPath(fastnode.options.output.publicDir));
 }
 
 /**
@@ -51,16 +51,16 @@ export async function copyPublicAssets(nitro: Nitro) {
  * a missing (e.g. stale) asset gets a `no-store` 404 instead of reaching routes or the renderer.
  * A route rule setting its own `cache-control` (or `headers: false`) is kept.
  */
-export function addClientAssetsDir(nitro: Nitro, base: string | undefined) {
+export function addClientAssetsDir(fastnode: FastNode, base: string | undefined) {
   const baseURL = normalizeBase(base);
-  const dir = join(nitro.options.output.publicDir, baseURL);
+  const dir = join(fastnode.options.output.publicDir, baseURL);
   if (baseURL === "/" || !existsSync(dir)) {
     return;
   }
-  (nitro._clientAssetsDirs ??= new Set()).add(baseURL);
-  const immutable = addClientAssetsRouteRule(nitro.options.routeRules, baseURL);
-  if (!nitro.options.publicAssets.some((asset) => normalizeBase(asset.baseURL) === baseURL)) {
-    nitro.options.publicAssets.push({
+  (fastnode._clientAssetsDirs ??= new Set()).add(baseURL);
+  const immutable = addClientAssetsRouteRule(fastnode.options.routeRules, baseURL);
+  if (!fastnode.options.publicAssets.some((asset) => normalizeBase(asset.baseURL) === baseURL)) {
+    fastnode.options.publicAssets.push({
       dir,
       baseURL,
       fallthrough: false,
@@ -71,13 +71,13 @@ export function addClientAssetsDir(nitro: Nitro, base: string | undefined) {
 
 /** Files of a public asset directory (relative paths), without the ignored ones. */
 export async function globPublicAssets(
-  nitro: Nitro,
-  asset: NitroOptions["publicAssets"][number]
+  fastnode: FastNode,
+  asset: FastNodeOptions["publicAssets"][number]
 ): Promise<string[]> {
   if (!(await isDirectory(asset.dir))) {
     return [];
   }
-  return glob(getIncludePatterns(nitro, asset.dir, asset.ignore), {
+  return glob(getIncludePatterns(fastnode, asset.dir, asset.ignore), {
     cwd: asset.dir,
     absolute: false,
     dot: true,
@@ -85,9 +85,9 @@ export async function globPublicAssets(
 }
 
 function getIncludePatterns(
-  nitro: Nitro,
+  fastnode: FastNode,
   assetDir: string,
-  ignorePatterns: string[] | false = nitro.options.ignore
+  ignorePatterns: string[] | false = fastnode.options.ignore
 ) {
   return [
     "**",
@@ -99,7 +99,7 @@ function getIncludePatterns(
         // Make non-glob patterns relative to publicAssetDir
         (pattern.startsWith("*")
           ? pattern
-          : relative(assetDir, resolve(nitro.options.rootDir, pattern)))
+          : relative(assetDir, resolve(fastnode.options.rootDir, pattern)))
       );
     }),
   ].filter((p) => !PARENT_DIR_GLOB_RE.test(p));

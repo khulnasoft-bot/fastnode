@@ -1,8 +1,8 @@
-Set up [TanStack Start](https://tanstack.com/start) on [Rsbuild](https://rsbuild.rs) with Nitro, using the experimental `nitro/rsbuild` plugin: server-side rendering, file-based routing, server functions and API routes.
+Set up [TanStack Start](https://tanstack.com/start) on [Rsbuild](https://rsbuild.rs) with FastNode, using the experimental `fastnode/rsbuild` plugin: server-side rendering, file-based routing, server functions and API routes.
 
 ## Overview
 
-1. Add the React, TanStack Start and Nitro plugins to your Rsbuild config
+1. Add the React, TanStack Start and FastNode plugins to your Rsbuild config
 2. Create a server entry using TanStack Start's server handler
 3. Configure the router with default components
 4. Define routes, server functions and API endpoints using file-based routing
@@ -13,21 +13,21 @@ Set up [TanStack Start](https://tanstack.com/start) on [Rsbuild](https://rsbuild
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { tanstackStart } from "@tanstack/react-start/plugin/rsbuild";
-import { nitro } from "nitro/rsbuild";
+import { fastnode } from "fastnode/rsbuild";
 
 export default defineConfig({
   plugins: [
     pluginReact(),
-    // Nitro serves the `ssr` environment (pages, server functions and server routes)
+    // FastNode serves the `ssr` environment (pages, server functions and server routes)
     tanstackStart({ rsbuild: { installDevServerMiddleware: false } }),
-    nitro(),
+    fastnode(),
   ],
 });
 ```
 
-The `tanstackStart()` plugin adds the `client` and `ssr` Rsbuild environments. Nitro serves the client assets and uses the `ssr` environment as its renderer, in development and in production.
+The `tanstackStart()` plugin adds the `client` and `ssr` Rsbuild environments. FastNode serves the client assets and uses the `ssr` environment as its renderer, in development and in production.
 
-Set `rsbuild.installDevServerMiddleware: false`: in development, Nitro handles all requests to the `ssr` environment, including server function calls (`/_serverFn/*`), instead of the dev middleware of TanStack Start.
+Set `rsbuild.installDevServerMiddleware: false`: in development, FastNode handles all requests to the `ssr` environment, including server function calls (`/_serverFn/*`), instead of the dev middleware of TanStack Start.
 
 ## 2. Create the Server Entry
 
@@ -81,7 +81,7 @@ API routes are defined in `src/routes/api/` with `server.handlers`.
 ## Commands
 
 - `rsbuild dev`: development server, with reload on server changes and HMR for the client.
-- `rsbuild build`: builds the client and the server into `.output/`, with any Nitro deployment preset.
-- `rsbuild preview`: serves the production build with Nitro.
+- `rsbuild build`: builds the client and the server into `.output/`, with any FastNode deployment preset.
+- `rsbuild preview`: serves the production build with FastNode.
 
-The prerendering and SPA mode of TanStack Start load the server build from the output directory of TanStack Start, which Nitro replaces: use the [prerender options](/config/routing#prerender) of Nitro instead.
+The prerendering and SPA mode of TanStack Start load the server build from the output directory of TanStack Start, which FastNode replaces: use the [prerender options](/config/routing#prerender) of FastNode instead.

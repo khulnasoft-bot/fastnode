@@ -5,7 +5,7 @@ import type { ViteDevServer } from "vite";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 
 const { createBuilder, createServer } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 const root = fileURLToPath(new URL("./base-url-redirect-fixture", import.meta.url));
@@ -48,7 +48,7 @@ describe("vite:baseURL redirect (production)", () => {
     const builder = await createBuilder({
       root,
       logLevel: "warn",
-      nitro: { preset: "standard", output: { dir: outDir } },
+      fastnode: { preset: "standard", output: { dir: outDir } },
     });
     await builder.buildApp();
     const { default: entry } = await import(pathToFileURL(join(outDir, "server/index.mjs")).href);

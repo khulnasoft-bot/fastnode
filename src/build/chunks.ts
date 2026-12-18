@@ -1,4 +1,4 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import type { GetManualChunk } from "rollup";
 import { isAbsolute, normalize } from "pathe";
 
@@ -10,7 +10,7 @@ const RSPACK_PLACEHOLDER_RE = /\[(id|name|runtime|(?:full|chunk|content)?hash)\]
 
 const COMMONJS_HELPERS_ID = "\0commonjsHelpers.js";
 
-export const NODE_MODULES_RE = /node_modules[/\\](?!(?:nitro|nitro-nightly)[/\\])[^.]/;
+export const NODE_MODULES_RE = /node_modules[/\\](?!(?:fastnode|fastnode-nightly)[/\\])[^.]/;
 
 export function libChunkName(id: string) {
   const pkgName = pathToPkgName(id);
@@ -20,14 +20,14 @@ export function libChunkName(id: string) {
 /** Rollup `manualChunks` for library (`node_modules`) chunks. */
 export const libManualChunks: GetManualChunk = (id, { getModuleInfo }) => {
   // Shared by every converted CommonJS module. Rollup would move it into the first library chunk
-  // that needs it, making unrelated library chunks import each other (nitrojs/nitro#4053).
+  // that needs it, making unrelated library chunks import each other (khulnasoft-bot/fastnode#4053).
   const isHelpers = id === COMMONJS_HELPERS_ID;
   if (!isHelpers && !NODE_MODULES_RE.test(id)) {
     return;
   }
   // Rollup passes every loaded module, including ones only loaded by plugins via `this.load()`
   // (e.g. commonjs probing an import that is then externalized). Their imports are never linked,
-  // and assigning them to a chunk crashes rendering (nitrojs/nitro#4471).
+  // and assigning them to a chunk crashes rendering (khulnasoft-bot/fastnode#4471).
   const info = getModuleInfo(id);
   if (
     info &&
@@ -42,13 +42,13 @@ export const libManualChunks: GetManualChunk = (id, { getModuleInfo }) => {
 };
 
 /** Rolldown `codeSplitting` group for library (`node_modules`) chunks. */
-export function libChunksGroup(nitro: Nitro) {
+export function libChunksGroup(fastnode: FastNode) {
   const group = {
     test: NODE_MODULES_RE,
     name: (id: string) => libChunkName(id),
     // A package's chunk also takes in the packages it imports. Without this, startup code that imports one of them
     // loads the whole chunk, lazy routes' dependencies included.
-    entriesAware: nitro.options.experimental.entriesAwareLibChunks !== false,
+    entriesAware: fastnode.options.experimental.entriesAwareLibChunks !== false,
   };
   // Rolldown >= 1.2.10 warns without `debugName`, older versions reject unknown (enumerable) keys
   Object.defineProperty(group, "debugName", { value: "libs" });
@@ -65,7 +65,7 @@ export function pathToPkgName(path: string): string | undefined {
   return pkgName;
 }
 
-export function getChunkName(chunk: { name: string; moduleIds: string[] }, nitro: Nitro) {
+export function getChunkName(chunk: { name: string; moduleIds: string[] }, fastnode: FastNode) {
   // Known groups
   if (chunk.name === "rolldown-runtime") {
     return "_runtime.mjs";
@@ -95,7 +95,7 @@ export function getChunkName(chunk: { name: string; moduleIds: string[] }, nitro
     return `_chunks/${chunk.name}.mjs`;
   }
 
-  // Module paths have `\` separators on Windows, unlike Nitro's handler paths
+  // Module paths have `\` separators on Windows, unlike FastNode's handler paths
   const ids = chunk.moduleIds
     .filter((id) => !virtualRe.test(id))
     .map((id) => (isAbsolute(id) ? normalize(id) : id));
@@ -119,29 +119,29 @@ export function getChunkName(chunk: { name: string; moduleIds: string[] }, nitro
   }
 
   // Chunks from generated code
-  if (ids.every((id) => id.startsWith(nitro.options.buildDir))) {
+  if (ids.every((id) => id.startsWith(fastnode.options.buildDir))) {
     return `_build/[name].mjs`;
   }
 
   // Try to match user defined routes or tasks
   const mainId = ids.at(-1);
   if (mainId) {
-    const routeHandler = nitro.routing.routes.routes
+    const routeHandler = fastnode.routing.routes.routes
       .flatMap((h) => h.data)
       .find((h) => h.handler === mainId);
     if (routeHandler?.route) {
       let routePath = routeToFsPath(routeHandler.route);
-      if (nitro.options.builder === "rollup") {
+      if (fastnode.options.builder === "rollup") {
         // rollup treats [name] in chunkFileNames as an invalid placeholder
         routePath = routePath.replace(/\[/g, "%5B").replace(/\]/g, "%5D");
-      } else if (nitro.options.builder === "rspack") {
+      } else if (fastnode.options.builder === "rspack") {
         // rspack replaces these placeholders in chunk file names (other brackets are kept)
         routePath = routePath.replace(RSPACK_PLACEHOLDER_RE, "_$1_");
       }
       return `_routes/${routePath}.mjs`;
     }
 
-    const taskHandler = Object.entries(nitro.options.tasks).find(
+    const taskHandler = Object.entries(fastnode.options.tasks).find(
       ([_, task]) => task.handler === mainId
     );
     if (taskHandler) {

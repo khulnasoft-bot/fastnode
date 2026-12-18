@@ -37,34 +37,34 @@ describe("resolveVersion", async () => {
   const { resolveVersion } = await import("../../../scripts/bump-version.ts");
 
   const cases = [
-    { name: "no existing versions", existing: [], expected: "3.0.260311-beta" },
-    { name: "one existing version", existing: ["3.0.260311-beta"], expected: "3.0.260311-beta.2" },
+    { name: "no existing versions", existing: [], expected: "1.0.260311-beta" },
+    { name: "one existing version", existing: ["1.0.260311-beta"], expected: "1.0.260311-beta.2" },
     {
       name: "multiple existing versions",
-      existing: ["3.0.260311-beta", "3.0.260311-beta.2"],
-      expected: "3.0.260311-beta.3",
+      existing: ["1.0.260311-beta", "1.0.260311-beta.2"],
+      expected: "1.0.260311-beta.3",
     },
     {
       name: "other dates only",
-      existing: ["3.0.260310-beta", "3.0.260310-beta.3"],
-      expected: "3.0.260311-beta",
+      existing: ["1.0.260310-beta", "1.0.260310-beta.3"],
+      expected: "1.0.260311-beta",
     },
     {
       name: "without prerelease tag",
-      existing: ["3.0.260311-1", "3.0.260311-2"],
-      expected: "3.0.260311-3",
+      existing: ["1.0.260311-1", "1.0.260311-2"],
+      expected: "1.0.260311-3",
       prerelease: "",
     },
     {
       name: "without prerelease, no existing",
       existing: [],
-      expected: "3.0.260311",
+      expected: "1.0.260311",
       prerelease: "",
     },
     {
       name: "rc channel",
-      existing: ["3.0.260311-beta", "3.0.260311-rc"],
-      expected: "3.0.260311-rc.2",
+      existing: ["1.0.260311-beta", "1.0.260311-rc"],
+      expected: "1.0.260311-rc.2",
       prerelease: "rc",
     },
   ];
@@ -73,7 +73,7 @@ describe("resolveVersion", async () => {
     it(`${name}: ${existing.join(", ") || "(none)"} → ${expected}`, async () => {
       mockRegistry(existing);
       const version = await resolveVersion(
-        "nitro",
+        "fastnode",
         "260311",
         ...(prerelease !== undefined ? [prerelease] : [])
       );

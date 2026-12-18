@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isBun } from "std-env";
-import { build } from "nitro/builder";
+import { build } from "fastnode/builder";
 import { Server } from "node:http";
 import type { CallHandler, Context } from "../tests.ts";
 
@@ -29,9 +29,9 @@ export function httpSuite(ctx: Context, callHandler: CallHandler) {
     expect(JSON.parse(headers["x-fast-response"] as string)).toEqual({
       // srvx `FastResponse` is the native `Response` outside of Node.js
       fast:
-        ctx.nitro!.options.node &&
+        ctx.fastnode!.options.node &&
         !["bun", "deno-server", "standard"].includes(ctx.preset) &&
-        !ctx.nitro!.options.exportConditions?.includes("bun"),
+        !ctx.fastnode!.options.exportConditions?.includes("bun"),
       statics: true,
       subclass: true,
     });
@@ -39,7 +39,7 @@ export function httpSuite(ctx: Context, callHandler: CallHandler) {
 
   // On Bun, the dev worker closes the socket and the dev proxy responds with 500 instead of 413
   // https://github.com/unjs/env-runner/issues/97
-  it.runIf(["bun", "deno-server", "nitro-dev"].includes(ctx.preset) && !(ctx.isDev && isBun))(
+  it.runIf(["bun", "deno-server", "fastnode-dev"].includes(ctx.preset) && !(ctx.isDev && isBun))(
     "Server entry options are passed to srvx",
     async () => {
       const small = await callHandler({
@@ -104,7 +104,7 @@ export function httpSuite(ctx: Context, callHandler: CallHandler) {
     const { data: helloData } = await callHandler({ url: "/api/hello" });
     expect(helloData).to.toMatchObject({ message: "Hello API" });
 
-    if (ctx.nitro?.options.serveStatic) {
+    if (ctx.fastnode?.options.serveStatic) {
       // /api/hey is expected to be prerendered
       const { data: heyData } = await callHandler({ url: "/api/hey" });
       expect(heyData).to.have.string("Hey API");
@@ -141,7 +141,7 @@ export function httpSuite(ctx: Context, callHandler: CallHandler) {
       },
     });
     expect(data.url).toBe("/api/echo?foo=bar");
-    if (!(ctx.preset === "vercel" && ctx.nitro?.options.vercel?.entryFormat === "node")) {
+    if (!(ctx.preset === "vercel" && ctx.fastnode?.options.vercel?.entryFormat === "node")) {
       // TODO: Investigate why headers are missing in this case
       expect(data.headers["x-test"]).toBe("foobar");
     }
@@ -179,7 +179,7 @@ export function httpSuite(ctx: Context, callHandler: CallHandler) {
     const { data } = await callHandler({
       url: "/stream",
     });
-    expect(data).toBe("nitroisawesome");
+    expect(data).toBe("fastnodeisawesome");
   });
 
   describe("headers", () => {

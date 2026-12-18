@@ -1,13 +1,13 @@
-import "#nitro/virtual/polyfills";
-import { useNitroApp } from "nitro/app";
+import "#fastnode/virtual/polyfills";
+import { useFastNodeApp } from "fastnode/app";
 
 import { Server } from "node:http";
 import type { NodeHttp1Handler } from "srvx";
 import { toNodeHandler } from "srvx/node";
 
-const nitroApp = useNitroApp();
+const fastNodeApp = useFastNodeApp();
 
-const server = new Server(toNodeHandler(nitroApp.fetch) as NodeHttp1Handler);
+const server = new Server(toNodeHandler(fastNodeApp.fetch) as NodeHttp1Handler);
 
 // @ts-ignore
 server.listen(3000, (err) => {

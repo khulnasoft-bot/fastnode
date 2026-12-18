@@ -1,4 +1,4 @@
-import { defineHandler, defineWebSocketHandler } from "nitro";
+import { defineHandler, defineWebSocketHandler } from "fastnode";
 
 const ws = defineWebSocketHandler({
   open(peer) {

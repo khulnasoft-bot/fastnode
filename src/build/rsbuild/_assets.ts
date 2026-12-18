@@ -1,8 +1,8 @@
 import type { Compiler, Module, Stats } from "@rspack/core";
-import type { NitroRsbuildContext } from "./_context.ts";
+import type { FastNodeRsbuildContext } from "./_context.ts";
 import { relative } from "pathe";
 import { joinURL } from "ufo";
-import { useNitro } from "./_context.ts";
+import { useFastNode } from "./_context.ts";
 import {
   ASSETS_RUNTIME_CODE,
   EMPTY_ASSETS,
@@ -14,21 +14,21 @@ import {
 export type ClientAssets = Record<string, Record<string, AssetsResult>>;
 
 /** Client assets of the `?assets` imports (shared with services in development). */
-export const ASSETS_ID = "#nitro/virtual/rsbuild-assets";
+export const ASSETS_ID = "#fastnode/virtual/rsbuild-assets";
 
-const NAME = "nitro:assets-import";
+const NAME = "fastnode:assets-import";
 
 const ASSETS_QUERY_RE = /\?(?:.*&)?assets(?:[=&]|$)/;
 
 /**
- * `?assets` imports of the server environments (`nitro` and services): the default export is the
+ * `?assets` imports of the server environments (`fastnode` and services): the default export is the
  * scripts and styles of a module in a client environment (`?assets=<env>`, `client` is the
  * environment owning pages, which `?assets` also targets). Imports are replaced by a module reading
  * the assets collected from the client build ({@link ASSETS_ID}), so that server environments do not
  * wait for the client.
  */
-export function setupAssetsImport(ctx: NitroRsbuildContext, compilers: Compiler[]) {
-  const nitro = useNitro(ctx);
+export function setupAssetsImport(ctx: FastNodeRsbuildContext, compilers: Compiler[]) {
+  const fastnode = useFastNode(ctx);
   const imports = new Map<string, { envs: string[]; key: string; request: string }>();
   for (const compiler of compilers) {
     const isClient = ctx.clientEnvs.includes(compiler.name!);
@@ -43,7 +43,7 @@ export function setupAssetsImport(ctx: NitroRsbuildContext, compilers: Compiler[
         }
         const { filename, query } = parseIdQuery(data.request);
         const path = await resolve(compiler, data.context, filename);
-        const key = relative(nitro.options.rootDir, path);
+        const key = relative(fastnode.options.rootDir, path);
         const envs = targetEnvs(ctx, query.assets || "client");
         imports.set(`${envs}:${key}`, { envs, key, request: data.request });
         data.request = jsDataURI(
@@ -68,7 +68,7 @@ export function setupAssetsImport(ctx: NitroRsbuildContext, compilers: Compiler[
           !isLazy(env)
         ) {
           warned.add(id);
-          nitro.logger.warn(
+          fastnode.logger.warn(
             `\`${request}\`: \`${key}\` is not an entry or a dynamic import of the \`${env}\` environment, its assets are empty.`
           );
         }
@@ -78,7 +78,7 @@ export function setupAssetsImport(ctx: NitroRsbuildContext, compilers: Compiler[
 }
 
 /** Code of the {@link ASSETS_ID} module. */
-export function assetsTemplate(ctx: NitroRsbuildContext): string {
+export function assetsTemplate(ctx: FastNodeRsbuildContext): string {
   return /* js */ `${ASSETS_RUNTIME_CODE}
 const clientAssets = ${JSON.stringify(ctx.clientAssets || {})};
 export function assets(envs, key) {
@@ -133,7 +133,7 @@ export function collectClientAssets(stats: Stats, rootDir: string): Record<strin
 }
 
 /** Client environments of an `?assets` query value (none for server environments). */
-function targetEnvs(ctx: NitroRsbuildContext, value: string): string[] {
+function targetEnvs(ctx: FastNodeRsbuildContext, value: string): string[] {
   if (ctx.clientEnvs.includes(value)) {
     return [value];
   }

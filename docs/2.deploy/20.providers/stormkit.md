@@ -1,6 +1,6 @@
 # Stormkit
 
-> Deploy Nitro apps to Stormkit.
+> Deploy FastNode apps to Stormkit.
 
 **Preset:** `stormkit`
 

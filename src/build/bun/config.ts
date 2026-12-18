@@ -1,4 +1,4 @@
-import type { BunConfig, Nitro } from "nitro/types";
+import type { BunConfig, FastNode } from "fastnode/types";
 import type { Plugin } from "rollup";
 import { defu } from "defu";
 import alias from "@rollup/plugin-alias";
@@ -12,32 +12,32 @@ import { PluginContainer } from "./_plugins.ts";
 import { fromRollupConfig } from "./_rollup-config.ts";
 
 export async function getBunConfig(
-  nitro: Nitro
+  fastnode: FastNode
 ): Promise<{ config: BunConfig; container: PluginContainer }> {
-  const base = await baseBuildConfig(nitro);
+  const base = await baseBuildConfig(fastnode);
 
-  const tsc = nitro.options.typescript.tsConfig?.compilerOptions;
+  const tsc = fastnode.options.typescript.tsConfig?.compilerOptions;
 
-  const rollupConfig = await fromRollupConfig(nitro);
+  const rollupConfig = await fromRollupConfig(fastnode);
 
-  const config: BunConfig = defu(nitro.options.bunConfig, rollupConfig.config, {
-    root: nitro.options.rootDir,
-    target: nitro.options.preset === "bun" ? "bun" : nitro.options.node ? "node" : "browser",
-    external: nitro.options.node ? [...base.env.external] : [],
-    conditions: nitro.options.exportConditions,
+  const config: BunConfig = defu(fastnode.options.bunConfig, rollupConfig.config, {
+    root: fastnode.options.rootDir,
+    target: fastnode.options.preset === "bun" ? "bun" : fastnode.options.node ? "node" : "browser",
+    external: fastnode.options.node ? [...base.env.external] : [],
+    conditions: fastnode.options.exportConditions,
     naming: {
       entry: "index.mjs",
       chunk: "_chunks/[name]-[hash].mjs",
       asset: "_assets/[name]-[hash].[ext]",
     },
-    minify: !!nitro.options.minify,
-    sourcemap: nitro.options.sourcemap ? "linked" : "none",
+    minify: !!fastnode.options.minify,
+    sourcemap: fastnode.options.sourcemap ? "linked" : "none",
     jsx: {
       runtime: tsc?.jsx === "react" ? "classic" : "automatic",
       factory: tsc?.jsxFactory,
       fragment: tsc?.jsxFragmentFactory,
       importSource: tsc?.jsxImportSource,
-      development: nitro.options.dev,
+      development: fastnode.options.dev,
     },
     // `process.env` is read at runtime (Bun inlines `NODE_ENV` even with `env: "disable"`)
     env: "disable",
@@ -45,27 +45,27 @@ export async function getBunConfig(
     metafile: true,
   } satisfies BunConfig) as BunConfig;
   // Replaced, not concatenated (`defu` merges arrays)
-  config.entrypoints = nitro.options.bunConfig?.entrypoints ?? [nitro.options.entry];
+  config.entrypoints = fastnode.options.bunConfig?.entrypoints ?? [fastnode.options.entry];
 
-  const plugins = (await withBuildPlugins(nitro, [
+  const plugins = (await withBuildPlugins(fastnode, [
     ...rollupConfig.plugins,
-    // Bun has no `neutral` target: builtins of runtimes without `node` are handled by Nitro
-    builtinExternals(base.env, { node: nitro.options.node }),
-    ...(await baseBuildPlugins(nitro, base)),
+    // Bun has no `neutral` target: builtins of runtimes without `node` are handled by FastNode
+    builtinExternals(base.env, { node: fastnode.options.node }),
+    ...(await baseBuildPlugins(fastnode, base)),
     alias({ entries: base.aliases }),
     injectPlugin(base.env.inject),
     // Emitted files are read from the filesystem, which worker runtimes do not have
-    nitro.options.node && (await assetUrls(nitro)),
+    fastnode.options.node && (await assetUrls(fastnode)),
   ])) as (Plugin | false | undefined)[];
 
   const container = new PluginContainer(plugins.filter(Boolean) as Plugin[], {
-    rootDir: nitro.options.rootDir,
-    depPaths: nitro.options.deps?.paths,
-    conditions: nitro.options.exportConditions!,
+    rootDir: fastnode.options.rootDir,
+    depPaths: fastnode.options.deps?.paths,
+    conditions: fastnode.options.exportConditions!,
     extensions: base.extensions,
     isExternal: externalMatcher(config),
-    watchMode: nitro.options.dev,
-    onWarn: (message) => nitro.logger.warn(message),
+    watchMode: fastnode.options.dev,
+    onWarn: (message) => fastnode.logger.warn(message),
   });
   config.plugins = [...(config.plugins || []), bunPlugin(container)];
 

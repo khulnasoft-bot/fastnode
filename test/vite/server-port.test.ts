@@ -1,17 +1,17 @@
 import { fileURLToPath } from "node:url";
 import type { UserConfig } from "vite";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import { afterEach, describe, expect, test, vi } from "vitest";
-import { nitro } from "../../src/vite.ts";
+import { fastnode } from "../../src/vite.ts";
 
 const { resolveConfig } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 const rootDir = fileURLToPath(new URL("./server-port-fixture", import.meta.url));
 
 describe("vite: server port", () => {
-  const instances: Nitro[] = [];
+  const instances: FastNode[] = [];
 
   afterEach(async () => {
     vi.unstubAllEnvs();
@@ -26,7 +26,10 @@ describe("vite: server port", () => {
         configFile: false,
         logLevel: "silent",
         ...userConfig,
-        plugins: [nitro(), { name: "capture", nitro: { setup: (n) => void instances.push(n) } }],
+        plugins: [
+          fastnode(),
+          { name: "capture", fastnode: { setup: (n) => void instances.push(n) } },
+        ],
       },
       "serve",
       "production",

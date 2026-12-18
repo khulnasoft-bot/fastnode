@@ -9,11 +9,11 @@ describe("prerender malformed links", () => {
   });
 
   it("skips a crawled link it cannot decode and still crawls the page", async () => {
-    const { nitro, outDir } = await prerenderFixture("malformed-href-fixture", {
+    const { fastnode, outDir } = await prerenderFixture("malformed-href-fixture", {
       config: { prerender: { crawlLinks: true, routes: ["/"], failOnError: true } },
     });
 
-    expect(nitro._prerenderedRoutes!.map((route) => route.route)).toEqual(["/", "/about"]);
+    expect(fastnode._prerenderedRoutes!.map((route) => route.route)).toEqual(["/", "/about"]);
     expect(await readFile(join(outDir, "public/index.html"), "utf8")).toContain(
       `<a href="/price/100%">price</a>`
     );

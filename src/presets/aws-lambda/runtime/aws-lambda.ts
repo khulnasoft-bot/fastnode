@@ -1,12 +1,12 @@
-import "#nitro/virtual/polyfills";
+import "#fastnode/virtual/polyfills";
 import { handleLambdaEvent } from "srvx/aws-lambda";
-import { useNitroApp } from "nitro/app";
+import { useFastNodeApp } from "fastnode/app";
 
 import type { AwsLambdaEvent } from "srvx/aws-lambda";
 import type { Context } from "aws-lambda";
 
-const nitroApp = useNitroApp();
+const fastNodeApp = useFastNodeApp();
 
 export async function handler(event: AwsLambdaEvent, context: Context) {
-  return handleLambdaEvent(nitroApp.fetch, event, context);
+  return handleLambdaEvent(fastNodeApp.fetch, event, context);
 }

@@ -6,7 +6,7 @@ import { joinURL } from "ufo";
 import { beforeAll, afterAll, describe, expect, test } from "vitest";
 
 const { createServer, version } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 describe.each([
@@ -30,8 +30,8 @@ describe.each([
         environments: clientInput
           ? { client: { build: { rollupOptions: { input: `${rootDir}/${clientInput}` } } } }
           : undefined,
-        nitro: {
-          vite: { path: import.meta.resolve(process.env.NITRO_VITE_PKG || "vite") },
+        fastnode: {
+          vite: { path: import.meta.resolve(process.env.FASTNODE_VITE_PKG || "vite") },
         },
       });
       await server.listen("0" as unknown as number);
@@ -134,7 +134,7 @@ describe.each(["/", "/app/"])("vite:html template ?url assets (base: %s)", (base
       request("package.json"),
       request("missing.json"),
     ]);
-    // Outside a Nitro `baseURL`, the renderer does not match and Nitro redirects into the base
+    // Outside a FastNode `baseURL`, the renderer does not match and FastNode redirects into the base
     expect(existing.statusCode).toBe(base === "/" ? 200 : 302);
     expect(existing.statusCode).toBe(missing.statusCode);
     expect(existing.headers["content-type"]).toBe(missing.headers["content-type"]);

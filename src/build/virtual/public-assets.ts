@@ -2,8 +2,8 @@ import { promises as fsp } from "node:fs";
 import { etag as createEtag } from "etag";
 import { glob } from "tinyglobby";
 import mime from "mime";
-import type { Nitro } from "nitro/types";
-import type { PublicAsset } from "nitro/types";
+import type { FastNode } from "fastnode/types";
+import type { PublicAsset } from "fastnode/types";
 import { relative, resolve } from "pathe";
 import { decode, joinURL, withTrailingSlash } from "ufo";
 import { runParallel } from "../../utils/parallel.ts";
@@ -12,7 +12,7 @@ import { globPublicAssets } from "../assets.ts";
 import { getFileEtag } from "../../utils/etag.ts";
 
 const readAssetHandler: Record<
-  Exclude<Nitro["options"]["serveStatic"] | "true" | "false", boolean>,
+  Exclude<FastNode["options"]["serveStatic"] | "true" | "false", boolean>,
   "node" | "null" | "inline"
 > = {
   true: "node",
@@ -21,18 +21,18 @@ const readAssetHandler: Record<
   inline: "inline",
 };
 
-export default function publicAssets(nitro: Nitro) {
+export default function publicAssets(fastnode: FastNode) {
   return [
     // public-assets-data
     {
-      id: "#nitro/virtual/public-assets-data",
+      id: "#fastnode/virtual/public-assets-data",
       template: async () => {
         const assets: Record<string, PublicAsset> = {};
 
-        if (nitro.options.dev) {
-          for (const asset of nitro.options.publicAssets) {
-            for (const file of await globPublicAssets(nitro, asset)) {
-              const assetId = joinURL(nitro.options.baseURL, asset.baseURL || "/", file);
+        if (fastnode.options.dev) {
+          for (const asset of fastnode.options.publicAssets) {
+            for (const file of await globPublicAssets(fastnode, asset)) {
+              const assetId = joinURL(fastnode.options.baseURL, asset.baseURL || "/", file);
               let type = mime.getType(file) || "text/plain";
               if (type.startsWith("text")) {
                 type += "; charset=utf-8";
@@ -50,7 +50,7 @@ export default function publicAssets(nitro: Nitro) {
         }
 
         const files = await glob("**", {
-          cwd: nitro.options.output.publicDir,
+          cwd: fastnode.options.output.publicDir,
           absolute: false,
           dot: true,
         });
@@ -62,18 +62,18 @@ export default function publicAssets(nitro: Nitro) {
             if (mimeType.startsWith("text")) {
               mimeType += "; charset=utf-8";
             }
-            const fullPath = resolve(nitro.options.output.publicDir, id);
+            const fullPath = resolve(fastnode.options.output.publicDir, id);
             const stat = await fsp.stat(fullPath);
 
             // The file content is only needed in memory to inline it
             const assetData =
-              nitro.options.serveStatic === "inline" ? await fsp.readFile(fullPath) : undefined;
+              fastnode.options.serveStatic === "inline" ? await fsp.readFile(fullPath) : undefined;
             const etag = assetData
               ? createEtag(assetData)
               : await getFileEtag(fullPath, { size: stat.size });
 
             const assetId = joinURL(
-              nitro.options.baseURL,
+              fastnode.options.baseURL,
               id.replace(/(?:%[\da-f]{2})+/gi, (escapes) => decode(escapes))
             );
 
@@ -87,18 +87,18 @@ export default function publicAssets(nitro: Nitro) {
             }
 
             assets[assetId] = {
-              type: getPrerenderMeta(nitro)[assetId]?.contentType || mimeType,
+              type: getPrerenderMeta(fastnode)[assetId]?.contentType || mimeType,
               encoding,
               etag,
               mtime:
-                nitro.options.assetsMtime === false
+                fastnode.options.assetsMtime === false
                   ? ""
-                  : (nitro.options.assetsMtime instanceof Date
-                      ? nitro.options.assetsMtime
+                  : (fastnode.options.assetsMtime instanceof Date
+                      ? fastnode.options.assetsMtime
                       : stat.mtime
                     ).toJSON(),
               size: stat.size,
-              path: relative(nitro.options.output.serverDir, fullPath),
+              path: relative(fastnode.options.output.serverDir, fullPath),
               data: assetData?.toString("base64"),
             };
           },
@@ -121,25 +121,25 @@ export default function publicAssets(nitro: Nitro) {
 
     // public-assets
     {
-      id: "#nitro/virtual/public-assets",
+      id: "#fastnode/virtual/public-assets",
       template: () => {
         const publicAssetBases = Object.fromEntries(
-          nitro.options.publicAssets
+          fastnode.options.publicAssets
             .filter((dir) => !dir.fallthrough && dir.baseURL !== "/")
             .map((dir) => [
-              withTrailingSlash(joinURL(nitro.options.baseURL, dir.baseURL || "/")),
+              withTrailingSlash(joinURL(fastnode.options.baseURL, dir.baseURL || "/")),
               { maxAge: dir.maxAge },
             ])
         );
 
         // prettier-ignore
-        type _serveStaticAsKey = Exclude<typeof nitro.options.serveStatic, boolean> | "true" | "false";
+        type _serveStaticAsKey = Exclude<typeof fastnode.options.serveStatic, boolean> | "true" | "false";
         // prettier-ignore
-        const handlerName = readAssetHandler[nitro.options.serveStatic as _serveStaticAsKey] || "null";
-        const readAssetImport = `#nitro/virtual/public-assets-${handlerName}`;
+        const handlerName = readAssetHandler[fastnode.options.serveStatic as _serveStaticAsKey] || "null";
+        const readAssetImport = `#fastnode/virtual/public-assets-${handlerName}`;
 
         return /* js */ `
-import assets from '#nitro/virtual/public-assets-data'
+import assets from '#fastnode/virtual/public-assets-data'
 export { readAsset } from "${readAssetImport}"
 export const publicAssetBases = ${JSON.stringify(publicAssetBases)}
 
@@ -240,18 +240,18 @@ export function resolveAsset (id, encodings) {
 
     // public-assets-node
     {
-      id: "#nitro/virtual/public-assets-node",
+      id: "#fastnode/virtual/public-assets-node",
       template: () => {
-        // Dev asset paths are absolute, and the Vite dev runner does not set `__nitro_main__`
-        const path = nitro.options.dev
+        // Dev asset paths are absolute, and the Vite dev runner does not set `__fastnode_main__`
+        const path = fastnode.options.dev
           ? "assets[id].path"
-          : "resolve(dirname(fileURLToPath(globalThis.__nitro_main__)), assets[id].path)";
+          : "resolve(dirname(fileURLToPath(globalThis.__fastnode_main__)), assets[id].path)";
         return /* js */ `
 import { promises as fsp } from 'node:fs'
 import { Readable } from 'node:stream'
 import { fileURLToPath } from 'node:url'
 import { resolve, dirname } from 'node:path'
-import assets from '#nitro/virtual/public-assets-data'
+import assets from '#fastnode/virtual/public-assets-data'
 // Larger files are streamed: fsp.readFile refuses files over 2 GiB, and streaming
 // responses lose their Content-Length on some runtimes, so small files stay buffered
 const MAX_BUFFERED_SIZE = 2 ** 30
@@ -274,7 +274,7 @@ async function readStream (path, range) {
 
     // public-assets-null
     {
-      id: "#nitro/virtual/public-assets-null",
+      id: "#fastnode/virtual/public-assets-null",
       template: () => {
         return /* js */ `
     export function readAsset (id) {
@@ -285,10 +285,10 @@ async function readStream (path, range) {
 
     // public-assets-inline
     {
-      id: "#nitro/virtual/public-assets-inline",
+      id: "#fastnode/virtual/public-assets-inline",
       template: () => {
         return /* js */ `
-  import assets from '#nitro/virtual/public-assets-data'
+  import assets from '#fastnode/virtual/public-assets-data'
   export function readAsset (id) {
     if (!assets[id]) { return undefined }
     if (assets[id]._data) { return assets[id]._data }

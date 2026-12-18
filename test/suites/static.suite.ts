@@ -1,11 +1,11 @@
 import { promises as fsp } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { resolve } from "pathe";
-import { build, prerender } from "nitro/builder";
+import { build, prerender } from "fastnode/builder";
 import { fixtureDir, type CallHandler, type Context } from "../tests.ts";
 
 export function staticSuite(ctx: Context, callHandler: CallHandler) {
-  if (ctx.nitro!.options.serveStatic) {
+  if (ctx.fastnode!.options.serveStatic) {
     it("serve static asset /favicon.ico", async () => {
       const { status, headers } = await callHandler({ url: "/favicon.ico" });
       expect(status).toBe(200);
@@ -119,7 +119,7 @@ export function staticSuite(ctx: Context, callHandler: CallHandler) {
       }
     );
 
-    it.runIf(ctx.nitro!.options.prerender.autoSubfolderIndex)(
+    it.runIf(ctx.fastnode!.options.prerender.autoSubfolderIndex)(
       "serves a directory index for its directory path",
       async () => {
         for (const url of ["/prerender", "/prerender/"]) {

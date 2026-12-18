@@ -1,4 +1,4 @@
-import type { Nitro, NitroConfig } from "nitro/types";
+import type { FastNode, FastNodeConfig } from "fastnode/types";
 import { createHooks } from "hookable";
 import { describe, expect, it, vi } from "vitest";
 
@@ -24,13 +24,13 @@ describe("dev server reload of a booting worker", () => {
     "serves an in-flight request with the next worker (next worker ready first: %s)",
     async (nextReadyFirst) => {
       runners.length = 0;
-      const { nitro, devServer } = createServer();
-      await nitro.hooks.callHook("dev:reload");
+      const { fastnode, devServer } = createServer();
+      await fastnode.hooks.callHook("dev:reload");
       const res = devServer.fetch(new Request("http://localhost/"));
       await vi.waitFor(() => expect(runners[0]?.fetches).toBe(1));
 
       // A rebuild replaces the worker before it is ready
-      await nitro.hooks.callHook("dev:reload");
+      await fastnode.hooks.callHook("dev:reload");
       await vi.waitFor(() => expect(runners).toHaveLength(2));
       expect(runners[0]!.closed).toBe(true);
       // The closed worker answers once it polls for its address, before or after the next one is ready
@@ -52,8 +52,8 @@ describe("dev server reload of a booting worker", () => {
 
   it("waits for a worker still booting after its own address wait", async () => {
     runners.length = 0;
-    const { nitro, devServer } = createServer();
-    await nitro.hooks.callHook("dev:reload");
+    const { fastnode, devServer } = createServer();
+    await fastnode.hooks.callHook("dev:reload");
     const res = devServer.fetch(new Request("http://localhost/"));
     await vi.waitFor(() => expect(runners[0]?.fetches).toBe(1));
 
@@ -70,8 +70,8 @@ describe("dev server reload of a booting worker", () => {
 
   it("keeps a 503 of the app when a reload drains its ready worker", async () => {
     runners.length = 0;
-    const { nitro, devServer } = createServer({ drain: true });
-    await nitro.hooks.callHook("dev:reload");
+    const { fastnode, devServer } = createServer({ drain: true });
+    await fastnode.hooks.callHook("dev:reload");
     await vi.waitFor(() => expect(runners).toHaveLength(1));
     runners[0]!.boot();
     runners[0]!.status = 503;
@@ -80,7 +80,7 @@ describe("dev server reload of a booting worker", () => {
     const res = devServer.fetch(new Request("http://localhost/"));
     await vi.waitFor(() => expect(runners[0]?.fetches).toBe(1));
 
-    await nitro.hooks.callHook("dev:reload");
+    await fastnode.hooks.callHook("dev:reload");
     await vi.waitFor(() => expect(runners).toHaveLength(2));
     runners[1]!.boot();
     respond();
@@ -94,8 +94,8 @@ describe("dev server reload of a booting worker", () => {
 
   it("keeps a 503 of the app when the worker booted after the request was sent", async () => {
     runners.length = 0;
-    const { nitro, devServer } = createServer({ drain: true });
-    await nitro.hooks.callHook("dev:reload");
+    const { fastnode, devServer } = createServer({ drain: true });
+    await fastnode.hooks.callHook("dev:reload");
     await vi.waitFor(() => expect(runners).toHaveLength(1));
     runners[0]!.status = 503;
     let respond!: () => void;
@@ -104,7 +104,7 @@ describe("dev server reload of a booting worker", () => {
     await vi.waitFor(() => expect(runners[0]?.fetches).toBe(1));
     runners[0]!.boot();
 
-    await nitro.hooks.callHook("dev:reload");
+    await fastnode.hooks.callHook("dev:reload");
     await vi.waitFor(() => expect(runners).toHaveLength(2));
     runners[1]!.boot();
     respond();
@@ -117,13 +117,13 @@ describe("dev server reload of a booting worker", () => {
   });
 });
 
-function createServer(devServer: NitroConfig["devServer"] = {}) {
-  const nitro = {
+function createServer(devServer: FastNodeConfig["devServer"] = {}) {
+  const fastnode = {
     logger: { info() {}, warn() {}, error() {} },
     hooks: createHooks(),
     options: {
       rootDir: "/app/",
-      buildDir: "/app/.nitro/",
+      buildDir: "/app/.fastnode/",
       baseURL: "/",
       output: { dir: "/app/.output", serverDir: "server" },
       devServer: { watch: [], devtoolsJson: false, runner: "node-worker", ...devServer },
@@ -131,8 +131,8 @@ function createServer(devServer: NitroConfig["devServer"] = {}) {
       publicAssets: [],
       devProxy: {},
     },
-  } as unknown as Nitro;
-  return { nitro, devServer: createDevServer(nitro) };
+  } as unknown as FastNode;
+  return { fastnode, devServer: createDevServer(fastnode) };
 }
 
 /** Like the env-runner runners: requests wait for the worker address, or get a 503 once closed (on the next poll). */

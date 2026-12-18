@@ -1,5 +1,5 @@
 // Core
-export { createNitro } from "./core/nitro.ts";
+export { createFastNode } from "./core/fastnode.ts";
 
 // Config loader
 export { loadOptions } from "./config/loader.ts";
@@ -14,7 +14,7 @@ export type { GetBuildInfoOptions } from "./build/info.ts";
 
 // Dev server
 export { createDevServer } from "./dev/server.ts";
-export type { NitroDevServer } from "./dev/server.ts";
+export type { FastNodeDevServer } from "./dev/server.ts";
 
 // Preview
 export { startPreview } from "./preview/preview.ts";

@@ -5,10 +5,10 @@ import type {
   LoaderContext,
   RspackPluginInstance,
 } from "@rspack/core";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import type { Plugin } from "rollup";
 import { join } from "pathe";
-import { runtimeDir } from "#nitro/meta";
+import { runtimeDir } from "#fastnode/meta";
 import { PluginHost } from "./_host.ts";
 import { VirtualPlaceholders } from "./_virtual.ts";
 import { chainSourceMaps } from "./_sourcemap.ts";
@@ -20,13 +20,13 @@ import type { ModuleResolverOptions } from "./_resolve.ts";
 import type { AssetSource } from "./_files.ts";
 import type { HookSourceMap, RawSourceMap, SourceMapStep } from "./_sourcemap.ts";
 
-const NAME = "nitro:rollup-plugins";
+const NAME = "fastnode:rollup-plugins";
 
 /** Loader running the `load` and `transform` hooks (see `runtime/internal/rspack/loader.mjs`). */
 export const LOADER_PATH: string = join(runtimeDir, "internal/rspack/loader.mjs");
 
 /**
- * Rspack plugin running Nitro's build plugins (Rollup plugin interface):
+ * Rspack plugin running FastNode's build plugins (Rollup plugin interface):
  * - `resolveId` before Rspack resolves a request (virtual modules, externals, aliases).
  * - `load` and `transform` with a pre-loader (virtual modules are loaded from placeholder files).
  * - `buildStart`, `buildEnd` (once all modules are built) and `renderChunk` (on emitted chunks).
@@ -47,12 +47,12 @@ export class RollupPluginsHost implements RspackPluginInstance {
   assetsWritten = false;
 
   constructor(
-    nitro: Nitro,
+    fastnode: FastNode,
     plugins: Plugin[],
     opts: Pick<ModuleResolverOptions, "externals" | "runtimeBuiltins" | "isExternal"> = {}
   ) {
-    this.virtual = new VirtualPlaceholders(join(nitro.options.buildDir, "rspack/virtual"));
-    this.host = new PluginHost(nitro, plugins, {
+    this.virtual = new VirtualPlaceholders(join(fastnode.options.buildDir, "rspack/virtual"));
+    this.host = new PluginHost(fastnode, plugins, {
       resolve: (source, importer, kind) => this.resolver.resolveWithRspack(source, importer, kind),
       getModuleIds: () =>
         this.compilation ? compilationModuleIds(this.compilation, this.toId) : [],
@@ -124,7 +124,7 @@ export class RollupPluginsHost implements RspackPluginInstance {
         if (!resolved) {
           // Bare and relative imports of virtual modules resolve from the root directory
           if (issuer && this.virtual.isVirtual(issuer)) {
-            data.context = this.host.nitro.options.rootDir;
+            data.context = this.host.fastnode.options.rootDir;
           }
           return;
         }

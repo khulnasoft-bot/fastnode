@@ -9,8 +9,8 @@ import { importOXC, walkAST } from "../../utils/oxc.ts";
 // is `undefined`, which causes both to throw at runtime. Those call sites are
 // rewritten to fall back to a synthetic `file:///` URL so that `createRequire`
 // and `new URL` succeed at module load time.
-// Ref: https://github.com/nitrojs/nitro/issues/4132
-// Ref: https://github.com/nitrojs/nitro/issues/5148
+// Ref: https://github.com/khulnasoft-bot/fastnode/issues/4132
+// Ref: https://github.com/khulnasoft-bot/fastnode/issues/5148
 //
 // When code-splitting is enabled, bundlers also hoist externalized `node:*`
 // built-in imports as bare side-effect imports (`import "node:buffer"`) into
@@ -21,10 +21,10 @@ import { importOXC, walkAST } from "../../utils/oxc.ts";
 // All rewrites target syntax, so they run on the parsed chunk rather than on
 // its text: chunks also carry module sources as string and template data, and
 // replacing inside those corrupts the data they ship.
-// Ref: https://github.com/nitrojs/nitro/issues/4526
+// Ref: https://github.com/khulnasoft-bot/fastnode/issues/4526
 export function cloudflareOutputRewrites(): Plugin {
   return {
-    name: "nitro:cloudflare-output-rewrites",
+    name: "fastnode:cloudflare-output-rewrites",
     renderChunk: {
       // After minification, so that renamed and single-line call sites are covered
       order: "post",

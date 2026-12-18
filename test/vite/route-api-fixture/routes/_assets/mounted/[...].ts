@@ -1,1 +1,1 @@
-export default () => "nitro";
+export default () => "fastnode";

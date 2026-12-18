@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
 import { join } from "pathe";
-import type { NitroOptions } from "nitro/types";
+import type { FastNodeOptions } from "fastnode/types";
 import { resolveServicesOptions } from "../../../src/config/resolvers/services.ts";
 
 const rootDir = fileURLToPath(new URL("../../vite/plugin-options-fixture", import.meta.url));
 
-function resolve(options: Partial<NitroOptions>) {
-  const resolved = { rootDir, scanDirs: [], services: {}, ...options } as NitroOptions;
+function resolve(options: Partial<FastNodeOptions>) {
+  const resolved = { rootDir, scanDirs: [], services: {}, ...options } as FastNodeOptions;
   resolveServicesOptions(resolved);
   return resolved.services;
 }

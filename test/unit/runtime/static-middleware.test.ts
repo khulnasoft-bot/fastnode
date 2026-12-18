@@ -13,7 +13,7 @@ const { lookup, isPublicAssetURL, readAsset } = vi.hoisted(() => ({
   readAsset: vi.fn(),
 }));
 
-vi.mock("#nitro/virtual/public-assets", () => ({
+vi.mock("#fastnode/virtual/public-assets", () => ({
   getAsset: (id: string) => lookup.current!.getAsset(id),
   hasAsset: (id: string) => lookup.current!.hasAsset(id),
   resolveAsset: (id: string, encodings: string[]) => lookup.current!.resolveAsset(id, encodings),

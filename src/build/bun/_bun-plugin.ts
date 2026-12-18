@@ -6,7 +6,7 @@ import { cleanId, isFile } from "./_hooks.ts";
 export function bunPlugin(container: PluginContainer): BunPlugin {
   const { virtualPaths } = container;
   return {
-    name: "nitro:plugins",
+    name: "fastnode:plugins",
     setup: (build) => {
       build.onResolve({ filter: /.*/ }, async (args) => {
         const isEntry = args.kind === "entry-point-build";

@@ -6,7 +6,7 @@ icon: i-logos-react
 
 # Rsbuild SSR with React
 
-> Server-side rendering with React in Nitro using Rsbuild.
+> Server-side rendering with React in FastNode using Rsbuild.
 
 <!-- automd:ui-code-tree src="../../examples/rsbuild-ssr-react" default="src/entry-server.tsx" ignore="README.md,GUIDE.md" expandAll -->
 
@@ -25,7 +25,7 @@ icon: i-logos-react
     "@rsbuild/plugin-react": "^2.1.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "nitro": "latest",
+    "fastnode": "latest",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
@@ -35,7 +35,7 @@ icon: i-logos-react
 ```ts [rsbuild.config.ts]
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
-import { nitro } from "nitro/rsbuild";
+import { fastnode } from "fastnode/rsbuild";
 
 export default defineConfig({
   source: {
@@ -43,13 +43,13 @@ export default defineConfig({
   },
   // Pages are rendered by the server entry
   tools: { htmlPlugin: false },
-  plugins: [pluginReact(), nitro({ serverDir: "./" })],
+  plugins: [pluginReact(), fastnode({ serverDir: "./" })],
 });
 ```
 
 ```json [tsconfig.json]
 {
-  "extends": "nitro/tsconfig",
+  "extends": "fastnode/tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react"
@@ -64,7 +64,7 @@ export function App() {
   const [count, setCount] = useState(0);
   return (
     <>
-      <h1 className="hero">Nitro + Rsbuild + React</h1>
+      <h1 className="hero">FastNode + Rsbuild + React</h1>
       <button onClick={() => setCount((c) => c + 1)}>Count is {count}</button>
     </>
   );
@@ -112,7 +112,7 @@ export default {
 
 ```ts [src/env.d.ts]
 /// <reference types="@rsbuild/core/types" />
-/// <reference types="nitro/rsbuild/types" />
+/// <reference types="fastnode/rsbuild/types" />
 ```
 
 ```css [src/styles.css]
@@ -126,9 +126,9 @@ button {
 ```
 
 ```ts [routes/api/hello.ts]
-import { defineHandler } from "nitro";
+import { defineHandler } from "fastnode";
 
-export default defineHandler(() => ({ message: "Hello from Nitro!" }));
+export default defineHandler(() => ({ message: "Hello from FastNode!" }));
 ```
 
 ::
@@ -137,11 +137,11 @@ export default defineHandler(() => ({ message: "Hello from Nitro!" }));
 
 <!-- automd:file src="../../examples/rsbuild-ssr-react/README.md" -->
 
-Set up server-side rendering (SSR) with React, [Rsbuild](https://rsbuild.rs), and the experimental `nitro/rsbuild` plugin. This setup enables streaming HTML responses, client asset injection with `?assets` imports, and client hydration.
+Set up server-side rendering (SSR) with React, [Rsbuild](https://rsbuild.rs), and the experimental `fastnode/rsbuild` plugin. This setup enables streaming HTML responses, client asset injection with `?assets` imports, and client hydration.
 
 ## Overview
 
-1. Add the Nitro and React plugins to your Rsbuild config
+1. Add the FastNode and React plugins to your Rsbuild config
 2. Configure the client entry point
 3. Create a server entry that renders your app to HTML
 4. Create a client entry that hydrates the server-rendered HTML
@@ -149,12 +149,12 @@ Set up server-side rendering (SSR) with React, [Rsbuild](https://rsbuild.rs), an
 
 ## 1. Configure Rsbuild
 
-Add the Nitro and React plugins to your Rsbuild config, and set the client entry point:
+Add the FastNode and React plugins to your Rsbuild config, and set the client entry point:
 
 ```ts [rsbuild.config.ts]
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
-import { nitro } from "nitro/rsbuild";
+import { fastnode } from "fastnode/rsbuild";
 
 export default defineConfig({
   source: {
@@ -162,11 +162,11 @@ export default defineConfig({
   },
   // Pages are rendered by the server entry
   tools: { htmlPlugin: false },
-  plugins: [pluginReact(), nitro({ serverDir: "./" })],
+  plugins: [pluginReact(), fastnode({ serverDir: "./" })],
 });
 ```
 
-Nitro automatically detects the SSR entry from a file named `entry-server` in `app/`, `src/`, or the project root, and adds an `ssr` environment for it. The server entry renders the whole document, so the Rsbuild HTML generation is disabled with `tools.htmlPlugin: false`.
+FastNode automatically detects the SSR entry from a file named `entry-server` in `app/`, `src/`, or the project root, and adds an `ssr` environment for it. The server entry renders the whole document, so the Rsbuild HTML generation is disabled with `tools.htmlPlugin: false`.
 
 ## 2. Create the App Component
 
@@ -179,7 +179,7 @@ export function App() {
   const [count, setCount] = useState(0);
   return (
     <>
-      <h1 className="hero">Nitro + Rsbuild + React</h1>
+      <h1 className="hero">FastNode + Rsbuild + React</h1>
       <button onClick={() => setCount((c) => c + 1)}>Count is {count}</button>
     </>
   );
@@ -239,12 +239,12 @@ The `hydrateRoot` function attaches React to the existing server-rendered DOM wi
 
 ## 5. Add API Routes
 
-Server routes (like `routes/api/hello.ts`) are served by Nitro next to the pages:
+Server routes (like `routes/api/hello.ts`) are served by FastNode next to the pages:
 
 ```ts [routes/api/hello.ts]
-import { defineHandler } from "nitro";
+import { defineHandler } from "fastnode";
 
-export default defineHandler(() => ({ message: "Hello from Nitro!" }));
+export default defineHandler(() => ({ message: "Hello from FastNode!" }));
 ```
 
 <!-- /automd -->

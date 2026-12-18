@@ -42,7 +42,7 @@ export async function resolveVersion(
   prerelease = "beta"
 ): Promise<string> {
   const versions = await fetchExistingVersions(pkgName);
-  const base = `3.0.${dateStr}`;
+  const base = `1.0.${dateStr}`;
   const prefix = prerelease ? `${base}-${prerelease}` : base;
   const matching = versions.filter((v) => v.startsWith(prefix));
 

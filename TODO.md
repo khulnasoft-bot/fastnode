@@ -6,7 +6,7 @@ This document outlines the architectural critique, target directory structure, c
 
 ## 1. Context & Identified Problem Statements
 
-- **Application Type:** Universal Server Engine, Compiler & Runtime Framework (Nitro v3 / `fastnode.js`).
+- **Application Type:** Universal Server Engine, Compiler & Runtime Framework (FastNode v1 / `fastnode.js`).
 - **Core Stacks:** Node.js `>=22.22.0`, TypeScript 7.x, `pnpm` workspaces, `h3`, `srvx`, `rou3`, `obuild` (Rolldown), `crossws`, `unenv`.
 - **Primary Bottlenecks:**
   1. **Shared Mutable Test State:** Tests in `test/tests.ts` (46 KB monolith) mutate `test/fixture/` in-place and share `test/.tmp`, forcing serialized builder runs and breaking Windows CI.
@@ -35,13 +35,13 @@ fastnode.js/
 │   │
 │   ├── compiler/                   # Build engine (formerly src/build/)
 │   │   ├── bundlers/               # Adapters: rolldown, rollup, rspack, vite, unbundled
-│   │   ├── virtual/                # VFS templates (#nitro/virtual/*)
+│   │   ├── virtual/                # VFS templates (#fastnode/virtual/*)
 │   │   ├── plugins/                # Compilation plugins (unenv, wasm, raw, externals)
 │   │   ├── assets/                 # Asset extraction and compression
 │   │   └── chunks.ts               # Semantic chunk grouping
 │   │
 │   ├── core/                       # Orchestration & Context
-│   │   ├── nitro.ts                # NitroContext lifecycle, VFS store, hooks
+│   │   ├── fastnode.ts                # FastNodeContext lifecycle, VFS store, hooks
 │   │   ├── config/                 # Loaders (c12), defaults, resolvers
 │   │   ├── scanner/                # FS discovery (routes, middleware, plugins, tasks)
 │   │   └── routing/                # rou3 routing tree compilation & rule dispatch
@@ -108,27 +108,27 @@ fastnode.js/
 - [x] **Deconstruct `test/tests.ts`:** Split the 46 KB test monolith into modular suites under `test/suites/` (`http.suite.ts`, `routing.suite.ts`, `static.suite.ts`, `compat.suite.ts`, `storage.suite.ts`, `runtime.suite.ts`, `errors.suite.ts`).
 - [x] **Group `test/unit/` Files:** Organize 115+ flat unit tests into domain subfolders (`test/unit/cli/`, `compiler/`, `config/`, `core/`, `dev/`, `presets/`, `prerender/`, `routing/`, `runtime/`, `scanner/`, `scripts/`, `utils/`).
 - [x] Update `vitest.config.ts` to include `test/**/*.test.ts` without path regressions. (already recursive — no change needed)
-- [x] Verify test suite passes with `pnpm vitest run test/unit`. (122 files / 1361 tests pass; `node` + `nitro-dev` preset suites verified)
+- [x] Verify test suite passes with `pnpm vitest run test/unit`. (122 files / 1361 tests pass; `node` + `fastnode-dev` preset suites verified)
 
 ### Phase 2: Compiler/Runtime Boundary & Type Isolation (Low Risk)
 - [x] Create `tsconfig.base.json` for repository-wide ESNext / strict settings.
 - [x] Add `src/runtime/tsconfig.json` scoping `src/runtime/**/*` with `webworker` and `dom` lib, explicitly excluding `@types/node` (checked via new `pnpm typecheck:runtime`).
-- [ ] Configure root `tsconfig.json` with TypeScript Project References linking compiler and runtime projects. (**won't fix** — investigated in Phase 5 follow-up: references require the referenced project to emit declarations (`composite`), but `nitro/types` resolves to `src/types` sources under `pnpm build --stub`, cascading TS6307 errors across ~236 files (presets/types/utils). Under stub, `tsc --noEmit` also redirects runtime imports to missing `.tsbuild` declaration outputs (`disableSourceOfProjectReferenceRedirect` is not honored by the TS 7 native preview). The boundary is instead enforced by the scoped `src/runtime/tsconfig.json` + `pnpm typecheck:runtime` and the `no-restricted-imports` oxlint override)
+- [ ] Configure root `tsconfig.json` with TypeScript Project References linking compiler and runtime projects. (**won't fix** — investigated in Phase 5 follow-up: references require the referenced project to emit declarations (`composite`), but `fastnode/types` resolves to `src/types` sources under `pnpm build --stub`, cascading TS6307 errors across ~236 files (presets/types/utils). Under stub, `tsc --noEmit` also redirects runtime imports to missing `.tsbuild` declaration outputs (`disableSourceOfProjectReferenceRedirect` is not honored by the TS 7 native preview). The boundary is instead enforced by the scoped `src/runtime/tsconfig.json` + `pnpm typecheck:runtime` and the `no-restricted-imports` oxlint override)
 - [x] Add `import/no-restricted-paths` lint rules in `.oxlintrc.json` preventing `src/runtime/` from referencing `src/build/` or Node builtins. (implemented as `no-restricted-imports` override scoped to `src/runtime/**` with allowlist for Node-dependent runtime files: `_meta.ts`, `internal/context.ts`, `internal/cache-fs.ts`, `internal/polyfills/*`, `internal/error/_sourcemap.ts`)
 - [x] Run `pnpm typecheck` to verify complete compile-time boundary integrity. (`pnpm typecheck` + `pnpm typecheck:runtime` + `pnpm lint` all pass)
 
 ### Phase 3: Domain Modularization & Monolithic File Cleanup (Medium Risk)
-- [x] **Deconstruct `src/types/config.ts` (1,558 LOC):** Split into `src/types/config/` — `core.ts`, `features.ts`, `dev.ts`, `routing.ts`, `compiler.ts`, `advanced.ts` (section interfaces `Nitro*Options`), `shared.ts` (asset/compress/service/runtime-config types), `nitro-config.ts` (`NitroConfig`, `NitroConfigLayer`, `LoadConfigOptions`), re-exported via `index.ts` (`NitroOptions` extends all section interfaces — public API unchanged, verified via `dist/types/index.d.mts`).
+- [x] **Deconstruct `src/types/config.ts` (1,558 LOC):** Split into `src/types/config/` — `core.ts`, `features.ts`, `dev.ts`, `routing.ts`, `compiler.ts`, `advanced.ts` (section interfaces `FastNode*Options`), `shared.ts` (asset/compress/service/runtime-config types), `fastnode-config.ts` (`FastNodeConfig`, `FastNodeConfigLayer`, `LoadConfigOptions`), re-exported via `index.ts` (`FastNodeOptions` extends all section interfaces — public API unchanged, verified via `dist/types/index.d.mts`).
 - [x] **Centralize Environment Access:** `getEngineEnv()` in `src/config/env.ts` (config domain; `src/core/config/` does not exist) replaces `process.env` reads across build/compiler (`src/build/**`), dev server, preview, CLI create, presets (build-time files only — preset `runtime/` code and generated code strings untouched), and test runners (`test/tests.ts`, `test/_fixture.ts`, `vitest.config.ts`).
 - [x] **Consolidate Export Shims:** `package/exports/*` moved to `src/exports/`, compiled to `dist/exports/` via a `transform` entry in `build.config.ts` (works in stub mode as symlinks); `package.json` exports repointed. `package/tsconfig.json` remains (published `./tsconfig` export, not a stub).
-- [x] Run `node scripts/dist-diff.ts` to confirm 100% API and type compatibility. (diff vs `nitro@3.0.261211-rc` shows only expected additions `dist/exports/*`, type-declaration reordering from the config split, and known post-release drift; `nitro/h3` + `nitro/*/types` resolution verified)
+- [x] Run `node scripts/dist-diff.ts` to confirm 100% API and type compatibility. (diff vs `fastnode@1.0.0` shows only expected additions `dist/exports/*`, type-declaration reordering from the config split, and known post-release drift; `fastnode/h3` + `fastnode/*/types` resolution verified)
 
 ### Phase 4: Build System & Chunking Stabilization (Medium Risk)
 - [x] Replace fragile directory path regexes in `build.config.ts` (`test: /src[/\\](build...)/`) with module-ID and entry-based chunking rules. (module ids normalized to project-relative paths via `modulePath()`/`inSrc()`/`allModulesIn()`; code-splitting group `test`s are now functions; chunk names unchanged — verified via `pnpm build` + node preset suite)
 - [x] Formalize external dependencies categorization between bundled dependencies and peer dependencies. (`selfExternals`, `dependencyExternals`, `optionalDeps`, `typeOnlyExternals`, `builderExternals`, `specialExternals` — same set and order as before)
-- [x] Validate full matrix build: `pnpm build` across all builder targets (`rollup`, `rolldown`, `rspack`). (`pnpm build` clean — 3.67 MB; `test/presets/node.test.ts` 100 tests pass under `NITRO_BUILDER=rolldown|rollup|rspack`)
+- [x] Validate full matrix build: `pnpm build` across all builder targets (`rollup`, `rolldown`, `rspack`). (`pnpm build` clean — 3.67 MB; `test/presets/node.test.ts` 100 tests pass under `FASTNODE_BUILDER=rolldown|rollup|rspack`)
 
 ### Phase 5: CI/CD Pipeline Modernization (High DX Impact)
 - [x] Update `.github/workflows/ci.yml` to run `tests-rollup`, `tests-rolldown`, and `tests-rspack` in parallel matrix jobs leveraging Phase 1 sandboxed fixtures. (rspack split out of `tests-rolldown` into its own `tests-rspack` job; fixture worker dirs now include `process.pid` so concurrent vitest processes cannot share clones)
 - [x] Re-enable `windows-latest` CI runners with isolated temp directories. (`tests-rollup` re-enabled on windows; `tests-rspack` added on ubuntu+windows; bun/deno setup stays non-windows)
-- [x] Add dedicated `typecheck:runtime` step to CI verifying runtime isolate boundaries on every pull request. (added to `tests-checks` parallel steps; also added `tests-rspack` to `publish-nitro-nightly` needs)
+- [x] Add dedicated `typecheck:runtime` step to CI verifying runtime isolate boundaries on every pull request. (added to `tests-checks` parallel steps; also added `tests-rspack` to `publish-fastnode-nightly` needs)

@@ -1,22 +1,22 @@
 import type { EnvRunnerData, EnvRunnerPluginOption } from "env-runner";
-import type { NitroConfig } from "./config/index.ts";
-import type { Nitro } from "./nitro.ts";
+import type { FastNodeConfig } from "./config/index.ts";
+import type { FastNode } from "./fastnode.ts";
 import type { PrerenderRoute } from "./prerender.ts";
-import type { NitroBuildConfig, RollupConfig } from "./build.ts";
+import type { FastNodeBuildConfig, RollupConfig } from "./build.ts";
 
 type HookResult = void | Promise<void>;
 
-export interface NitroHooks {
-  "build:before": (nitro: Nitro) => HookResult;
+export interface FastNodeHooks {
+  "build:before": (fastnode: FastNode) => HookResult;
   /**
    * Called after the bundler config is resolved, right before bundling. Last chance to modify it.
    *
    * The config is passed as `{ builder, rollup }`, `{ builder, rolldown }`, `{ builder, rspack }` or `{ builder, bun }`,
    * depending on the builder and bundler in use.
    */
-  "build:config": (nitro: Nitro, config: NitroBuildConfig) => HookResult;
-  "vite:compile:before": (nitro: Nitro) => HookResult;
-  compiled: (nitro: Nitro) => HookResult;
+  "build:config": (fastnode: FastNode, config: FastNodeBuildConfig) => HookResult;
+  "vite:compile:before": (fastnode: FastNode) => HookResult;
+  compiled: (fastnode: FastNode) => HookResult;
   "dev:reload": (payload?: {
     entry?: string;
     workerData?: EnvRunnerData;
@@ -25,15 +25,15 @@ export interface NitroHooks {
   }) => HookResult;
   "dev:start": () => HookResult;
   "dev:error": (cause?: unknown) => HookResult;
-  /** Called when the Nitro config is hot-reloaded to rebuild the server. */
+  /** Called when the FastNode config is hot-reloaded to rebuild the server. */
   "build:reload": () => HookResult;
   restart: () => HookResult;
   close: () => HookResult;
   // Prerender
   "prerender:routes": (routes: Set<string>) => HookResult;
-  "prerender:config": (config: NitroConfig) => HookResult;
-  "prerender:init": (prerenderer: Nitro) => HookResult;
-  "prerender:generate": (route: PrerenderRoute, nitro: Nitro) => HookResult;
+  "prerender:config": (config: FastNodeConfig) => HookResult;
+  "prerender:init": (prerenderer: FastNode) => HookResult;
+  "prerender:generate": (route: PrerenderRoute, fastnode: FastNode) => HookResult;
   "prerender:route": (route: PrerenderRoute) => HookResult;
   "prerender:done": (result: {
     prerenderedRoutes: PrerenderRoute[];
@@ -41,7 +41,7 @@ export interface NitroHooks {
   }) => HookResult;
 
   /** @deprecated Use `build:config` (the config is passed as `{ rollup }` or `{ rolldown }`). */
-  "rollup:before": (nitro: Nitro, config: RollupConfig) => HookResult;
+  "rollup:before": (fastnode: FastNode, config: RollupConfig) => HookResult;
   /** @deprecated Use `build:reload`. */
   "rollup:reload": () => HookResult;
 }

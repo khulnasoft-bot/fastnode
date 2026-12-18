@@ -1,11 +1,11 @@
 import type { Server } from "srvx";
-import type { NitroShutdownContext } from "nitro/types";
+import type { FastNodeShutdownContext } from "fastnode/types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const hooks = vi.hoisted(() => ({ close: vi.fn(), shutdown: vi.fn() }));
 
 vi.mock("../../../src/runtime/internal/app.ts", () => ({
-  useNitroHooks: () => ({
+  useFastNodeHooks: () => ({
     callHook: (name: keyof typeof hooks, ...args: unknown[]) => hooks[name](...args),
   }),
 }));
@@ -80,7 +80,7 @@ describe("setupCloseHooks", () => {
   it("calls `shutdown` hooks first and `close` hooks after their work", async () => {
     const events: string[] = [];
     let finish!: () => void;
-    hooks.shutdown.mockImplementationOnce((ctx: NitroShutdownContext) => {
+    hooks.shutdown.mockImplementationOnce((ctx: FastNodeShutdownContext) => {
       events.push("shutdown");
       ctx.waitUntil(new Promise<void>((resolve) => (finish = resolve)));
     });
@@ -103,8 +103,8 @@ describe("setupCloseHooks", () => {
 
   it("awaits `shutdown` work registered until the server is closed", async () => {
     const events: string[] = [];
-    let waitUntil!: NitroShutdownContext["waitUntil"];
-    hooks.shutdown.mockImplementationOnce((ctx: NitroShutdownContext) => {
+    let waitUntil!: FastNodeShutdownContext["waitUntil"];
+    hooks.shutdown.mockImplementationOnce((ctx: FastNodeShutdownContext) => {
       waitUntil = ctx.waitUntil;
     });
     hooks.close.mockImplementationOnce(() => {
@@ -133,7 +133,7 @@ describe("setupCloseHooks", () => {
 
   it("logs `shutdown` hook errors instead of failing the shutdown", async () => {
     const error = new Error("shutdown failed");
-    hooks.shutdown.mockImplementationOnce((ctx: NitroShutdownContext) => {
+    hooks.shutdown.mockImplementationOnce((ctx: FastNodeShutdownContext) => {
       ctx.waitUntil(Promise.reject(error));
     });
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -155,7 +155,7 @@ describe("setupCloseHooks", () => {
       vi.stubEnv("SERVER_SHUTDOWN_TIMEOUT", env);
     }
     let signal!: AbortSignal;
-    hooks.shutdown.mockImplementationOnce((ctx: NitroShutdownContext) => {
+    hooks.shutdown.mockImplementationOnce((ctx: FastNodeShutdownContext) => {
       signal = ctx.signal;
       ctx.waitUntil(new Promise(() => {}));
     });

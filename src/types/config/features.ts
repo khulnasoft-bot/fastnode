@@ -1,9 +1,9 @@
 import type { UnwasmPluginOptions } from "unwasm/plugin";
-import type { NitroCacheConfig } from "../cache.ts";
+import type { FastNodeCacheConfig } from "../cache.ts";
 import type { DatabaseConnectionConfigs } from "../database.ts";
-import type { NitroModuleInput } from "../module.ts";
-import type { Nitro } from "../nitro.ts";
-import type { NitroOpenAPIConfig } from "../openapi.ts";
+import type { FastNodeModuleInput } from "../module.ts";
+import type { FastNode } from "../fastnode.ts";
+import type { FastNodeOpenAPIConfig } from "../openapi.ts";
 import type { KVMounts } from "../storage.ts";
 import type {
   CompressOptions,
@@ -12,15 +12,15 @@ import type {
   TracingChannelOptions,
 } from "./shared.ts";
 
-export interface NitroFeaturesOptions {
+export interface FastNodeFeaturesOptions {
   /**
    * KV storage mount configuration.
    *
    * Keys are mount-point paths; values specify the unstorage driver and
    * its options.
    *
-   * @see https://nitro.build/config/storage#kv
-   * @see https://nitro.build/docs/storage
+   * @see https://fastnode.build/config/storage#kv
+   * @see https://fastnode.build/docs/storage
    */
   kv: KVMounts;
 
@@ -34,26 +34,26 @@ export interface NitroFeaturesOptions {
    * Cache storage and global default options for cached functions, cached handlers
    * and `cache` route rules.
    *
-   * @see https://nitro.build/config/storage#cache
-   * @see https://nitro.build/docs/cache
+   * @see https://fastnode.build/config/storage#cache
+   * @see https://fastnode.build/docs/cache
    */
-  cache: NitroCacheConfig;
+  cache: FastNodeCacheConfig;
 
   /**
    * Database connection configurations.
    *
    * Requires `experimental.database: true`.
    *
-   * @see https://nitro.build/config/storage#database
-   * @see https://nitro.build/docs/database
+   * @see https://fastnode.build/config/storage#database
+   * @see https://fastnode.build/docs/database
    */
   database: DatabaseConnectionConfigs;
 
   /**
    * Database connection overrides for development mode.
    *
-   * @see https://nitro.build/config/storage#devdatabase
-   * @see https://nitro.build/docs/database
+   * @see https://fastnode.build/config/storage#devdatabase
+   * @see https://fastnode.build/docs/database
    */
   devDatabase: DatabaseConnectionConfigs;
 
@@ -63,8 +63,8 @@ export interface NitroFeaturesOptions {
    * Points to the main render handler (the file should export an event
    * handler as default). Set to `false` to disable.
    *
-   * @see https://nitro.build/config/features#renderer
-   * @see https://nitro.build/docs/renderer
+   * @see https://fastnode.build/config/features#renderer
+   * @see https://fastnode.build/docs/renderer
    */
   renderer?: { handler?: string; static?: boolean; template?: string };
 
@@ -82,7 +82,7 @@ export interface NitroFeaturesOptions {
    *
    * Most self-hosted presets (e.g. `node-server`, `bun`) enable this by default.
    *
-   * @see https://nitro.build/config/assets#servestatic
+   * @see https://fastnode.build/config/assets#servestatic
    */
   serveStatic: boolean | "node" | "inline";
 
@@ -92,7 +92,7 @@ export interface NitroFeaturesOptions {
    * Skips preparing the `.output/public` directory, copying public
    * assets, and prerendering routes.
    *
-   * @see https://nitro.build/config/assets#nopublicdir
+   * @see https://fastnode.build/config/assets#nopublicdir
    */
   noPublicDir: boolean;
   tracingChannel?: undefined | TracingChannelOptions;
@@ -107,13 +107,13 @@ export interface NitroFeaturesOptions {
   /**
    * Built-in feature flags.
    *
-   * @see https://nitro.build/config/features#features
+   * @see https://fastnode.build/config/features#features
    */
   features: {
     /**
      * Enable runtime hooks for request and response.
      *
-     * By default this feature will be enabled if there is at least one nitro plugin.
+     * By default this feature will be enabled if there is at least one fastnode plugin.
      */
     runtimeHooks?: boolean;
 
@@ -136,7 +136,7 @@ export interface NitroFeaturesOptions {
    *
    * Set to `false` to disable.
    *
-   * @see https://nitro.build/config/features#wasm
+   * @see https://fastnode.build/config/features#wasm
    * @see https://github.com/unjs/unwasm
    */
   wasm?: false | UnwasmPluginOptions;
@@ -144,23 +144,23 @@ export interface NitroFeaturesOptions {
   /**
    * OpenAPI specification generation and UI configuration.
    *
-   * @see https://nitro.build/config/features#openapi
-   * @see https://nitro.build/docs/openapi
+   * @see https://fastnode.build/config/features#openapi
+   * @see https://fastnode.build/docs/openapi
    */
-  openAPI?: NitroOpenAPIConfig;
+  openAPI?: FastNodeOpenAPIConfig;
 
   /**
    * Experimental feature flags.
    *
    * These features are not yet stable and may change in future releases.
    *
-   * @see https://nitro.build/config/features#experimental
+   * @see https://fastnode.build/config/features#experimental
    */
   experimental: {
     /**
      * Enable experimental OpenAPI support
      *
-     * @see https://nitro.build/docs/openapi
+     * @see https://fastnode.build/docs/openapi
      */
     openAPI?: boolean;
     /**
@@ -188,7 +188,7 @@ export interface NitroFeaturesOptions {
     /**
      * Allow env expansion in runtime config
      *
-     * @see https://github.com/nitrojs/nitro/pull/2043
+     * @see https://github.com/khulnasoft-bot/fastnode/pull/2043
      */
     envExpansion?: boolean;
     /**
@@ -200,18 +200,18 @@ export interface NitroFeaturesOptions {
     /**
      * Enable experimental Database support
      *
-     * @see https://nitro.build/docs/database
+     * @see https://fastnode.build/docs/database
      */
     database?: boolean;
     /**
      * Enable experimental Tasks support
      *
-     * @see https://nitro.build/docs/tasks
+     * @see https://fastnode.build/docs/tasks
      */
     tasks?: boolean;
 
     /**
-     * Log Nitro tracing-channel spans to the console.
+     * Log FastNode tracing-channel spans to the console.
      *
      * Enables a built-in, dependency-free telemetry sink that `console.log`s
      * each completed span (h3, srvx, unstorage, db0, …). Requires `tracingChannel`
@@ -223,8 +223,8 @@ export interface NitroFeaturesOptions {
   /**
    * Server-side asset directories bundled at build time.
    *
-   * @see https://nitro.build/config/assets#serverassets
-   * @see https://nitro.build/docs/assets#server-assets
+   * @see https://fastnode.build/config/assets#serverassets
+   * @see https://fastnode.build/docs/assets#server-assets
    */
   serverAssets: ServerAssetDir[];
 
@@ -233,27 +233,27 @@ export interface NitroFeaturesOptions {
    *
    * A `public/` directory is added by default when detected.
    *
-   * @see https://nitro.build/config/assets#publicassets
-   * @see https://nitro.build/docs/assets
+   * @see https://fastnode.build/config/assets#publicassets
+   * @see https://fastnode.build/docs/assets
    */
   publicAssets: PublicAssetDir[];
 
   /**
-   * Nitro modules to extend behavior during initialization.
+   * FastNode modules to extend behavior during initialization.
    *
-   * Accepts module path strings, {@link NitroModule} objects, or bare setup functions.
+   * Accepts module path strings, {@link FastNodeModule} objects, or bare setup functions.
    *
-   * @see https://nitro.build/config/features#modules
+   * @see https://fastnode.build/config/features#modules
    */
-  modules?: NitroModuleInput[];
+  modules?: FastNodeModuleInput[];
 
   /**
-   * Paths to Nitro runtime plugins.
+   * Paths to FastNode runtime plugins.
    *
    * Plugins in the `plugins/` directory are auto-registered.
    *
-   * @see https://nitro.build/config/features#plugins
-   * @see https://nitro.build/docs/plugins
+   * @see https://fastnode.build/config/features#plugins
+   * @see https://fastnode.build/docs/plugins
    */
   plugins: string[];
 
@@ -272,8 +272,8 @@ export interface NitroFeaturesOptions {
    * }
    * ```
    *
-   * @see https://nitro.build/config/features#tasks
-   * @see https://nitro.build/docs/tasks
+   * @see https://fastnode.build/config/features#tasks
+   * @see https://fastnode.build/docs/tasks
    */
   tasks: { [name: string]: { handler?: string; description?: string } };
 
@@ -288,15 +288,15 @@ export interface NitroFeaturesOptions {
    * }
    * ```
    *
-   * @see https://nitro.build/config/features#scheduledtasks
-   * @see https://nitro.build/docs/tasks
+   * @see https://fastnode.build/config/features#scheduledtasks
+   * @see https://fastnode.build/docs/tasks
    */
   scheduledTasks: { [cron: string]: string | string[] };
 
   /**
    * Scheduler options for `scheduledTasks`.
    *
-   * @see https://nitro.build/config/features#scheduler
+   * @see https://fastnode.build/config/features#scheduler
    */
   scheduler: {
     /**
@@ -304,7 +304,7 @@ export interface NitroFeaturesOptions {
      * (`dev`, `node_*`, `bun` and `deno_server`).
      *
      * Set to `false` when something else invokes the scheduled tasks, such as a system cron.
-     * The tasks stay registered, so `runCronTasks()` and the `/_nitro/tasks` dev route keep
+     * The tasks stay registered, so `runCronTasks()` and the `/_fastnode/tasks` dev route keep
      * working. Platform schedules (Cloudflare Cron Triggers, Vercel Cron Jobs) are not affected.
      *
      * @default true
@@ -318,7 +318,7 @@ export interface NitroFeaturesOptions {
    * A map from dynamic virtual import names to their contents or an async
    * function that returns them.
    *
-   * @see https://nitro.build/config/features#virtual
+   * @see https://fastnode.build/config/features#virtual
    */
   virtual: Record<string, string | (() => string | Promise<string>)>;
 
@@ -330,7 +330,7 @@ export interface NitroFeaturesOptions {
    * object to selectively enable/disable each encoding and to set the
    * brotli quality.
    *
-   * @see https://nitro.build/config/assets#compresspublicassets
+   * @see https://fastnode.build/config/assets#compresspublicassets
    */
   compressPublicAssets: boolean | CompressOptions;
 
@@ -342,14 +342,14 @@ export interface NitroFeaturesOptions {
    *
    * Set to a `Date` to use it as the modification time of all assets instead.
    *
-   * @see https://nitro.build/config/assets#assetsmtime
+   * @see https://fastnode.build/config/assets#assetsmtime
    */
   assetsMtime: boolean | Date;
 
   /**
    * Glob patterns to ignore when scanning directories.
    *
-   * @see https://nitro.build/config/directories#ignore
+   * @see https://fastnode.build/config/directories#ignore
    */
   ignore: string[];
 
@@ -357,10 +357,10 @@ export interface NitroFeaturesOptions {
    * Additional dotted suffixes to keep as part of scanned file names (e.g. `"prompt"` for
    * `routes/system.prompt.ts` → `/system.prompt`).
    *
-   * Nitro reserves trailing lowercase suffixes in scanned file names. Known file extensions
+   * FastNode reserves trailing lowercase suffixes in scanned file names. Known file extensions
    * (e.g. `.json`, `.md`, `.xml`) are always kept.
    *
-   * @see https://nitro.build/config/directories#scansuffixes
+   * @see https://fastnode.build/config/directories#scansuffixes
    */
   scanSuffixes: string[];
 }

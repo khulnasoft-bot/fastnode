@@ -107,7 +107,7 @@ function renderReexports(
     return `export { ${names.map((name) => exportName(name)).join(", ")} } from ${source};`;
   }
   // Read from `module.exports`: Node.js fails to link names its CommonJS lexer does not detect
-  const ns = `__nitro_cjs_${opts.index}`;
+  const ns = `__fastnode_cjs_${opts.index}`;
   const locals = names.map((name, i) => [name, `${ns}_${i}`] as const);
   return [
     `import ${ns} from ${source};`,

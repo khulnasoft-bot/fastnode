@@ -3,7 +3,7 @@ import { isWindows } from "std-env";
 /**
  * Extensions that strongly indicate a browser asset load (script/style/font/image/media), used by
  * dev servers when `Sec-Fetch-Dest` is absent (plain-HTTP non-loopback origins). Kept narrow on
- * purpose so that arbitrary dotted Nitro route params (e.g. `.../foo.bar.1`) keep reaching Nitro.
+ * purpose so that arbitrary dotted FastNode route params (e.g. `.../foo.bar.1`) keep reaching FastNode.
  */
 export const ASSET_EXT_RE =
   /^(?:[jt]sx?|mjs|cjs|css|s[ac]ss|less|styl|vue|svelte|astro|mdx?|map|wasm|png|jpe?g|gif|svg|webp|avif|ico|bmp|woff2?|ttf|otf|eot|mp[34]|webm|wav|ogg|m4a)$/i;

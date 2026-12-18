@@ -49,7 +49,7 @@ export function setupFixture(
       ctx.fetch = served.fetch;
       return;
     }
-    delete (globalThis as any).__nitro__;
+    delete (globalThis as any).__fastnode__;
     const { default: server } = await import(join(cwd, outDir, "server/index.mjs"));
     ctx.fetch = (path, init) => server.fetch(new Request(new URL(path, "http://localhost"), init));
   }, 60_000);

@@ -63,9 +63,9 @@ jobs:
       - run: pnpm build
       - parallel:
           - run: pnpm vitest run test/examples
-            env: { NITRO_BUILDER: rollup, NITRO_VITE_PKG: vite7 }
+            env: { FASTNODE_BUILDER: rollup, FASTNODE_VITE_PKG: vite7 }
           - run: pnpm vitest run test/presets test/unit/dev-scan-reload
-            env: { NITRO_BUILDER: rollup, NITRO_VITE_PKG: vite7 }
+            env: { FASTNODE_BUILDER: rollup, FASTNODE_VITE_PKG: vite7 }
 
   tests-rolldown:
     runs-on: ${{ matrix.os }}
@@ -90,9 +90,9 @@ jobs:
       - run: pnpm build
       - parallel:
           - run: pnpm vitest run test/examples
-            env: { NITRO_BUILDER: rolldown, NITRO_VITE_PKG: vite }
+            env: { FASTNODE_BUILDER: rolldown, FASTNODE_VITE_PKG: vite }
           - run: pnpm vitest run test/presets
-            env: { NITRO_BUILDER: rolldown, NITRO_VITE_PKG: vite }
+            env: { FASTNODE_BUILDER: rolldown, FASTNODE_VITE_PKG: vite }
           - run: pnpm vitest run test/unbundled
 
   tests-rspack:
@@ -118,7 +118,7 @@ jobs:
       - run: pnpm build
       - parallel:
           - run: pnpm vitest run test/presets test/unit/dev-scan-reload
-            env: { NITRO_BUILDER: rspack, NITRO_VITE_PKG: vite }
+            env: { FASTNODE_BUILDER: rspack, FASTNODE_VITE_PKG: vite }
 
   tests-vite:
     runs-on: ubuntu-latest
@@ -137,7 +137,7 @@ jobs:
       - run: pnpm install
       - run: pnpm build
       - run: pnpm vitest run test/presets
-        env: { NITRO_BUILDER: vite, NITRO_VITE_PKG: vite }
+        env: { FASTNODE_BUILDER: vite, FASTNODE_VITE_PKG: vite }
 
   tests-bun:
     runs-on: ubuntu-latest
@@ -157,7 +157,7 @@ jobs:
       - run: pnpm build
       - run: pnpm test:bun run test/unit test/minimal test/vite test/presets
       - run: pnpm test:bun run test/presets
-        env: { NITRO_BUILDER: bun }
+        env: { FASTNODE_BUILDER: bun }
 
   publish-pkg-pr-new:
     runs-on: ubuntu-latest
@@ -172,13 +172,13 @@ jobs:
       - run: pnpm install
       - run: pnpm build
       - run: pnpm dlx pkg-pr-new publish || true
-  publish-nitro-nightly:
+  publish-fastnode-nightly:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: npm-publish-nightly
     permissions: { id-token: write, contents: read }
     needs: [tests-checks, tests-rollup, tests-rolldown, tests-rspack]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.repository == 'nitrojs/nitro'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && github.repository == 'khulnasoft-bot/fastnode'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0, persist-credentials: false }
@@ -187,5 +187,5 @@ jobs:
         with: { node-version: lts/*, cache: "pnpm" }
       - run: pnpm install
       - run: pnpm build
-      - run: pnpm changelogen --bump -r 3.0.1 --canary nightly
+      - run: pnpm changelogen --bump -r 1.0.1 --canary nightly
       - run: npm i -g npm@latest && npm publish --provenance --access public --tag latest

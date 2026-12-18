@@ -1,18 +1,18 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 
-const nitroInstances: Nitro[] = ((globalThis as any).__nitro_instances__ ||= []);
+const fastNodeInstances: FastNode[] = ((globalThis as any).__fastnode_instances__ ||= []);
 
-const globalKey = "__nitro_builder__";
+const globalKey = "__fastnode_builder__";
 
-export function registerNitroInstance(nitro: Nitro) {
-  if (nitroInstances.includes(nitro)) {
+export function registerFastNodeInstance(fastnode: FastNode) {
+  if (fastNodeInstances.includes(fastnode)) {
     return;
   }
   globalInit();
-  nitroInstances.unshift(nitro);
-  nitro.hooks.hookOnce("close", () => {
-    nitroInstances.splice(nitroInstances.indexOf(nitro), 1);
-    if (nitroInstances.length === 0) {
+  fastNodeInstances.unshift(fastnode);
+  fastnode.hooks.hookOnce("close", () => {
+    fastNodeInstances.splice(fastNodeInstances.indexOf(fastnode), 1);
+    if (fastNodeInstances.length === 0) {
       delete (globalThis as any)[globalKey];
     }
   });
@@ -24,14 +24,14 @@ function globalInit() {
   }
   globalThis[globalKey] = {
     async fetch(req) {
-      for (let r = 0; r < 10 && nitroInstances.length === 0; r++) {
+      for (let r = 0; r < 10 && fastNodeInstances.length === 0; r++) {
         await new Promise((resolve) => setTimeout(resolve, 300));
       }
-      const nitro = nitroInstances[0];
-      if (!nitro) {
-        throw new Error("No Nitro instance is running.");
+      const fastnode = fastNodeInstances[0];
+      if (!fastnode) {
+        throw new Error("No FastNode instance is running.");
       }
-      return nitro.fetch(req);
+      return fastnode.fetch(req);
     },
   };
 }

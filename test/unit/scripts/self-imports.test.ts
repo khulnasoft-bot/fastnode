@@ -4,12 +4,12 @@ import { glob } from "tinyglobby";
 import { describe, expect, it } from "vitest";
 import { rewriteSelfImports } from "../../../scripts/_dts-self-imports.ts";
 
-// The package can be installed under another name (e.g. `nitro-nightly` as `nitro`), where bare
-// `nitro/*` imports of its own build-time code would resolve to another installed Nitro version.
+// The package can be installed under another name (e.g. `fastnode-nightly` as `fastnode`), where bare
+// `fastnode/*` imports of its own build-time code would resolve to another installed FastNode version.
 // Runtime files keep them: they are bundled with (and share module instances with) the app.
 // `src/types` only has declarations (its side-effect imports are dropped from the output).
 describe("self imports", () => {
-  it("build-time code does not import `nitro` by its package name", async () => {
+  it("build-time code does not import `fastnode` by its package name", async () => {
     const files = await glob([
       "src/**/*.ts",
       "!src/{runtime,types}/**",
@@ -31,7 +31,7 @@ describe("self imports", () => {
         ),
       ];
       for (const id of requests) {
-        if (id && /^nitro(?:\/|$)/.test(id)) {
+        if (id && /^fastnode(?:\/|$)/.test(id)) {
           selfImports.push(`${file}: ${id}`);
         }
       }
@@ -39,30 +39,33 @@ describe("self imports", () => {
     expect(selfImports).toEqual([]);
   });
 
-  it("declaration files reference `nitro` relatively", () => {
-    const exports = { ".": "./dist/runtime/nitro.mjs", "./types": "./dist/types/index.mjs" };
+  it("declaration files reference `fastnode` relatively", () => {
+    const exports = { ".": "./dist/runtime/fastnode.mjs", "./types": "./dist/types/index.mjs" };
     const code = [
-      `import {\n  Nitro,\n  NitroConfig\n} from "nitro/types";`,
-      `export * from "nitro";`,
-      `type Hooks = import("nitro/types").NitroRuntimeHooks;`,
-      `declare module 'nitro/types' {}`,
+      `import {\n  FastNode,\n  FastNodeConfig\n} from "fastnode/types";`,
+      `export * from "fastnode";`,
+      `type Hooks = import("fastnode/types").FastNodeRuntimeHooks;`,
+      `declare module 'fastnode/types' {}`,
       `declare module "h3/rules" {}`,
-      `type Name = "nitro";`,
+      `type Name = "fastnode";`,
     ].join("\n");
     expect(rewriteSelfImports(code, { file: "dist/types/index.d.mts", exports }))
       .toMatchInlineSnapshot(`
         "import {
-          Nitro,
-          NitroConfig
+          FastNode,
+          FastNodeConfig
         } from "./index.mjs";
-        export * from "../runtime/nitro.mjs";
-        type Hooks = import("./index.mjs").NitroRuntimeHooks;
+        export * from "../runtime/fastnode.mjs";
+        type Hooks = import("./index.mjs").FastNodeRuntimeHooks;
         declare module "./index.mjs" {}
         declare module "h3/rules" {}
-        type Name = "nitro";"
+        type Name = "fastnode";"
       `);
     expect(() =>
-      rewriteSelfImports(`type T = import("nitro/nope").T;`, { file: "dist/vite.d.mts", exports })
-    ).toThrow("Unexpected `nitro/nope` specifier in `dist/vite.d.mts`");
+      rewriteSelfImports(`type T = import("fastnode/nope").T;`, {
+        file: "dist/vite.d.mts",
+        exports,
+      })
+    ).toThrow("Unexpected `fastnode/nope` specifier in `dist/vite.d.mts`");
   });
 });

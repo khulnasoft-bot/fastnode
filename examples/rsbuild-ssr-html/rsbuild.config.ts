@@ -1,5 +1,5 @@
 import { defineConfig } from "@rsbuild/core";
-import { nitro } from "nitro/rsbuild";
+import { fastnode } from "fastnode/rsbuild";
 
 export default defineConfig({
   source: {
@@ -8,5 +8,5 @@ export default defineConfig({
   html: {
     template: "./index.html",
   },
-  plugins: [nitro({ serverDir: "./" })],
+  plugins: [fastnode({ serverDir: "./" })],
 });

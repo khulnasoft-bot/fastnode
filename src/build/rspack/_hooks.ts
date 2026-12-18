@@ -18,7 +18,7 @@ const HOOK_NAMES = [
 
 export type HookName = (typeof HOOK_NAMES)[number];
 
-/** Hooks of Nitro's (Rollup) build plugins run by the `rspack` builder. */
+/** Hooks of FastNode's (Rollup) build plugins run by the `rspack` builder. */
 export const SUPPORTED_HOOKS: ReadonlySet<string> = new Set(HOOK_NAMES);
 
 export type Hook = { plugin: Plugin; handler: (...args: any[]) => any; filter?: any };

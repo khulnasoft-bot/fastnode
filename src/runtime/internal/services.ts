@@ -1,10 +1,10 @@
 import { HTTPError, toRequest } from "h3";
-import { services } from "#nitro/virtual/services";
+import { services } from "#fastnode/virtual/services";
 
 /**
  * Fetch a request from a service of the app (e.g. `ssr`).
  *
- * @see https://nitro.build/config/build#services
+ * @see https://fastnode.build/config/build#services
  */
 export function fetchService(
   name: string,

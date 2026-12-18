@@ -3,15 +3,15 @@ import fsp from "node:fs/promises";
 import zlib from "node:zlib";
 import { glob } from "tinyglobby";
 import mime from "mime";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import { resolve } from "pathe";
 
 const EncodingMap = { gzip: ".gz", br: ".br", zstd: ".zst" } as const;
 
 const DEFAULT_BROTLI_QUALITY = 10;
 
-export async function compressPublicAssets(nitro: Nitro) {
-  const compressPublicAssets = nitro.options.compressPublicAssets;
+export async function compressPublicAssets(fastnode: FastNode) {
+  const compressPublicAssets = fastnode.options.compressPublicAssets;
   if (compressPublicAssets === false) {
     return;
   }
@@ -28,7 +28,7 @@ export async function compressPublicAssets(nitro: Nitro) {
   const zstdSupported = zlib.zstdCompress !== undefined;
 
   const publicFiles = await glob("**", {
-    cwd: nitro.options.output.publicDir,
+    cwd: fastnode.options.output.publicDir,
     absolute: false,
     dot: true,
     ignore: ["**/*.gz", "**/*.br", "**/*.zst"],
@@ -36,7 +36,7 @@ export async function compressPublicAssets(nitro: Nitro) {
 
   await Promise.all(
     publicFiles.map(async (fileName) => {
-      const filePath = resolve(nitro.options.output.publicDir, fileName);
+      const filePath = resolve(fastnode.options.output.publicDir, fileName);
 
       if (!isCompressibleFile(fileName)) {
         return;

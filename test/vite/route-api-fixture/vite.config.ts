@@ -1,13 +1,13 @@
 import { defineConfig } from "vite";
-import { nitro } from "nitro/vite";
+import { fastnode } from "fastnode/vite";
 import { joinURL } from "ufo";
 
-const baseURL = process.env.NITRO_TEST_BASE_URL || "/";
+const baseURL = process.env.FASTNODE_TEST_BASE_URL || "/";
 
 export default defineConfig({
   base: joinURL(baseURL, "_assets/"),
   plugins: [
-    nitro({
+    fastnode({
       serverDir: "./",
       serveStatic: false,
       baseURL,

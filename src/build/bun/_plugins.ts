@@ -37,7 +37,7 @@ export interface PluginContainerOptions {
   onWarn: (message: string) => void;
 }
 
-export const VIRTUAL_NAMESPACE = "nitro";
+export const VIRTUAL_NAMESPACE = "fastnode";
 
 const SCRIPT_LOADERS = new Set<string>(["js", "jsx", "ts", "tsx"]);
 

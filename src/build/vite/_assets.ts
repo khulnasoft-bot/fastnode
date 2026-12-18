@@ -2,8 +2,8 @@
 
 import type { ResolvedConfig, Rollup, ViteDevServer, Plugin as VitePlugin } from "vite";
 import { dirname, relative } from "pathe";
-import type { NitroPluginContext } from "./types.ts";
-import { collectDevAssets, nitroAssetsDevPatches } from "./_assets-dev.ts";
+import type { FastNodePluginContext } from "./types.ts";
+import { collectDevAssets, fastNodeAssetsDevPatches } from "./_assets-dev.ts";
 import {
   ASSETS_EMPTY_ID,
   ASSETS_MANIFEST_FILE,
@@ -33,13 +33,13 @@ const NON_HOOK_KEYS = new Set(["name", "enforce", "apply", "api"]);
 /**
  * `?assets` imports (`vite.assetsImport` option).
  *
- * Vite resolves its plugin list before Nitro loads its config, so the plugins are always
+ * Vite resolves its plugin list before FastNode loads its config, so the plugins are always
  * registered and their hooks are skipped when the option is disabled.
  */
-export function nitroAssetsImport(ctx: NitroPluginContext): VitePlugin[] {
-  const enabled = () => ctx.nitro?.options.vite?.assetsImport !== false;
+export function fastNodeAssetsImport(ctx: FastNodePluginContext): VitePlugin[] {
+  const enabled = () => ctx.fastnode?.options.vite?.assetsImport !== false;
   const state: AssetsImportState = (ctx._assetsImport = { imports: {}, bundles: {} });
-  return [assetsImportPlugin(state), ...nitroAssetsDevPatches()].map((plugin) =>
+  return [assetsImportPlugin(state), ...fastNodeAssetsDevPatches()].map((plugin) =>
     _withCondition(plugin, enabled)
   );
 }
@@ -68,7 +68,7 @@ function assetsImportPlugin(state: AssetsImportState): VitePlugin {
   }
 
   return {
-    name: "nitro:assets-import",
+    name: "fastnode:assets-import",
     sharedDuringBuild: true,
     configureServer(server_) {
       server = server_;
@@ -84,7 +84,7 @@ function assetsImportPlugin(state: AssetsImportState): VitePlugin {
     },
     resolveId: {
       order: "pre",
-      filter: { id: [/[?&]assets/, /^virtual:nitro-assets\//] },
+      filter: { id: [/[?&]assets/, /^virtual:fastnode-assets\//] },
       handler(source) {
         if (source === ASSETS_RUNTIME_ID) {
           return "\0" + ASSETS_RUNTIME_ID;
@@ -98,7 +98,7 @@ function assetsImportPlugin(state: AssetsImportState): VitePlugin {
       },
     },
     load: {
-      filter: { id: [/[?&]assets/, /^\0virtual:nitro-assets\//] },
+      filter: { id: [/[?&]assets/, /^\0virtual:fastnode-assets\//] },
       async handler(id) {
         if (id === ASSETS_EMPTY_ID) {
           return `export default ${JSON.stringify(EMPTY_ASSETS)}`;

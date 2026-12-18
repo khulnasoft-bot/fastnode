@@ -3,7 +3,7 @@ import { dirname, relative } from "pathe";
 import { parseSync, Visitor } from "rolldown/utils";
 
 /**
- * Rewrites `nitro` and `nitro/*` specifiers (imports, exports, `import()` types and `declare module`)
+ * Rewrites `fastnode` and `fastnode/*` specifiers (imports, exports, `import()` types and `declare module`)
  * of a declaration file in `dist/` to relative paths, using the `exports` of `package.json`.
  */
 export function rewriteSelfImports(
@@ -14,7 +14,9 @@ export function rewriteSelfImports(
   if (errors.length > 0) {
     throw new Error(`Cannot parse \`${opts.file}\`: ${errors[0].message}`);
   }
-  const reference = comments.find((c) => /^\/\s*<reference\s+types=["']nitro[/"']/.test(c.value));
+  const reference = comments.find((c) =>
+    /^\/\s*<reference\s+types=["']fastnode[/"']/.test(c.value)
+  );
   if (reference) {
     throw new Error(`Unexpected \`//${reference.value}\` in \`${opts.file}\``);
   }
@@ -23,10 +25,10 @@ export function rewriteSelfImports(
     if (node?.type !== "Literal" || typeof node.value !== "string") {
       return;
     }
-    if (!/^nitro(?:\/|$)/.test(node.value)) {
+    if (!/^fastnode(?:\/|$)/.test(node.value)) {
       return;
     }
-    const target = opts.exports[node.value.replace(/^nitro/, ".")];
+    const target = opts.exports[node.value.replace(/^fastnode/, ".")];
     if (!target) {
       throw new Error(`Unexpected \`${node.value}\` specifier in \`${opts.file}\``);
     }

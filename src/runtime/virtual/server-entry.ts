@@ -1,7 +1,7 @@
 import "./_runtime_warn.ts";
-import type { NitroServerEntry } from "nitro/types";
+import type { FastNodeServerEntry } from "fastnode/types";
 
-export const serverEntryOptions: Omit<NitroServerEntry, "fetch"> = {};
+export const serverEntryOptions: Omit<FastNodeServerEntry, "fetch"> = {};
 
 export const serverEntryExports: Record<string, unknown> = {};
 

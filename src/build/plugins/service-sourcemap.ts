@@ -8,7 +8,7 @@ import type { Plugin } from "rollup";
 export function serviceSourcemap(servicesDir: string): Plugin {
   const prefix = `${servicesDir}/`;
   return {
-    name: "nitro:service-sourcemap",
+    name: "fastnode:service-sourcemap",
     load: {
       filter: { id: /\/vite\/services\// },
       async handler(id) {

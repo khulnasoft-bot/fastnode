@@ -1,3 +1,3 @@
-import { defineHandler } from "nitro";
+import { defineHandler } from "fastnode";
 
-export default defineHandler(() => ({ message: "Hello from Nitro and Rsbuild!" }));
+export default defineHandler(() => ({ message: "Hello from FastNode and Rsbuild!" }));

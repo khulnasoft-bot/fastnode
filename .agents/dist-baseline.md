@@ -14,7 +14,7 @@ Regenerate: `pnpm build && node scripts/dist-sizes.ts` (JSON: `--json`)
 | --- | --- | --- | --- |
 | `_libs/` | 2106.8 KB | 60 | Externalized dependency type bundles (`.d.mts`) |
 | `_build/` | 749.0 KB | 12 | Build engine chunks (plugins, virtual templates, bundler adapters) |
-| `_chunks/` | 180.1 KB | 8 | Shared build chunks (`nitro*.mjs`) |
+| `_chunks/` | 180.1 KB | 8 | Shared build chunks (`fastnode*.mjs`) |
 | `_presets.mjs` | 109.3 KB | 1 | Preset registry |
 | `types/` | 106.1 KB | 2 | Public type declarations |
 | `runtime/_libs/` | 55.5 KB | 13 | Bundled runtime dependency chunks |
@@ -37,6 +37,6 @@ Regenerate: `pnpm build && node scripts/dist-sizes.ts` (JSON: `--json`)
 
 ## dist-diff baseline
 
-`node scripts/dist-diff.ts` (vs published `nitro@3.0.261211-rc`) reports 10 changed files — all attributable to post-release commits on `main` (e.g. `scanAndSyncOptions` refactor). Per-file patches in `.tmp/diff/`, full patch in `.tmp/diff.patch` (gitignored).
+`node scripts/dist-diff.ts` (vs published `fastnode@3.0.261211-rc`) reports 10 changed files — all attributable to post-release commits on `main` (e.g. `scanAndSyncOptions` refactor). Per-file patches in `.tmp/diff/`, full patch in `.tmp/diff.patch` (gitignored).
 
 Gate status at baseline: `pnpm lint` ✅ (2 pre-existing triple-slash warnings in `package/exports/*.d.mts`), `pnpm stub` ✅, `pnpm typecheck` ✅.

@@ -4,12 +4,12 @@ import { resolve } from "pathe";
 import { describe, expect, it } from "vitest";
 
 import { isWindows } from "std-env";
-import { setupTest, testNitro } from "../tests.ts";
+import { setupTest, testFastNode } from "../tests.ts";
 
-describe.skipIf(isWindows)("nitro:preset:cloudflare-pages", async () => {
+describe.skipIf(isWindows)("fastnode:preset:cloudflare-pages", async () => {
   const ctx = await setupTest("cloudflare-pages");
 
-  testNitro(ctx, () => {
+  testFastNode(ctx, () => {
     const mf = new Miniflare({
       modules: true,
       compatibilityDate: "2025-04-01",
@@ -48,13 +48,13 @@ describe.skipIf(isWindows)("nitro:preset:cloudflare-pages", async () => {
           "/_scalar",
           "/_swagger",
           "/100%.txt",
+          "/fastnode.json.br",
+          "/fastnode.json.gz",
+          "/fastnode.json.zst",
           "/favicon.ico",
           "/foo.css",
           "/foo.js",
           "/json-string",
-          "/nitro.json.br",
-          "/nitro.json.gz",
-          "/nitro.json.zst",
           "/prerender",
           "/prerender-custom",
           "/_scalar/index.html.br",

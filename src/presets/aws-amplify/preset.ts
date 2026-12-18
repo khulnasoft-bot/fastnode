@@ -1,10 +1,10 @@
-import { defineNitroPreset } from "../_utils/preset.ts";
+import { defineFastNodePreset } from "../_utils/preset.ts";
 import { writeAmplifyFiles } from "./utils.ts";
 
 export type { AwsAmplifyOptions as PresetOptions } from "./types.ts";
 import { getEngineEnv } from "../../config/env.ts";
 
-const awsAmplify = defineNitroPreset(
+const awsAmplify = defineFastNodePreset(
   {
     entry: "./aws-amplify/runtime/aws-amplify",
     manifest: {
@@ -21,8 +21,8 @@ const awsAmplify = defineNitroPreset(
       preview: "node ./compute/default/server.js",
     },
     hooks: {
-      async compiled(nitro) {
-        await writeAmplifyFiles(nitro);
+      async compiled(fastnode) {
+        await writeAmplifyFiles(fastnode);
       },
     },
   },

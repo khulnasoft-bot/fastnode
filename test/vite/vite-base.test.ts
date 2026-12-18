@@ -1,18 +1,18 @@
 import { readdir, rm } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { Nitro, NitroConfig } from "nitro/types";
+import type { FastNode, FastNodeConfig } from "fastnode/types";
 import type { InlineConfig } from "vite";
 import { join } from "pathe";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 
 const { createBuilder } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 const rootDir = fileURLToPath(new URL("./vite-base-fixture", import.meta.url));
 
-async function createFixtureBuilder(viteConfig: InlineConfig, nitroConfig: NitroConfig = {}) {
-  let nitro: Nitro | undefined;
+async function createFixtureBuilder(viteConfig: InlineConfig, fastNodeConfig: FastNodeConfig = {}) {
+  let fastnode: FastNode | undefined;
   const outDir = join(rootDir, ".output", String(viteConfig.base ?? "default"));
   const originalCwd = process.cwd();
   process.chdir(rootDir);
@@ -21,33 +21,38 @@ async function createFixtureBuilder(viteConfig: InlineConfig, nitroConfig: Nitro
       root: rootDir,
       logLevel: "warn",
       ...viteConfig,
-      nitro: { preset: "standard", serveStatic: true, ...nitroConfig, output: { dir: outDir } },
+      fastnode: {
+        preset: "standard",
+        serveStatic: true,
+        ...fastNodeConfig,
+        output: { dir: outDir },
+      },
       plugins: [
         {
-          name: "capture-nitro",
-          nitro: {
-            setup(_nitro) {
-              nitro ??= _nitro;
+          name: "capture-fastnode",
+          fastnode: {
+            setup(_fastnode) {
+              fastnode ??= _fastnode;
             },
           },
         },
       ],
     });
-    return { builder, nitro: nitro!, outDir };
+    return { builder, fastnode: fastnode!, outDir };
   } finally {
     process.chdir(originalCwd);
   }
 }
 
-// https://github.com/nitrojs/nitro/issues/5021
-describe("vite: `base` as Nitro `baseURL` (build)", () => {
+// https://github.com/khulnasoft-bot/fastnode/issues/5021
+describe("vite: `base` as FastNode `baseURL` (build)", () => {
   let entryFetch: (req: Request) => Promise<Response>;
   let builtAsset: string;
-  let nitro: Nitro;
+  let fastnode: FastNode;
 
   beforeAll(async () => {
     const result = await createFixtureBuilder({ base: "/app/" });
-    nitro = result.nitro;
+    fastnode = result.fastnode;
     const originalCwd = process.cwd();
     process.chdir(rootDir);
     try {
@@ -56,8 +61,8 @@ describe("vite: `base` as Nitro `baseURL` (build)", () => {
     } finally {
       process.chdir(originalCwd);
     }
-    expect(nitro.options.output.publicDir).toBe(join(result.outDir, "public/app/"));
-    builtAsset = (await readdir(join(nitro.options.output.publicDir, "assets"))).find((f) =>
+    expect(fastnode.options.output.publicDir).toBe(join(result.outDir, "public/app/"));
+    builtAsset = (await readdir(join(fastnode.options.output.publicDir, "assets"))).find((f) =>
       f.endsWith(".js")
     )!;
     const { default: entry } = await import(
@@ -67,8 +72,8 @@ describe("vite: `base` as Nitro `baseURL` (build)", () => {
   }, 60_000);
 
   it("uses the Vite `base` as `baseURL`", () => {
-    expect(nitro.options.baseURL).toBe("/app/");
-    expect(nitro.options.runtimeConfig.app.baseURL).toBe("/app/");
+    expect(fastnode.options.baseURL).toBe("/app/");
+    expect(fastnode.options.runtimeConfig.app.baseURL).toBe("/app/");
   });
 
   it("serves client assets under the base", async () => {
@@ -93,34 +98,34 @@ describe("vite: `base` as Nitro `baseURL` (build)", () => {
   });
 });
 
-describe("vite: `base` and Nitro `baseURL` sync (config)", () => {
-  let nitro: Nitro | undefined;
+describe("vite: `base` and FastNode `baseURL` sync (config)", () => {
+  let fastnode: FastNode | undefined;
 
   afterEach(async () => {
-    await nitro?.close();
-    nitro = undefined;
+    await fastnode?.close();
+    fastnode = undefined;
   });
 
-  it("uses Nitro `baseURL` as the Vite `base`", async () => {
+  it("uses FastNode `baseURL` as the Vite `base`", async () => {
     const result = await createFixtureBuilder({}, { baseURL: "/app/" });
-    nitro = result.nitro;
+    fastnode = result.fastnode;
     expect(result.builder.config.base).toBe("/app/");
-    expect(nitro.options.baseURL).toBe("/app/");
+    expect(fastnode.options.baseURL).toBe("/app/");
   });
 
-  it("keeps an explicit Nitro `baseURL`", async () => {
+  it("keeps an explicit FastNode `baseURL`", async () => {
     const result = await createFixtureBuilder({ base: "/app/" }, { baseURL: "/" });
-    nitro = result.nitro;
+    fastnode = result.fastnode;
     expect(result.builder.config.base).toBe("/app/");
-    expect(nitro.options.baseURL).toBe("/");
+    expect(fastnode.options.baseURL).toBe("/");
   });
 
   it.each(["./", "", "https://cdn.example.com/app/"])(
     "ignores a non-path Vite `base` (%j)",
     async (base) => {
       const result = await createFixtureBuilder({ base });
-      nitro = result.nitro;
-      expect(nitro.options.baseURL).toBe("/");
+      fastnode = result.fastnode;
+      expect(fastnode.options.baseURL).toBe("/");
     }
   );
 });

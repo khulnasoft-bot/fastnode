@@ -1,15 +1,15 @@
 import { Cron } from "croner";
 import { HTTPError } from "h3";
 import type {
-  NitroShutdownContext,
+  FastNodeShutdownContext,
   Task,
   TaskContext,
   TaskEvent,
   TaskPayload,
   TaskResult,
-} from "nitro/types";
-import { useNitroApp, useNitroHooks } from "./app.ts";
-import { scheduledTasks, scheduleRunner, tasks } from "#nitro/virtual/tasks";
+} from "fastnode/types";
+import { useFastNodeApp, useFastNodeHooks } from "./app.ts";
+import { scheduledTasks, scheduleRunner, tasks } from "#fastnode/virtual/tasks";
 
 /** @experimental */
 export function defineTask<RT = unknown>(def: Task<RT>): Task<RT> {
@@ -22,7 +22,7 @@ export function defineTask<RT = unknown>(def: Task<RT>): Task<RT> {
 }
 
 const __runningTasks__: { [name: string]: Promise<TaskResult<any>> | undefined } = {};
-let __shutdownWaitUntil__: NitroShutdownContext["waitUntil"] | undefined;
+let __shutdownWaitUntil__: FastNodeShutdownContext["waitUntil"] | undefined;
 
 /** @experimental */
 export async function runTask<RT = unknown>(
@@ -69,7 +69,7 @@ export function startScheduleRunner({
 }: {
   waitUntil?: ((promise: Promise<unknown>) => void) | undefined;
 } = {}): () => void {
-  const hooks = useNitroHooks();
+  const hooks = useFastNodeHooks();
   const cronJobs: Cron[] = [];
   const unhooks = [
     hooks.hook("shutdown", ({ waitUntil, signal }) => {
@@ -96,7 +96,7 @@ export function startScheduleRunner({
     cronJobs.push(
       new Cron(schedule.cron, async () => {
         try {
-          await useNitroApp().ready;
+          await useFastNodeApp().ready;
         } catch {
           // Plugin initialization failed and was already reported
           return;
@@ -131,7 +131,7 @@ export async function runCronTasks(
   cron: string,
   ctx: { payload?: TaskPayload; context?: TaskContext }
 ): Promise<TaskResult[]> {
-  await useNitroApp().ready;
+  await useFastNodeApp().ready;
   return Promise.all(getCronTasks(cron).map((name) => runTask(name, ctx)));
 }
 
@@ -148,6 +148,6 @@ function stopCronJobs(cronJobs: Cron[]): void {
 function warnRunningTasks(): void {
   const names = Object.keys(__runningTasks__).map((name) => `\`${name}\``);
   if (names.length > 0) {
-    console.warn(`[nitro] Tasks still running after the shutdown timeout: ${names.join(", ")}`);
+    console.warn(`[fastnode] Tasks still running after the shutdown timeout: ${names.join(", ")}`);
   }
 }

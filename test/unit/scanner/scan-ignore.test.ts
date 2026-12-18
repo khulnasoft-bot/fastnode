@@ -4,14 +4,14 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { scanPlugins } from "../../../src/scanner/plugins.ts";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 
 let root: string;
 let dir: string;
 
 describe("scan ignore", () => {
   beforeAll(() => {
-    root = mkdtempSync(join(tmpdir(), "nitro-scan-ignore-"));
+    root = mkdtempSync(join(tmpdir(), "fastnode-scan-ignore-"));
     dir = join(root, "app");
     mkdirSync(join(dir, "plugins"), { recursive: true });
     mkdirSync(join(root, "sibling"));
@@ -26,10 +26,10 @@ describe("scan ignore", () => {
   it.skipIf(process.versions.bun)(
     "does not crawl parent directories for `../` ignore patterns",
     async () => {
-      const nitro = {
+      const fastnode = {
         options: { scanDirs: [dir], ignore: ["../vendor", "!../other"] },
         logger: console,
-      } as unknown as Nitro;
+      } as unknown as FastNode;
 
       const readDirs: string[] = [];
       const readdir = fs.readdir;
@@ -39,7 +39,7 @@ describe("scan ignore", () => {
       }) as typeof fs.readdir;
       syncBuiltinESMExports();
       try {
-        const files = await scanPlugins(nitro);
+        const files = await scanPlugins(fastnode);
         expect(files.map((f) => f.slice(dir.length + 1))).toEqual(["plugins/example.ts"]);
       } finally {
         fs.readdir = readdir;

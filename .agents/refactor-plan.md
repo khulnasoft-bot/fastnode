@@ -12,15 +12,15 @@ keeping `package.json` exports, `dist/` layout and runtime chunking stable.
 
 ```
 src/
-├── core/            # Nitro instance orchestration (createNitro, modules, globals, tasks, deploy)
-│   ├── nitro.ts         ← src/nitro.ts
+├── core/            # FastNode instance orchestration (createFastNode, modules, globals, tasks, deploy)
+│   ├── fastnode.ts         ← src/fastnode.ts
 │   ├── module.ts        ← src/module.ts
 │   ├── global.ts        ← src/global.ts
 │   ├── task.ts          ← src/task.ts
 │   └── deploy.ts        ← src/deploy.ts
-├── routing/         # Route matching + nitro routing sync
+├── routing/         # Route matching + fastnode routing sync
 │   ├── router.ts        ← Router<T> class + compileToString (from src/routing.ts)
-│   ├── nitro.ts         ← initNitroRouting, matchNitroRoute, dedupe (from src/routing.ts)
+│   ├── fastnode.ts         ← initFastNodeRouting, matchFastNodeRoute, dedupe (from src/routing.ts)
 │   └── rules.ts         (optional: route-rules helpers, if they diverge)
 ├── scanner/         # Filesystem scanning
 │   ├── handlers.ts      ← scanHandlers, scanMiddleware, scanServerRoutes (from src/scan.ts)
@@ -49,7 +49,7 @@ src/
 Explicitly NOT proposed (deferred or rejected):
 
 - `src/core/{hooks,lifecycle}.ts` — hooks are a `Hookable` instance in
-  `nitro.ts` (118 LoC total); splitting is premature.
+  `fastnode.ts` (118 LoC total); splitting is premature.
 - `src/integrations/{vite,rsbuild}` — EVALUATED, rejected. They are already
   cohesive under `src/build/vite` and `src/build/rsbuild` (they *are* build
   plugins), `build.config.ts` chunk naming special-cases
@@ -66,38 +66,38 @@ Explicitly NOT proposed (deferred or rejected):
 
 | File | Importers (outside itself) |
 |---|---|
-| `nitro.ts` | `builder.ts`, `prerender/prerender.ts`, `build/unbundled/serve.ts`, `presets/_nitro/preset.ts`, `types/{module,runtime/index,config,hooks,index,nitro}.ts` |
-| `routing.ts` | `nitro.ts`, `build/vite/dev.ts` (`matchNitroRoute`), `types/nitro.ts` (`Router` type), `build/virtual/_all.ts` (re-export chain) |
-| `scan.ts` | `nitro.ts`, `build/{rollup,rolldown,rspack,bun}/{prod,dev}.ts`, `build/unbundled/{prerender,serve,dev}.ts`, `build/vite/_scan-watch.ts` — all import `scanHandlers` only |
+| `fastnode.ts` | `builder.ts`, `prerender/prerender.ts`, `build/unbundled/serve.ts`, `presets/_fastnode/preset.ts`, `types/{module,runtime/index,config,hooks,index,fastnode}.ts` |
+| `routing.ts` | `fastnode.ts`, `build/vite/dev.ts` (`matchFastNodeRoute`), `types/fastnode.ts` (`Router` type), `build/virtual/_all.ts` (re-export chain) |
+| `scan.ts` | `fastnode.ts`, `build/{rollup,rolldown,rspack,bun}/{prod,dev}.ts`, `build/unbundled/{prerender,serve,dev}.ts`, `build/vite/_scan-watch.ts` — all import `scanHandlers` only |
 | `preview.ts` | `builder.ts`, `cli/commands/preview.ts`, `build/vite/preview.ts` |
-| `module.ts`, `global.ts`, `task.ts`, `deploy.ts` | `nitro.ts`, `builder.ts`, `types/*`, `build/virtual/_all.ts` |
+| `module.ts`, `global.ts`, `task.ts`, `deploy.ts` | `fastnode.ts`, `builder.ts`, `types/*`, `build/virtual/_all.ts` |
 
 ### Hardcoded `src/` paths that must be updated on moves
 
 - `build.config.ts`:
   - `chunkFileNames` regexes: `src/build`, `src/cli`, `src/dev`,
     `src/runtime`, `src/presets`, `src/utils`, and the catch-all
-    `_chunks/nitro.mjs`.
+    `_chunks/fastnode.mjs`.
   - codeSplitting group `test: /src[/\\](build[/\\](plugins|virtual|\w+\.ts))/`
     — expects top-level `src/*.ts` build files to land in `_build/common`.
-    Moving `nitro.ts`/`routing.ts`/`scan.ts`/`preview.ts` changes which
+    Moving `fastnode.ts`/`routing.ts`/`scan.ts`/`preview.ts` changes which
     chunk they join → **dist layout change**.
 - `vitest.config.ts`: `include: ["src/**/*.ts", "!src/types/**/*.ts"]` —
   glob, unaffected by moves.
 - `tsconfig.json`: path aliases — verify before moving (check `paths`).
 - `src/types/*` imports root files with relative paths
-  (`../nitro.ts`, `../routing.ts`, `../deploy.ts`, `../module.ts`, …) —
-  must be rewritten to `../core/nitro.ts`, `../routing/router.ts`, etc.
+  (`../fastnode.ts`, `../routing.ts`, `../deploy.ts`, `../module.ts`, …) —
+  must be rewritten to `../core/fastnode.ts`, `../routing/router.ts`, etc.
 - `src/build/virtual/_all.ts` imports `../../routing.ts`? No — it imports
   `./routing.ts` (virtual template), which generates code importing
-  `nitro.routing.*`. Check `src/build/virtual/routing.ts` template for
+  `fastnode.routing.*`. Check `src/build/virtual/routing.ts` template for
   embedded paths to `src/routing.ts` before moving.
 
 ### Oversized / multi-concern files
 
 - `src/types/config.ts` — 1,558 LoC (public types; leave alone).
-- `src/routing.ts` — 410 LoC, two concerns: nitro route-table sync
-  (`initNitroRouting`, `matchNitroRoute`, `dedupeRoutes`) and the generic
+- `src/routing.ts` — 410 LoC, two concerns: fastnode route-table sync
+  (`initFastNodeRouting`, `matchFastNodeRoute`, `dedupeRoutes`) and the generic
   `Router<T>` (rou3 wrapper + `compileToString` incl. the single-wildcard
   optimization). Natural split point.
 - `src/scan.ts` — 266 LoC, four scan domains sharing `scanDir`/`scanFiles`
@@ -108,7 +108,7 @@ Explicitly NOT proposed (deferred or rejected):
 
 ### Circular dependency check
 
-No import cycles found among root files (`nitro → {config,module,scan,routing,
+No import cycles found among root files (`fastnode → {config,module,scan,routing,
 global}` is a DAG). `src/types/* → src/*.ts` are type-only imports; moving
 targets keeps them type-only.
 
@@ -117,21 +117,21 @@ targets keeps them type-only.
 Status: steps 1–6 DONE, committed as e54d7f4. Dist smoke-tested: builder/vite/rsbuild entries export correctly.
 
 1. **`routing.ts` → `src/routing/`** — DONE. `router.ts` (Router class +
-   compileToString) and `nitro.ts` (initNitroRouting, matchNitroRoute,
-   dedupeRoutes). Importers updated incl. `types/nitro.ts` and 3 unit tests.
+   compileToString) and `fastnode.ts` (initFastNodeRouting, matchFastNodeRoute,
+   dedupeRoutes). Importers updated incl. `types/fastnode.ts` and 3 unit tests.
    No `build.config.ts` change needed — modules fall into the same
-   `_chunks/nitro*.mjs` catch-all as before.
+   `_chunks/fastnode*.mjs` catch-all as before.
 2. **`scan.ts` → `src/scanner/`** — DONE. `_shared.ts` (glob internals),
    `handlers.ts`, `plugins.ts`, `tasks.ts`, `modules.ts`, `sync.ts`
-   (`scanAndSyncOptions`). 13 `src/build/` files + `nitro.ts` + 5 tests
+   (`scanAndSyncOptions`). 13 `src/build/` files + `fastnode.ts` + 5 tests
    updated.
 3. **`preview.ts` → `src/preview/preview.ts`** — DONE. 5 importers updated.
-4. **`core/` move** — DONE. `nitro.ts`, `module.ts`, `global.ts`,
+4. **`core/` move** — DONE. `fastnode.ts`, `module.ts`, `global.ts`,
    `task.ts`, `deploy.ts` → `src/core/`. `src/` root now contains only
    `builder.ts`, `vite.ts`, `rsbuild.ts`. `types/config.ts`,
    `prerender/prerender.ts`, `build/unbundled/serve.ts`,
    `build/vite/plugin.ts`, `builder.ts` and 11 test files updated.
-   Note: `src/types/*` never imported `src/nitro.ts` directly (only
+   Note: `src/types/*` never imported `src/fastnode.ts` directly (only
    `../deploy.ts` and `../routing/router.ts` type imports) — smaller
    surface than estimated.
 5. **Verify build output** — DONE. `pnpm build` succeeded, all `package.json`

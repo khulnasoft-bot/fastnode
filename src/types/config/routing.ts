@@ -1,20 +1,20 @@
 import type {
   EventHandlerFormat,
-  NitroDevEventHandler,
-  NitroErrorHandler,
-  NitroEventHandler,
+  FastNodeDevEventHandler,
+  FastNodeErrorHandler,
+  FastNodeEventHandler,
 } from "../handler.ts";
 import type { NormalizedRouteRules } from "../route-rules.ts";
-import type { NitroOptions } from "./index.ts";
+import type { FastNodeOptions } from "./index.ts";
 
-export interface NitroRoutingOptions {
+export interface FastNodeRoutingOptions {
   /**
    * Server's main base URL prefix.
    *
-   * Can also be set via the `NITRO_APP_BASE_URL` environment variable.
+   * Can also be set via the `FASTNODE_APP_BASE_URL` environment variable.
    *
    * @default "/"
-   * @see https://nitro.build/config/routing#baseurl
+   * @see https://fastnode.build/config/routing#baseurl
    */
   baseURL: string;
 
@@ -22,7 +22,7 @@ export interface NitroRoutingOptions {
    * Base URL prefix for API routes.
    *
    * @default "/api"
-   * @see https://nitro.build/config/routing#apibaseurl
+   * @see https://fastnode.build/config/routing#apibaseurl
    */
   apiBaseURL: string;
 
@@ -31,7 +31,7 @@ export interface NitroRoutingOptions {
    *
    * Set to `false` to disable the default server entry.
    *
-   * @see https://nitro.build/docs/server-entry
+   * @see https://fastnode.build/docs/server-entry
    */
   serverEntry: false | { handler: string; format?: EventHandlerFormat };
 
@@ -39,21 +39,21 @@ export interface NitroRoutingOptions {
    * Server handler registrations.
    *
    * Handlers in `routes/`, `api/`, and `middleware/` directories are
-   * auto-registered when {@link NitroOptions.serverDir | serverDir} is set.
+   * auto-registered when {@link FastNodeOptions.serverDir | serverDir} is set.
    *
-   * @see https://nitro.build/config/routing#handlers
-   * @see https://nitro.build/docs/routing
+   * @see https://fastnode.build/config/routing#handlers
+   * @see https://fastnode.build/docs/routing
    */
-  handlers: NitroEventHandler[];
+  handlers: FastNodeEventHandler[];
 
   /**
    * Development-only event handlers with inline handler functions.
    *
    * Not included in production builds.
    *
-   * @see https://nitro.build/config/routing#devhandlers
+   * @see https://fastnode.build/config/routing#devhandlers
    */
-  devHandlers: NitroDevEventHandler[];
+  devHandlers: FastNodeDevEventHandler[];
 
   /**
    * Route rules applied to matching request paths.
@@ -62,8 +62,8 @@ export interface NitroRoutingOptions {
    * Rules are matched using rou3 patterns and deep-merged when multiple
    * patterns match.
    *
-   * @see https://nitro.build/config/routing#routerules
-   * @see https://nitro.build/docs/routing#route-rules
+   * @see https://fastnode.build/config/routing#routerules
+   * @see https://fastnode.build/docs/routing#route-rules
    */
   routeRules: { [path: string]: NormalizedRouteRules };
 
@@ -72,9 +72,9 @@ export interface NitroRoutingOptions {
    *
    * A map from route pattern to handler path or handler options.
    *
-   * @see https://nitro.build/config/routing#routes
+   * @see https://fastnode.build/config/routing#routes
    */
-  routes: Record<string, string | Omit<NitroEventHandler, "route" | "middleware">>;
+  routes: Record<string, string | Omit<FastNodeEventHandler, "route" | "middleware">>;
 
   /**
    * Path(s) to custom runtime error handler(s).
@@ -82,16 +82,16 @@ export interface NitroRoutingOptions {
    * Custom handlers run before the built-in error handler, which is
    * always added as a fallback.
    *
-   * @see https://nitro.build/config/routing#errorhandler
+   * @see https://fastnode.build/config/routing#errorhandler
    */
   errorHandler: string | string[];
 
   /**
    * Custom error handler function for development mode.
    *
-   * @see https://nitro.build/config/advanced#deverrorhandler
+   * @see https://fastnode.build/config/advanced#deverrorhandler
    */
-  devErrorHandler: NitroErrorHandler;
+  devErrorHandler: FastNodeErrorHandler;
 
   /**
    * Prerendering options.
@@ -99,7 +99,7 @@ export interface NitroRoutingOptions {
    * Routes specified here are fetched during the build and copied to
    * `.output/public` as static assets.
    *
-   * @see https://nitro.build/config/routing#prerender
+   * @see https://fastnode.build/config/routing#prerender
    */
   prerender: {
     /**

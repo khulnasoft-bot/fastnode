@@ -95,7 +95,7 @@ export function resolveLoader(
   return opts.fallback;
 }
 
-/** Bun loader of a file by its extension (for files read by Nitro), defaulting to `file`. */
+/** Bun loader of a file by its extension (for files read by FastNode), defaulting to `file`. */
 export function extensionLoader(id: string): BunLoader {
   if (JS_RE.test(cleanId(id))) {
     return resolveLoader(id, { fallback: "js" });

@@ -1,11 +1,11 @@
-import { defineNitroPreset } from "../_utils/preset.ts";
-import type { Nitro } from "nitro/types";
+import { defineFastNodePreset } from "../_utils/preset.ts";
+import type { FastNode } from "fastnode/types";
 import { setupAzureFunctions, writeFunctionFiles } from "./_functions.ts";
 import { writeSWARoutes } from "./utils.ts";
 
 export type { AzureOptions as PresetOptions } from "./types.ts";
 
-const azureSWA = defineNitroPreset(
+const azureSWA = defineFastNodePreset(
   {
     entry: "./azure/runtime/azure-swa.{version}",
     output: {
@@ -16,10 +16,10 @@ const azureSWA = defineNitroPreset(
       preview: "npx @azure/static-web-apps-cli start ./public --api-location ./server",
     },
     hooks: {
-      async "build:before"(nitro: Nitro) {
-        await setupAzureFunctions(nitro);
+      async "build:before"(fastnode: FastNode) {
+        await setupAzureFunctions(fastnode);
       },
-      async compiled(ctx: Nitro) {
+      async compiled(ctx: FastNode) {
         await writeSWARoutes(ctx);
         await writeFunctionFiles(ctx);
       },

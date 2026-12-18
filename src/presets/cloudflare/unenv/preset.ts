@@ -1,7 +1,7 @@
 import type { PresetEnv } from "../../../build/env.ts";
 import { builtinAliases } from "../../../build/plugins/builtins.ts";
 import { join } from "pathe";
-import { presetsDir } from "#nitro/meta";
+import { presetsDir } from "#fastnode/meta";
 import * as workerdNodeCompat from "./node-compat.ts";
 
 // https://platform-node-compat.pi0.workers.dev/
@@ -10,7 +10,7 @@ export const unenvCfNodeCompat: PresetEnv = {
   builtinModules: workerdNodeCompat.builtnNodeModules,
   alias: builtinAliases(workerdNodeCompat.builtnNodeModules),
   inject: {
-    global: "#nitro/runtime/polyfills/globalthis",
+    global: "#fastnode/runtime/polyfills/globalthis",
     process: "node:process",
     clearImmediate: ["node:timers", "clearImmediate"],
     setImmediate: ["node:timers", "setImmediate"],

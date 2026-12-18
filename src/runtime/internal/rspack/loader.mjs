@@ -1,9 +1,9 @@
 // Rspack pre-loader of the `rspack` builder (runs on the host, see `build/rspack/_plugin.ts`)
-export default function nitroLoader(code, map) {
+export default function fastNodeLoader(code, map) {
   const callback = this.async();
   const host = this.getOptions().host;
   if (!host) {
-    return callback(new Error("[nitro] Rspack loader used outside of a Nitro build."));
+    return callback(new Error("[fastnode] Rspack loader used outside of a FastNode build."));
   }
   host
     .runLoader(this, code, map)

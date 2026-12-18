@@ -1,4 +1,4 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import { scanFiles } from "./_shared.ts";
 
 // Modules are only auto-registered from `modules/*` and `modules/*/index` (any supported
@@ -8,7 +8,7 @@ const GLOB_MODULES_SCAN_PATTERN = [
   "*/index.{js,mjs,cjs,ts,mts,cts,tsx,jsx}",
 ];
 
-export async function scanModules(nitro: Nitro) {
-  const files = await scanFiles(nitro, "modules", { pattern: GLOB_MODULES_SCAN_PATTERN });
+export async function scanModules(fastnode: FastNode) {
+  const files = await scanFiles(fastnode, "modules", { pattern: GLOB_MODULES_SCAN_PATTERN });
   return files.map((f) => f.fullPath);
 }

@@ -1,9 +1,9 @@
-import "#nitro/virtual/polyfills";
-import { useNitroApp } from "nitro/app";
+import "#fastnode/virtual/polyfills";
+import { useFastNodeApp } from "fastnode/app";
 import type { Context } from "@netlify/functions";
 import type { ServerRequest } from "srvx";
 
-const nitroApp = useNitroApp();
+const fastNodeApp = useFastNodeApp();
 
 const ONE_YEAR_IN_SECONDS = 365 * 24 * 60 * 60;
 
@@ -12,7 +12,7 @@ const handler = async (req: ServerRequest, context?: Context): Promise<Response>
   req.waitUntil ??= context?.waitUntil?.bind(context);
   req.ip ??= req.headers.get("x-nf-client-connection-ip") || undefined;
 
-  const response = await nitroApp.fetch(req);
+  const response = await fastNodeApp.fetch(req);
 
   const isr = req.context?.routeRules?.isr;
   if (isr) {

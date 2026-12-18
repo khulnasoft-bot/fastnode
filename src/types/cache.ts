@@ -5,16 +5,16 @@ import type {
 } from "ocache";
 
 /** Cache storage driver. */
-export type NitroCacheDriver = "memory" | "fs" | "kv";
+export type FastNodeCacheDriver = "memory" | "fs" | "kv";
 
 /** Options shared by cached functions and cached handlers. */
-export type NitroCacheFunctionDefaults = Pick<
+export type FastNodeCacheFunctionDefaults = Pick<
   OCacheOptions,
   "maxAge" | "swr" | "staleMaxAge" | "maxResolveTime" | "base"
 >;
 
 /** Options that only apply to cached handlers and `cache` route rules. */
-export type NitroCacheHandlerDefaults = Pick<
+export type FastNodeCacheHandlerDefaults = Pick<
   OCacheEventHandlerOptions,
   | "varies"
   | "allowQuery"
@@ -26,25 +26,26 @@ export type NitroCacheHandlerDefaults = Pick<
 >;
 
 /** Global default options for cached functions, cached handlers and `cache` route rules. */
-export interface NitroCacheDefaults extends NitroCacheFunctionDefaults, NitroCacheHandlerDefaults {}
+export interface FastNodeCacheDefaults
+  extends FastNodeCacheFunctionDefaults, FastNodeCacheHandlerDefaults {}
 
 /**
  * Cache configuration.
  *
- * @see https://nitro.build/config/storage#cache
+ * @see https://fastnode.build/config/storage#cache
  */
-export interface NitroCacheConfig {
+export interface FastNodeCacheConfig {
   /**
    * Cache storage driver.
    *
    * - `"memory"`: in-process LRU memory storage (not persisted across restarts).
    * - `"fs"`: filesystem storage (Node.js compatible runtimes only).
-   * - `"kv"`: the Nitro [KV storage layer](https://nitro.build/docs/storage) (`useKV()`).
+   * - `"kv"`: the FastNode [KV storage layer](https://fastnode.build/docs/storage) (`useKV()`).
    *
    * Defaults to `"kv"` when a `cache` (or `cache:*` / `cache/*`) KV mount point is
    * configured, and to `"memory"` otherwise.
    */
-  driver?: NitroCacheDriver;
+  driver?: FastNodeCacheDriver;
 
   /** Options for the `memory` driver. */
   memory?: Omit<OCacheMemoryStorageOptions, "sizeOf">;
@@ -69,5 +70,5 @@ export interface NitroCacheConfig {
    * them, handler-only options only apply to cached handlers and route rules.
    * Per-cache options take precedence.
    */
-  defaults?: NitroCacheDefaults;
+  defaults?: FastNodeCacheDefaults;
 }

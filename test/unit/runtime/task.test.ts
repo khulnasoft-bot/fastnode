@@ -26,10 +26,10 @@ const { closeHookMock, cronMock, cronStopMock, virtualTasks, runTaskMock } = vi.
 
 vi.mock("croner", () => ({ Cron: cronMock }));
 vi.mock("../../../src/runtime/internal/app.ts", () => ({
-  useNitroApp: () => ({ ready: Promise.resolve() }),
-  useNitroHooks: () => ({ hook: closeHookMock }),
+  useFastNodeApp: () => ({ ready: Promise.resolve() }),
+  useFastNodeHooks: () => ({ hook: closeHookMock }),
 }));
-vi.mock("#nitro/virtual/tasks", () => ({
+vi.mock("#fastnode/virtual/tasks", () => ({
   scheduledTasks: [
     { cron: "*/5 * * * *", tasks: ["test"] },
     { cron: "*/10 * * * *", tasks: ["test"] },
@@ -73,7 +73,7 @@ describe("startScheduleRunner", () => {
     expect(getHook("close")).toBeUndefined();
   });
 
-  it("stops the schedule runner when the Nitro app closes", () => {
+  it("stops the schedule runner when the FastNode app closes", () => {
     startScheduleRunner();
 
     expect(closeHookMock).toHaveBeenCalledWith("close", expect.any(Function));
@@ -273,7 +273,7 @@ describe("shutdown hook", () => {
   });
 });
 
-describe("#nitro/virtual/tasks", () => {
+describe("#fastnode/virtual/tasks", () => {
   const render = (options: Record<string, unknown>) =>
     tasksTemplate({
       options: {

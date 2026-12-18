@@ -69,8 +69,8 @@ export const scanDirCases: ScanDirCase[] = [
     file: "tasks/added.ts",
     contents: task("added"),
     observe: async (fetch) => {
-      const list = await fetch("/_nitro/tasks");
-      const run = await fetch("/_nitro/tasks/added");
+      const list = await fetch("/_fastnode/tasks");
+      const run = await fetch("/_fastnode/tasks/added");
       return [
         list.ok ? ((await list.json()) as { tasks: unknown }).tasks : list.status,
         run.ok ? await run.json() : run.status,
@@ -116,7 +116,7 @@ export function writeFiles(rootDir: string, files: Record<string, string>) {
 export const publicAssetCase = {
   files: {
     "public/asset.txt": "asset",
-    "routes/internal.ts": `import { serverFetch } from "nitro";
+    "routes/internal.ts": `import { serverFetch } from "fastnode";
 export default () => serverFetch("/asset.txt");`,
   },
   file: "public/asset.txt",
@@ -133,8 +133,8 @@ async function text(res: Response) {
 }
 
 function plugin(name: string) {
-  return `export default (nitroApp) => {
-  nitroApp.hooks.hook("response", (res) => { res.headers.append("x-plugins", "${name}"); });
+  return `export default (fastNodeApp) => {
+  fastNodeApp.hooks.hook("response", (res) => { res.headers.append("x-plugins", "${name}"); });
 };`;
 }
 

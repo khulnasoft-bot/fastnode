@@ -1,7 +1,7 @@
-export { nitro } from "./build/vite/plugin.ts";
+export { fastnode } from "./build/vite/plugin.ts";
 
 export type {
-  NitroPluginConfig,
-  NitroVitePluginAPI,
+  FastNodePluginConfig,
+  FastNodeVitePluginAPI,
   ViteServiceConfig,
 } from "./build/vite/types.ts";

@@ -1,16 +1,16 @@
 import { fileURLToPath } from "node:url";
 import { joinURL } from "ufo";
 import type { ViteDevServer } from "vite";
-import type { NitroVitePluginAPI } from "nitro/vite";
+import type { FastNodeVitePluginAPI } from "fastnode/vite";
 import { beforeAll, afterAll, describe, expect, test } from "vitest";
 
 const { createServer } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
-describe.each(["/", "/app/"])("vite:nitro.routing.hasRoute (baseURL: %s)", (baseURL) => {
+describe.each(["/", "/app/"])("vite:fastnode.routing.hasRoute (baseURL: %s)", (baseURL) => {
   let server: ViteDevServer;
-  let api: NitroVitePluginAPI;
+  let api: FastNodeVitePluginAPI;
   let hasRoute: (method: string, url: string) => boolean;
 
   const rootDir = fileURLToPath(new URL("./route-api-fixture", import.meta.url));
@@ -18,21 +18,21 @@ describe.each(["/", "/app/"])("vite:nitro.routing.hasRoute (baseURL: %s)", (base
   const url = (path: string) => joinURL(baseURL, path);
 
   beforeAll(async () => {
-    process.env.NITRO_TEST_BASE_URL = baseURL;
+    process.env.FASTNODE_TEST_BASE_URL = baseURL;
     process.chdir(rootDir);
     server = await createServer({ root: rootDir, logLevel: "warn" });
-    api = server.config.plugins.find((p) => p.name === "nitro")?.api;
-    hasRoute = api.nitro!.routing.hasRoute;
+    api = server.config.plugins.find((p) => p.name === "fastnode")?.api;
+    hasRoute = api.fastnode!.routing.hasRoute;
   }, 30_000);
 
   afterAll(async () => {
     await server?.close();
-    delete process.env.NITRO_TEST_BASE_URL;
+    delete process.env.FASTNODE_TEST_BASE_URL;
     process.chdir(originalCwd);
   });
 
-  test("exposes the nitro instance", () => {
-    expect(api.nitro?.options.baseURL).toBe(baseURL);
+  test("exposes the fastnode instance", () => {
+    expect(api.fastnode?.options.baseURL).toBe(baseURL);
   });
 
   test("matches explicit routes", () => {

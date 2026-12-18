@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "pathe";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import { PluginContainer } from "../../../src/build/bun/_plugins.ts";
 import { fromRollupConfig } from "../../../src/build/bun/_rollup-config.ts";
 import { writeOutput } from "../../../src/build/bun/_output.ts";
@@ -32,7 +32,7 @@ describe.runIf(process.versions.bun)("bun builder plugin container", () => {
   };
 
   beforeAll(async () => {
-    rootDir = await mkdtemp(join(tmpdir(), "nitro-bun-builder-"));
+    rootDir = await mkdtemp(join(tmpdir(), "fastnode-bun-builder-"));
     for (const [path, contents] of Object.entries(files)) {
       await mkdir(dirname(join(rootDir, path)), { recursive: true });
       await writeFile(join(rootDir, path), contents);
@@ -112,8 +112,8 @@ describe.runIf(process.versions.bun)("bun builder plugin container", () => {
 
   it("rewrites `export *` of CommonJS externals from `module.exports`", async () => {
     const code = await loadCode(`export * from "cjs-pkg";`);
-    expect(code).toContain(`import __nitro_cjs_0 from "cjs-pkg";`);
-    expect(code).toContain(`export { __nitro_cjs_0_0 as`);
+    expect(code).toContain(`import __fastnode_cjs_0 from "cjs-pkg";`);
+    expect(code).toContain(`export { __fastnode_cjs_0_0 as`);
     expect(code).not.toMatch(/export \{ [^}]*\} from "cjs-pkg"/);
   });
 
@@ -136,7 +136,7 @@ describe.runIf(process.versions.bun)("bun builder plugin container", () => {
   it("matches global RegExps of `external` for every id", async () => {
     const { plugins } = await fromRollupConfig({
       options: { rollupConfig: { external: /^ext-/g }, inlineDynamicImports: false },
-    } as unknown as Nitro);
+    } as unknown as FastNode);
     const resolveId = (plugins[0]!.resolveId as { handler: (id: string) => unknown }).handler;
     expect(resolveId("ext-a")).toEqual({ id: "ext-a", external: true });
     expect(resolveId("ext-b")).toEqual({ id: "ext-b", external: true });

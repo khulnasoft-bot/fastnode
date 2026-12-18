@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { nitroServerAliases } from "../../../src/build/vite/_server-aliases.ts";
-import type { NitroPluginContext } from "../../../src/build/vite/types.ts";
+import { fastNodeServerAliases } from "../../../src/build/vite/_server-aliases.ts";
+import type { FastNodePluginContext } from "../../../src/build/vite/types.ts";
 
 function setup(aliases: Record<string, string>) {
-  const ctx = { bundlerConfig: { base: { aliases } } } as unknown as NitroPluginContext;
-  const { filter, handler } = nitroServerAliases(ctx).resolveId as {
+  const ctx = { bundlerConfig: { base: { aliases } } } as unknown as FastNodePluginContext;
+  const { filter, handler } = fastNodeServerAliases(ctx).resolveId as {
     filter: { id: { exclude: RegExp } };
     handler: (...args: unknown[]) => Promise<unknown>;
   };
@@ -13,7 +13,7 @@ function setup(aliases: Record<string, string>) {
   return { ctx, call, resolve, exclude: filter.id.exclude };
 }
 
-describe("nitro:server-aliases", () => {
+describe("fastnode:server-aliases", () => {
   it("resolves ids aliased to `node:` builtins", async () => {
     const { call, resolve } = setup({
       "events/": "node:events/",

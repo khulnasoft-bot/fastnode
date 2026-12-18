@@ -1,18 +1,18 @@
 import type { EnvironmentOptions, Plugin as VitePlugin } from "vite";
-import type { NitroPluginContext } from "./types.ts";
+import type { FastNodePluginContext } from "./types.ts";
 import { resolve } from "pathe";
 import {
-  createNitroEnvironment,
+  createFastNodeEnvironment,
   createServiceEnvironment,
   createServiceEnvironments,
 } from "./env.ts";
 import { useSSRServiceRenderer } from "../services.ts";
 import { resolveServiceEntry } from "../../config/resolvers/services.ts";
-import { debug, getEntry, useLongerAssetHashes, useNitro } from "./_plugin-utils.ts";
+import { debug, getEntry, useLongerAssetHashes, useFastNode } from "./_plugin-utils.ts";
 
-export function nitroEnv(ctx: NitroPluginContext): VitePlugin {
+export function fastNodeEnv(ctx: FastNodePluginContext): VitePlugin {
   return {
-    name: "nitro:env",
+    name: "fastnode:env",
     sharedDuringBuild: true,
     apply: (_config, configEnv) => !configEnv.isPreview,
 
@@ -20,7 +20,7 @@ export function nitroEnv(ctx: NitroPluginContext): VitePlugin {
       debug("[env]  Extending config (environments)");
       const environments: Record<string, EnvironmentOptions> = {
         ...createServiceEnvironments(ctx),
-        nitro: createNitroEnvironment(ctx),
+        fastnode: createFastNodeEnvironment(ctx),
       };
       environments.client = {
         consumer: userConfig.environments?.client?.consumer ?? "client",
@@ -28,7 +28,7 @@ export function nitroEnv(ctx: NitroPluginContext): VitePlugin {
           rollupOptions: {
             input:
               userConfig.environments?.client?.build?.rollupOptions?.input ??
-              useNitro(ctx).options.renderer?.template,
+              useFastNode(ctx).options.renderer?.template,
           },
         },
       };
@@ -41,19 +41,19 @@ export function nitroEnv(ctx: NitroPluginContext): VitePlugin {
     configEnvironment(name, config) {
       if (config.consumer === "client") {
         debug("[env]  Configuring client environment", name === "client" ? "" : ` (${name})`);
-        const nitro = useNitro(ctx);
+        const fastnode = useFastNode(ctx);
         config.build!.emptyOutDir = false;
-        config.build!.outDir = nitro.options.output.publicDir;
+        config.build!.outDir = fastnode.options.output.publicDir;
         config.build!.copyPublicDir ??= false;
         // Relocate generated client assets (e.g. under `_vercel/immutable`) so
         // both client and SSR references point at the immutable base.
-        if (nitro.options.buildAssetsDir) {
-          config.build!.assetsDir = nitro.options.buildAssetsDir;
+        if (fastnode.options.buildAssetsDir) {
+          config.build!.assetsDir = fastnode.options.buildAssetsDir;
           // Content-addressed (immutable) assets benefit from longer content
           // hashes to reduce collision risk across deployments. Only upgrade the
           // default `[hash]` token to a longer one; never override filename
           // patterns explicitly set by the user or other plugins.
-          useLongerAssetHashes(config.build!, ctx._isRolldown, nitro.options.buildAssetsDir);
+          useLongerAssetHashes(config.build!, ctx._isRolldown, fastnode.options.buildAssetsDir);
         }
         return;
       }
@@ -63,16 +63,16 @@ export function nitroEnv(ctx: NitroPluginContext): VitePlugin {
       // where the client build actually emits the files. Only asset naming is
       // aligned (`assetsOnly`): entry/chunk filenames are left at their defaults
       // so each service keeps a flat entry that frameworks import by path.
-      const nitro = useNitro(ctx);
-      if (name !== "nitro" && nitro.options.buildAssetsDir) {
-        config.build!.assetsDir = nitro.options.buildAssetsDir;
-        useLongerAssetHashes(config.build!, ctx._isRolldown, nitro.options.buildAssetsDir, {
+      const fastnode = useFastNode(ctx);
+      if (name !== "fastnode" && fastnode.options.buildAssetsDir) {
+        config.build!.assetsDir = fastnode.options.buildAssetsDir;
+        useLongerAssetHashes(config.build!, ctx._isRolldown, fastnode.options.buildAssetsDir, {
           assetsOnly: true,
         });
       }
 
       // Skip if already registered as a service
-      if (name === "nitro" || ctx.services[name]) {
+      if (name === "fastnode" || ctx.services[name]) {
         return;
       }
 
@@ -85,7 +85,7 @@ export function nitroEnv(ctx: NitroPluginContext): VitePlugin {
       }
 
       // Resolve and register as a service
-      const resolvedEntry = resolveServiceEntry(ctx.nitro!.options, entry);
+      const resolvedEntry = resolveServiceEntry(ctx.fastnode!.options, entry);
 
       ctx.services[name] = { entry: resolvedEntry };
       debug(`[env]  Auto-detected service "${name}" with entry: ${resolvedEntry}`);
@@ -96,7 +96,7 @@ export function nitroEnv(ctx: NitroPluginContext): VitePlugin {
 
     configResolved() {
       // Setup default SSR renderer after all environments are configured
-      useSSRServiceRenderer(ctx.nitro!);
+      useSSRServiceRenderer(ctx.fastnode!);
     },
   };
 }

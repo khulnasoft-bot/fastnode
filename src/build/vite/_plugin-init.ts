@@ -1,15 +1,15 @@
 import type { ConfigEnv, UserConfig, Plugin as VitePlugin } from "vite";
-import type { NitroPluginContext } from "./types.ts";
+import type { FastNodePluginContext } from "./types.ts";
 import { resolve } from "pathe";
-import { createNitro } from "../../builder.ts";
+import { createFastNode } from "../../builder.ts";
 import { installModules } from "../../core/module.ts";
 import { getBundlerConfig } from "./bundler.ts";
 import { initEnvRunner, closeEnvRunner } from "./env.ts";
 import { mergeConfig } from "../../config/_merge.ts";
-import { NitroDefaults } from "../../config/defaults.ts";
+import { FastNodeDefaults } from "../../config/defaults.ts";
 import { prettyPath } from "../../utils/fs.ts";
-import { NitroDevApp } from "../../dev/app.ts";
-import type { NitroConfig } from "nitro/types";
+import { FastNodeDevApp } from "../../dev/app.ts";
+import type { FastNodeConfig } from "fastnode/types";
 import { viteServiceLoader } from "./services.ts";
 import { checkServerEntry, findSSREntry } from "../services.ts";
 import { resolveServiceEntry, resolveServices } from "../../config/resolvers/services.ts";
@@ -22,40 +22,40 @@ import {
   flattenPlugins,
   getEntry,
   getPathBase,
-  nitroEnvAliases,
-  useNitro,
+  fastNodeEnvAliases,
+  useFastNode,
 } from "./_plugin-utils.ts";
 import { getEngineEnv } from "../../config/env.ts";
 
-export function nitroInit(ctx: NitroPluginContext): VitePlugin {
+export function fastNodeInit(ctx: FastNodePluginContext): VitePlugin {
   return {
-    name: "nitro:init",
+    name: "fastnode:init",
     sharedDuringBuild: true,
     apply: (_config, configEnv) => !configEnv.isPreview,
 
     async config(config, configEnv) {
       ctx._isRolldown = !!(this.meta as Record<string, string>).rolldownVersion;
       if (!ctx._initialized) {
-        debug("[init] Initializing nitro");
+        debug("[init] Initializing fastnode");
         ctx._initialized = true;
         ctx._isVitest = isVitest(config);
-        await setupNitroContext(ctx, configEnv, config);
+        await setupFastNodeContext(ctx, configEnv, config);
       }
     },
 
     async configResolved(config) {
-      setRunningVite(useNitro(ctx), config);
+      setRunningVite(useFastNode(ctx), config);
       // Inline plugins are reused on `server.restart()`
       if (config.command === "serve" && !ctx._viteVersionChecked) {
         ctx._viteVersionChecked = true;
         await checkViteVersion(ctx, this.meta.viteVersion);
       }
       // Vite resolves its plugin list *before* running config hooks, so a plugin added by
-      // another plugin's `config` hook is discovered by Nitro but silently ignored by Vite.
+      // another plugin's `config` hook is discovered by FastNode but silently ignored by Vite.
       for (const plugin of ctx._pluginModules || []) {
-        if (!config.plugins.some((p) => p === plugin || p.nitro === plugin.nitro)) {
-          useNitro(ctx).logger.warn(
-            `Vite plugin \`${plugin.name}\` registers a Nitro module but is not applied by Vite. ` +
+        if (!config.plugins.some((p) => p === plugin || p.fastnode === plugin.fastnode)) {
+          useFastNode(ctx).logger.warn(
+            `Vite plugin \`${plugin.name}\` registers a FastNode module but is not applied by Vite. ` +
               `Plugins added from a \`config\` hook are ignored by Vite; add it to \`plugins\` instead.`
           );
         }
@@ -63,14 +63,14 @@ export function nitroInit(ctx: NitroPluginContext): VitePlugin {
     },
 
     applyToEnvironment(env) {
-      if (env.name !== "nitro") {
+      if (env.name !== "fastnode") {
         return;
       }
       const plugins: VitePlugin[] = [];
-      if (ctx._nitroEnvAliases?.length) {
-        plugins.push(nitroEnvAliases(ctx.bundlerConfig!.base.aliases, ctx._nitroEnvAliases));
+      if (ctx._fastNodeEnvAliases?.length) {
+        plugins.push(fastNodeEnvAliases(ctx.bundlerConfig!.base.aliases, ctx._fastNodeEnvAliases));
       }
-      if (ctx.nitro?.options.dev) {
+      if (ctx.fastnode?.options.dev) {
         debug("[init] Adding rollup plugins for dev");
         plugins.push(
           ...((ctx.bundlerConfig?.rolldownConfig?.plugins as VitePlugin[]) ||
@@ -85,34 +85,34 @@ export function nitroInit(ctx: NitroPluginContext): VitePlugin {
   };
 }
 
-async function setupNitroContext(
-  ctx: NitroPluginContext,
+async function setupFastNodeContext(
+  ctx: FastNodePluginContext,
   configEnv: ConfigEnv,
   userConfig: UserConfig
 ) {
-  // When using `nitro build`, a pre-initialized nitro instance is provided
-  const providedNitro = ctx.pluginConfig._nitro;
+  // When using `fastnode build`, a pre-initialized fastnode instance is provided
+  const providedFastNode = ctx.pluginConfig._fastnode;
 
-  // Nitro config overrides
-  const nitroConfig: NitroConfig = {
+  // FastNode config overrides
+  const fastNodeConfig: FastNodeConfig = {
     dev: configEnv.command === "serve",
     builder: "vite",
     rootDir: userConfig.root,
-    ...mergeConfig(ctx.pluginConfig, userConfig.nitro),
+    ...mergeConfig(ctx.pluginConfig, userConfig.fastnode),
   };
 
-  // Register Nitro modules from Vite plugins
-  ctx._pluginModules = (await flattenPlugins(userConfig, configEnv)).filter((p) => p.nitro);
-  const pluginModules = ctx._pluginModules.map((p) => p.nitro!);
-  nitroConfig.modules = [...(nitroConfig.modules || []), ...pluginModules];
+  // Register FastNode modules from Vite plugins
+  ctx._pluginModules = (await flattenPlugins(userConfig, configEnv)).filter((p) => p.fastnode);
+  const pluginModules = ctx._pluginModules.map((p) => p.fastnode!);
+  fastNodeConfig.modules = [...(fastNodeConfig.modules || []), ...pluginModules];
 
   // Inline `vite.services` (alias) take precedence over `services` of the config file
-  if (nitroConfig.vite?.services) {
-    nitroConfig.services = { ...nitroConfig.vite.services, ...nitroConfig.services };
+  if (fastNodeConfig.vite?.services) {
+    fastNodeConfig.services = { ...fastNodeConfig.vite.services, ...fastNodeConfig.services };
   }
 
-  if (providedNitro) {
-    applyInlineViteOptions(providedNitro, nitroConfig);
+  if (providedFastNode) {
+    applyInlineViteOptions(providedFastNode, fastNodeConfig);
   }
 
   // @see https://vite.dev/guide/env-and-mode#env-files
@@ -121,35 +121,40 @@ async function setupNitroContext(
     dotenvFileNames.push(`.env.${configEnv.mode}`, `.env.${configEnv.mode}.local`);
   }
 
-  // Initialize a new Nitro instance (a Vite `base` path is the default base URL)
+  // Initialize a new FastNode instance (a Vite `base` path is the default base URL)
   // Vitest resets the Vite `base` to `/`, so it is not used there
   const viteBase = ctx._isVitest ? undefined : getPathBase(userConfig.base);
-  ctx.nitro =
-    providedNitro ||
-    (await createNitro(nitroConfig, {
+  ctx.fastnode =
+    providedFastNode ||
+    (await createFastNode(fastNodeConfig, {
       dotenv: { fileName: dotenvFileNames },
       ...(viteBase && {
         c12: {
-          defaults: { ...NitroDefaults, baseURL: getEngineEnv().NITRO_APP_BASE_URL || viteBase },
+          defaults: {
+            ...FastNodeDefaults,
+            baseURL: getEngineEnv().FASTNODE_APP_BASE_URL || viteBase,
+          },
         },
       }),
     }));
 
-  // Install Vite plugin modules on the provided instance (`nitro build`)
-  if (providedNitro && pluginModules.length > 0) {
-    providedNitro.options.modules = nitroConfig.modules;
-    await installModules(providedNitro, pluginModules);
+  // Install Vite plugin modules on the provided instance (`fastnode build`)
+  if (providedFastNode && pluginModules.length > 0) {
+    providedFastNode.options.modules = fastNodeConfig.modules;
+    await installModules(providedFastNode, pluginModules);
   }
 
   // Page template context (the page HTML and the SSR outlet are set by dev and build)
-  ctx.nitro._pageTemplate = { context: [{ from: "nitro/vite/runtime", name: "fetchViteEnv" }] };
+  ctx.fastnode._pageTemplate = {
+    context: [{ from: "fastnode/vite/runtime", name: "fetchViteEnv" }],
+  };
 
   // Services (from config, modules and registered server environments) are built by Vite.
   // The `vite.services` alias is merged after modules ran (`services` take precedence).
-  const { options } = ctx.nitro;
+  const { options } = ctx.fastnode;
   options.services = resolveServices(options, { ...options.vite?.services, ...options.services });
   ctx.services = options.services;
-  ctx.nitro._serviceLoader = (name) => viteServiceLoader(ctx, name);
+  ctx.fastnode._serviceLoader = (name) => viteServiceLoader(ctx, name);
 
   // Config ssr env as a fetchable ssr service
   if (!ctx.services.ssr) {
@@ -158,24 +163,24 @@ async function setupNitroContext(
     const userSsrInput =
       userSsrEnv?.build?.rolldownOptions?.input ?? userSsrEnv?.build?.rollupOptions?.input;
     if (userSsrEnv === undefined || (ctx._isVitest && !userSsrInput)) {
-      const ssrEntry = findSSREntry(ctx.nitro);
+      const ssrEntry = findSSREntry(ctx.fastnode);
       if (ssrEntry) {
         ctx.services.ssr = { entry: ssrEntry };
-        ctx.nitro!.logger.info(`Using \`${prettyPath(ssrEntry)}\` as vite ssr entry.`);
+        ctx.fastnode!.logger.info(`Using \`${prettyPath(ssrEntry)}\` as vite ssr entry.`);
       }
     } else {
       const ssrEntry = getEntry(userSsrInput);
       if (typeof ssrEntry === "string") {
-        ctx.services.ssr = { entry: resolveServiceEntry(ctx.nitro.options, ssrEntry) };
+        ctx.services.ssr = { entry: resolveServiceEntry(ctx.fastnode.options, ssrEntry) };
       }
     }
   }
-  checkServerEntry(ctx.nitro);
+  checkServerEntry(ctx.fastnode);
 
   // Determine default Vite dist directory
   const publicDistDir = (ctx._publicDistDir =
-    userConfig.build?.outDir || resolve(ctx.nitro.options.buildDir, "vite/public"));
-  ctx.nitro.options.publicAssets.push({
+    userConfig.build?.outDir || resolve(ctx.fastnode.options.buildDir, "vite/public"));
+  ctx.fastnode.options.publicAssets.push({
     dir: publicDistDir,
     maxAge: 0,
     baseURL: "/",
@@ -184,36 +189,36 @@ async function setupNitroContext(
 
   // Vitest runs test files in its own Node.js workers, so hooks must not set up another runner
   if (ctx._isVitest) {
-    ctx.nitro.options.devServer.runner = "node-worker";
+    ctx.fastnode.options.devServer.runner = "node-worker";
   }
 
   // Call build:before hook **before resolving rollup config** for compatibility
-  await ctx.nitro.hooks.callHook("build:before", ctx.nitro);
+  await ctx.fastnode.hooks.callHook("build:before", ctx.fastnode);
 
   // Resolve common rollup options
   ctx.bundlerConfig = await getBundlerConfig(ctx);
 
   // Call build:config hook to allow modifying the bundler config
-  await ctx.nitro.hooks.callHook(
+  await ctx.fastnode.hooks.callHook(
     "build:config",
-    ctx.nitro,
+    ctx.fastnode,
     ctx.bundlerConfig.rollupConfig
       ? { builder: "vite", rollup: ctx.bundlerConfig.rollupConfig }
       : { builder: "vite", rolldown: ctx.bundlerConfig.rolldownConfig! }
   );
 
-  // Attach nitro.fetch to the dev env runner (started lazily, not when resolving config)
-  if (ctx.nitro.options.dev && !ctx._isVitest) {
-    ctx.nitro.fetch = async (req) => (await initEnvRunner(ctx)).fetch(req);
+  // Attach fastnode.fetch to the dev env runner (started lazily, not when resolving config)
+  if (ctx.fastnode.options.dev && !ctx._isVitest) {
+    ctx.fastnode.fetch = async (req) => (await initEnvRunner(ctx)).fetch(req);
   }
 
   // Create dev app
-  if (ctx.nitro.options.dev && !ctx._isVitest && !ctx.devApp) {
-    ctx.devApp = new NitroDevApp(ctx.nitro);
+  if (ctx.fastnode.options.dev && !ctx._isVitest && !ctx.devApp) {
+    ctx.devApp = new FastNodeDevApp(ctx.fastnode);
   }
 
   // Cleanup resources after close {
-  ctx.nitro.hooks.hook("close", async () => {
+  ctx.fastnode.hooks.hook("close", async () => {
     await closeEnvRunner(ctx);
   });
 }

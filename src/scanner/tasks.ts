@@ -1,13 +1,13 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import { scanFiles } from "./_shared.ts";
 
 const taskScans = new WeakMap<
-  Nitro,
+  FastNode,
   { scanned: Set<string>; added: Map<string, { handler: string; entry: boolean }> }
 >();
 
-export async function scanTasks(nitro: Nitro) {
-  const files = await scanFiles(nitro, "tasks");
+export async function scanTasks(fastnode: FastNode) {
+  const files = await scanFiles(fastnode, "tasks");
   return files.map((f) => {
     const name = f.path
       .replace(/\/index$/, "")
@@ -17,18 +17,18 @@ export async function scanTasks(nitro: Nitro) {
   });
 }
 
-export async function syncScannedTasks(nitro: Nitro) {
-  if (!nitro.options.experimental.tasks) {
+export async function syncScannedTasks(fastnode: FastNode) {
+  if (!fastnode.options.experimental.tasks) {
     return;
   }
-  const scannedTasks = await scanTasks(nitro);
+  const scannedTasks = await scanTasks(fastnode);
   const scanned = new Set(scannedTasks.map((task) => task.handler));
-  let state = taskScans.get(nitro);
+  let state = taskScans.get(fastnode);
   if (!state) {
     state = { scanned: new Set(), added: new Map() };
-    taskScans.set(nitro, state);
+    taskScans.set(fastnode, state);
   }
-  const tasks = nitro.options.tasks;
+  const tasks = fastnode.options.tasks;
   const removed = new Set<string>();
   for (const [name, added] of state.added) {
     if (scanned.has(added.handler)) {

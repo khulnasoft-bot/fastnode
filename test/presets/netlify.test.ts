@@ -4,16 +4,16 @@ import type { Context as FunctionContext } from "@netlify/functions";
 import { execa, execaSync } from "execa";
 import { join, resolve } from "pathe";
 import { describe, expect, it, vi } from "vitest";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import {
   generateNetlifyEdgeFunction,
   getStaticPaths,
   writeConfig,
 } from "../../src/presets/netlify/utils.ts";
-import { getPresetTmpDir, setupTest, testNitro } from "../tests.ts";
+import { getPresetTmpDir, setupTest, testFastNode } from "../tests.ts";
 import { testBuiltinImports } from "./_builtin-imports.ts";
 
-describe("nitro:preset:netlify", async () => {
+describe("fastnode:preset:netlify", async () => {
   const ctx = await setupTest("netlify", {
     config: {
       output: {
@@ -28,7 +28,7 @@ describe("nitro:preset:netlify", async () => {
       },
     },
   });
-  testNitro(
+  testFastNode(
     ctx,
     async () => {
       const { default: handler } = (await import(resolve(ctx.outDir, "server/main.mjs"))) as {
@@ -56,8 +56,8 @@ describe("nitro:preset:netlify", async () => {
           /rules/redirect	/base	302!
           /rules/redirect/legacy/*	/:splat	302!
           /rules/redirect/wildcard-query/*	/target?param=:splat	301!
-          /rules/redirect/wildcard/*	https://nitro.build/:splat	302!
-          /rules/redirect/obj	https://nitro.build/	301!
+          /rules/redirect/wildcard/*	https://fastnode.build/:splat	302!
+          /rules/redirect/obj	https://fastnode.build/	301!
           "
         `);
       });
@@ -97,7 +97,7 @@ describe("nitro:preset:netlify", async () => {
         `);
       });
 
-      // https://github.com/nitrojs/nitro/issues/5035
+      // https://github.com/khulnasoft-bot/fastnode/issues/5035
       // Public asset paths stay reachable by the function: with `preferStatic`,
       // existing assets are still served by the CDN, while missing ones reach
       // the function and get its `no-store` 404 instead of Netlify's own 404
@@ -111,7 +111,7 @@ describe("nitro:preset:netlify", async () => {
           "export { default } from "./main.mjs";
           export const config = {
             name: "server handler",
-            generator: "nitro@3.x",
+            generator: "fastnode@1.x",
             path: "/*",
             nodeBundler: "none",
             includedFiles: ["**"],
@@ -167,7 +167,7 @@ describe("nitro:preset:netlify", async () => {
         expect((headers as Record<string, string>)["netlify-cdn-cache-control"]).not.toBeDefined();
       });
 
-      // Regression test for https://github.com/nitrojs/nitro/issues/2431
+      // Regression test for https://github.com/khulnasoft-bot/fastnode/issues/2431
       it("matches paths with a query string", async () => {
         const { headers } = await callHandler({
           url: "/rules/isr-ttl?foo=bar",
@@ -189,7 +189,7 @@ describe("nitro:preset:netlify", async () => {
         expect(waitUntil).toHaveBeenCalledWith(expect.any(Promise));
       });
 
-      // https://github.com/nitrojs/nitro/issues/5035
+      // https://github.com/khulnasoft-bot/fastnode/issues/5035
       // Missing public assets now reach the function, which opts them out of
       // the immutable `cache-control` route rule of the asset dir.
       it("returns a `no-store` 404 for a missing public asset", async () => {
@@ -251,18 +251,18 @@ describe("nitro:preset:netlify", async () => {
 
   describe("generateNetlifyEdgeFunction", () => {
     it("inlines the edge function config with static paths excluded", () => {
-      const nitro = {
+      const fastnode = {
         options: {
           baseURL: "/",
-          framework: { name: "nitro", version: "3.x" },
+          framework: { name: "fastnode", version: "1.x" },
           publicAssets: [{ baseURL: "build", dir: "build-dir", maxAge: 0 }],
         },
-      } as unknown as Nitro;
-      expect(generateNetlifyEdgeFunction(nitro)).toMatchInlineSnapshot(`
+      } as unknown as FastNode;
+      expect(generateNetlifyEdgeFunction(fastnode)).toMatchInlineSnapshot(`
         "export { default } from "./main.mjs";
         export const config = {
           name: "edge server handler",
-          generator: "nitro@3.x",
+          generator: "fastnode@1.x",
           path: "/*",
           excludedPath: ["/.netlify/*","/build/*"],
         };"
@@ -272,17 +272,17 @@ describe("nitro:preset:netlify", async () => {
 
   describe("writeConfig", () => {
     it("removes stale config.json when config is empty", async () => {
-      const dir = await fsp.mkdtemp(join(tmpdir(), "nitro-netlify-config-"));
+      const dir = await fsp.mkdtemp(join(tmpdir(), "fastnode-netlify-config-"));
       const configPath = join(dir, "config.json");
       await fsp.writeFile(configPath, JSON.stringify({ redirects: [] }));
-      await writeConfig({ options: { netlify: {} } } as unknown as Nitro, configPath);
+      await writeConfig({ options: { netlify: {} } } as unknown as FastNode, configPath);
       expect(existsSync(configPath)).toBe(false);
       await fsp.rm(dir, { recursive: true, force: true });
     });
   });
 });
 
-describe("nitro:preset:netlify-edge", async () => {
+describe("fastnode:preset:netlify-edge", async () => {
   const ctx = await setupTest("netlify-edge", {
     config: {
       minify: false,
@@ -307,7 +307,7 @@ describe("nitro:preset:netlify-edge", async () => {
         const res = await handler(new Request("http://localhost/cjs-builtins"), {});
         console.log(await res.text());`,
       ],
-      { cwd: ctx.nitro!.options.output.serverDir }
+      { cwd: ctx.fastnode!.options.output.serverDir }
     );
     expect(stdout).toBe("ok");
   });
@@ -322,7 +322,7 @@ describe("nitro:preset:netlify-edge", async () => {
         const res = await handler(new Request("http://localhost/wait-until"), { waitUntil: () => calls++ });
         console.log(await res.text(), calls);`,
       ],
-      { cwd: ctx.nitro!.options.output.serverDir }
+      { cwd: ctx.fastnode!.options.output.serverDir }
     );
     expect(stdout).toBe("done 1");
   });

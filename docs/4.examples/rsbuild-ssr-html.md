@@ -6,7 +6,7 @@ icon: i-material-symbols-html
 
 # Rsbuild SSR HTML
 
-> Server-side rendering with vanilla HTML, Rsbuild, and Nitro.
+> Server-side rendering with vanilla HTML, Rsbuild, and FastNode.
 
 <!-- automd:ui-code-tree src="../../examples/rsbuild-ssr-html" default="app/entry-server.ts" ignore="README.md,GUIDE.md" expandAll -->
 
@@ -18,7 +18,7 @@ icon: i-material-symbols-html
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rsbuild + Nitro</title>
+    <title>Rsbuild + FastNode</title>
   </head>
   <body>
     <main id="app">
@@ -38,14 +38,14 @@ icon: i-material-symbols-html
   },
   "devDependencies": {
     "@rsbuild/core": "^2.3.10",
-    "nitro": "latest"
+    "fastnode": "latest"
   }
 }
 ```
 
 ```ts [rsbuild.config.ts]
 import { defineConfig } from "@rsbuild/core";
-import { nitro } from "nitro/rsbuild";
+import { fastnode } from "fastnode/rsbuild";
 
 export default defineConfig({
   source: {
@@ -54,13 +54,13 @@ export default defineConfig({
   html: {
     template: "./index.html",
   },
-  plugins: [nitro({ serverDir: "./" })],
+  plugins: [fastnode({ serverDir: "./" })],
 });
 ```
 
 ```json [tsconfig.json]
 {
-  "extends": "nitro/tsconfig"
+  "extends": "fastnode/tsconfig"
 }
 ```
 
@@ -75,7 +75,7 @@ button.addEventListener("click", () => {
 ```
 
 ```ts [app/entry-server.ts]
-import { fetch } from "nitro";
+import { fetch } from "fastnode";
 
 export default {
   async fetch(req: Request) {
@@ -92,9 +92,9 @@ export default {
 ```
 
 ```ts [routes/api/hello.ts]
-import { defineHandler } from "nitro";
+import { defineHandler } from "fastnode";
 
-export default defineHandler(() => ({ message: "Hello from Nitro and Rsbuild!" }));
+export default defineHandler(() => ({ message: "Hello from FastNode and Rsbuild!" }));
 ```
 
 ::
@@ -103,11 +103,11 @@ export default defineHandler(() => ({ message: "Hello from Nitro and Rsbuild!" }
 
 <!-- automd:file src="../../examples/rsbuild-ssr-html/README.md" -->
 
-This example renders an HTML template on the server with [Rsbuild](https://rsbuild.rs) and the experimental `nitro/rsbuild` plugin, without a framework.
+This example renders an HTML template on the server with [Rsbuild](https://rsbuild.rs) and the experimental `fastnode/rsbuild` plugin, without a framework.
 
 ## Overview
 
-1. **Add the Nitro Rsbuild plugin** to your Rsbuild config
+1. **Add the FastNode Rsbuild plugin** to your Rsbuild config
 2. **Create an HTML template** with a `<!--ssr-outlet-->` comment where server content goes
 3. **Create a server entry** (`app/entry-server.ts`) that renders the page content
 4. **Create a client entry** (`app/entry-client.ts`) that makes the page interactive
@@ -115,9 +115,9 @@ This example renders an HTML template on the server with [Rsbuild](https://rsbui
 
 ## How It Works
 
-Nitro detects `app/entry-server.ts` and adds an `ssr` environment to the Rsbuild app. The server entry exports an object with a `fetch` method, which calls the `/api/hello` route with Nitro's internal fetch and returns the HTML of the page.
+FastNode detects `app/entry-server.ts` and adds an `ssr` environment to the Rsbuild app. The server entry exports an object with a `fetch` method, which calls the `/api/hello` route with FastNode's internal fetch and returns the HTML of the page.
 
-The `index.html` template is the Rsbuild HTML template of the client: Rsbuild injects the client scripts, and Nitro renders the `<!--ssr-outlet-->` comment with the server entry for each page request.
+The `index.html` template is the Rsbuild HTML template of the client: Rsbuild injects the client scripts, and FastNode renders the `<!--ssr-outlet-->` comment with the server entry for each page request.
 
 Run `rsbuild dev` for development, and `rsbuild build` to build the client and the server into `.output/`.
 

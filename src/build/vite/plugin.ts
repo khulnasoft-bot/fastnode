@@ -1,39 +1,39 @@
 import type { Plugin as VitePlugin } from "vite";
-import type { NitroPluginConfig } from "./types.ts";
-import { nitroAPI } from "./_api.ts";
-import { nitroInit } from "./_plugin-init.ts";
-import { nitroEnv } from "./_plugin-env.ts";
-import { nitroRootOutDir, nitroPrepare } from "./_plugin-prepare.ts";
-import { nitroMain } from "./_plugin-main.ts";
+import type { FastNodePluginConfig } from "./types.ts";
+import { fastNodeAPI } from "./_api.ts";
+import { fastNodeInit } from "./_plugin-init.ts";
+import { fastNodeEnv } from "./_plugin-env.ts";
+import { fastNodeRootOutDir, fastNodePrepare } from "./_plugin-prepare.ts";
+import { fastNodeMain } from "./_plugin-main.ts";
 import { createContext } from "./_plugin-utils.ts";
-import { nitroDevServiceProxy } from "./services.ts";
-import { nitroRequireExternals } from "./_require-externals.ts";
-import { nitroServerAliases } from "./_server-aliases.ts";
-import { nitroVitest } from "./vitest.ts";
-import { nitroPreviewPlugin } from "./preview.ts";
-import { nitroAssetsImport } from "./_assets.ts";
+import { fastNodeDevServiceProxy } from "./services.ts";
+import { fastNodeRequireExternals } from "./_require-externals.ts";
+import { fastNodeServerAliases } from "./_server-aliases.ts";
+import { fastNodeVitest } from "./vitest.ts";
+import { fastNodePreviewPlugin } from "./preview.ts";
+import { fastNodeAssetsImport } from "./_assets.ts";
 
 // https://vite.dev/guide/api-environment-plugins
 // https://vite.dev/guide/api-environment-frameworks.html
 
-export function nitro(pluginConfig: NitroPluginConfig = {}): VitePlugin[] {
-  if ((globalThis as any).__nitro_build__) {
-    // We are in `nitro build` context. Nitro injects vite plugin itself
+export function fastnode(pluginConfig: FastNodePluginConfig = {}): VitePlugin[] {
+  if ((globalThis as any).__fastnode_build__) {
+    // We are in `fastnode build` context. FastNode injects vite plugin itself
     return [];
   }
   const ctx = createContext(pluginConfig);
   return [
-    nitroAPI(ctx),
-    nitroInit(ctx),
-    nitroEnv(ctx),
-    nitroRootOutDir(),
-    nitroServerAliases(ctx),
-    nitroMain(ctx),
-    nitroPrepare(ctx),
-    nitroDevServiceProxy(ctx),
-    nitroRequireExternals(),
-    nitroPreviewPlugin(ctx),
-    nitroVitest(ctx),
-    ...nitroAssetsImport(ctx),
+    fastNodeAPI(ctx),
+    fastNodeInit(ctx),
+    fastNodeEnv(ctx),
+    fastNodeRootOutDir(),
+    fastNodeServerAliases(ctx),
+    fastNodeMain(ctx),
+    fastNodePrepare(ctx),
+    fastNodeDevServiceProxy(ctx),
+    fastNodeRequireExternals(),
+    fastNodePreviewPlugin(ctx),
+    fastNodeVitest(ctx),
+    ...fastNodeAssetsImport(ctx),
   ];
 }

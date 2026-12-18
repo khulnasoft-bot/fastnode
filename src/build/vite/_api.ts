@@ -1,15 +1,15 @@
 import type { Plugin as VitePlugin } from "vite";
-import type { NitroPluginContext, NitroVitePluginAPI } from "./types.ts";
+import type { FastNodePluginContext, FastNodeVitePluginAPI } from "./types.ts";
 
 /**
- * Exposes the Nitro plugin API to other Vite plugins:
- * `config.plugins.find((p) => p.name === "nitro")?.api`.
+ * Exposes the FastNode plugin API to other Vite plugins:
+ * `config.plugins.find((p) => p.name === "fastnode")?.api`.
  */
-export function nitroAPI(ctx: NitroPluginContext): VitePlugin {
-  const api: NitroVitePluginAPI = {
-    get nitro() {
-      return ctx.nitro;
+export function fastNodeAPI(ctx: FastNodePluginContext): VitePlugin {
+  const api: FastNodeVitePluginAPI = {
+    get fastnode() {
+      return ctx.fastnode;
     },
   };
-  return { name: "nitro", sharedDuringBuild: true, api };
+  return { name: "fastnode", sharedDuringBuild: true, api };
 }

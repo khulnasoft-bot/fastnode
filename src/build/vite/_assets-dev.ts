@@ -43,11 +43,11 @@ export async function collectDevAssets(
 }
 
 /** Dev server patches so that collected css `<link>` tags are updated by HMR. */
-export function nitroAssetsDevPatches(): VitePlugin[] {
+export function fastNodeAssetsDevPatches(): VitePlugin[] {
   let viteClientPath: string | undefined;
   return [
     {
-      name: "nitro:assets-import:vite-client",
+      name: "fastnode:assets-import:vite-client",
       apply: "serve",
       configResolved(config) {
         viteClientPath = _viteClientPath(config);
@@ -63,7 +63,7 @@ export function nitroAssetsDevPatches(): VitePlugin[] {
       },
     },
     {
-      name: "nitro:assets-import:css-link-self-accept",
+      name: "fastnode:assets-import:css-link-self-accept",
       apply: "serve",
       transform: {
         order: "post",
@@ -85,7 +85,7 @@ export function nitroAssetsDevPatches(): VitePlugin[] {
     },
     {
       // Vue scoped css urls (`?vue&type=style&...&lang.css`) collected for `<link>` tags
-      name: "nitro:assets-import:vue-scoped-css",
+      name: "fastnode:assets-import:vue-scoped-css",
       apply: "serve",
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
@@ -97,7 +97,7 @@ export function nitroAssetsDevPatches(): VitePlugin[] {
       },
     },
     {
-      name: "nitro:assets-import:hot-update",
+      name: "fastnode:assets-import:hot-update",
       apply: "serve",
       hotUpdate(ctx) {
         if (this.environment.name !== "rsc") {
@@ -137,7 +137,7 @@ async function collectCss(environment: DevEnvironment, entryId: string): Promise
       try {
         await environment.transformRequest(id);
       } catch (error) {
-        console.error(`[nitro] Failed to transform \`${id}\` to collect its css`, error);
+        console.error(`[fastnode] Failed to transform \`${id}\` to collect its css`, error);
       }
       mod = environment.moduleGraph.getModuleById(id);
     }

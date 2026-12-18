@@ -1,72 +1,72 @@
 import type { RsbuildPlugin } from "@rsbuild/core";
-import type { Nitro, NitroConfig } from "nitro/types";
-import type { NitroRsbuildContext } from "./_context.ts";
+import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNodeRsbuildContext } from "./_context.ts";
 import { resolveModulePath } from "exsolve";
-import { createNitro } from "../../builder.ts";
-import { baseConfig, configureEnvironments, nitroRspackConfig, NITRO_ENV } from "./_env.ts";
+import { createFastNode } from "../../builder.ts";
+import { baseConfig, configureEnvironments, fastNodeRspackConfig, FASTNODE_ENV } from "./_env.ts";
 import { setupDevServer } from "./_dev.ts";
 import { setupBuild } from "./_prod.ts";
 import { setupPreview } from "./_preview.ts";
 import { setupClientOutputs } from "./_client.ts";
 import { setupAssetsImport } from "./_assets.ts";
 
-export interface NitroRsbuildPluginConfig extends NitroConfig {
+export interface FastNodeRsbuildPluginConfig extends FastNodeConfig {
   /**
-   * Existing Nitro instance to use instead of creating one (for frameworks that create Nitro themselves).
+   * Existing FastNode instance to use instead of creating one (for frameworks that create FastNode themselves).
    */
-  _nitro?: Nitro;
+  _fastnode?: FastNode;
 }
 
 /**
- * API exposed by the `nitro` Rsbuild plugin, for frameworks building on Nitro:
- * `api.useExposed<NitroRsbuildPluginAPI>("nitro")`.
+ * API exposed by the `fastnode` Rsbuild plugin, for frameworks building on FastNode:
+ * `api.useExposed<FastNodeRsbuildPluginAPI>("fastnode")`.
  */
-export interface NitroRsbuildPluginAPI {
+export interface FastNodeRsbuildPluginAPI {
   /**
-   * The Nitro instance, available once the `modifyRsbuildConfig` hook of Nitro has run.
+   * The FastNode instance, available once the `modifyRsbuildConfig` hook of FastNode has run.
    *
-   * In development, `nitro.routing.hasRoute(method, url)` also matches dev handlers, dev proxies
+   * In development, `fastnode.routing.hasRoute(method, url)` also matches dev handlers, dev proxies
    * and public asset dirs without fallthrough.
    */
-  readonly nitro: Nitro | undefined;
+  readonly fastnode: FastNode | undefined;
 }
 
 /**
- * Rsbuild plugin adding a `nitro` environment to the Rsbuild app, building the Nitro server with
+ * Rsbuild plugin adding a `fastnode` environment to the Rsbuild app, building the FastNode server with
  * the (experimental) `rspack` builder config.
  */
-export function nitro(pluginConfig: NitroRsbuildPluginConfig = {}): RsbuildPlugin {
+export function fastnode(pluginConfig: FastNodeRsbuildPluginConfig = {}): RsbuildPlugin {
   return {
-    name: "nitro",
+    name: "fastnode",
     apply: (_config, { action }) => action === "dev" || action === "build" || action === "preview",
     setup(api) {
       if (api.context.action === "preview") {
         return setupPreview(api);
       }
-      const ctx: NitroRsbuildContext = {
+      const ctx: FastNodeRsbuildContext = {
         dev: api.context.action === "dev",
         clientEnvs: [],
         runtimeIds: new Set(),
       };
 
-      api.expose<NitroRsbuildPluginAPI>("nitro", {
-        get nitro() {
-          return ctx.nitro;
+      api.expose<FastNodeRsbuildPluginAPI>("fastnode", {
+        get fastnode() {
+          return ctx.fastnode;
         },
       });
 
-      // Nitro is initialized first, so that other plugins see the base URL
+      // FastNode is initialized first, so that other plugins see the base URL
       api.modifyRsbuildConfig({
         order: "pre",
         async handler(config, utils) {
           const original = api.getRsbuildConfig("original");
-          ctx.nitro ??=
-            pluginConfig._nitro ||
-            (await initNitro(api.context.rootPath, pluginConfig, {
+          ctx.fastnode ??=
+            pluginConfig._fastnode ||
+            (await initFastNode(api.context.rootPath, pluginConfig, {
               dev: ctx.dev,
               baseURL: original.server?.base,
             }));
-          return utils.mergeRsbuildConfig(config, baseConfig(ctx.nitro, original));
+          return utils.mergeRsbuildConfig(config, baseConfig(ctx.fastnode, original));
         },
       });
 
@@ -77,9 +77,9 @@ export function nitro(pluginConfig: NitroRsbuildPluginConfig = {}): RsbuildPlugi
       });
 
       api.modifyRspackConfig(async (config, utils) => {
-        if (utils.environment.name === NITRO_ENV) {
+        if (utils.environment.name === FASTNODE_ENV) {
           // `rspack` has all the exports of `@rspack/core`
-          return nitroRspackConfig(
+          return fastNodeRspackConfig(
             ctx,
             config,
             utils.rspack as unknown as typeof import("@rspack/core")
@@ -89,8 +89,8 @@ export function nitro(pluginConfig: NitroRsbuildPluginConfig = {}): RsbuildPlugi
 
       api.onAfterCreateCompiler(({ compiler }) => {
         const compilers = "compilers" in compiler ? compiler.compilers : [compiler];
-        ctx.compiler = compilers.find((c) => c.name === NITRO_ENV);
-        ctx.compilers = compilers.filter((c) => c.name !== NITRO_ENV);
+        ctx.compiler = compilers.find((c) => c.name === FASTNODE_ENV);
+        ctx.compilers = compilers.filter((c) => c.name !== FASTNODE_ENV);
         setupClientOutputs(ctx);
         setupAssetsImport(ctx, compilers);
       });
@@ -104,14 +104,14 @@ export function nitro(pluginConfig: NitroRsbuildPluginConfig = {}): RsbuildPlugi
   };
 }
 
-async function initNitro(
+async function initFastNode(
   rootDir: string,
-  pluginConfig: NitroRsbuildPluginConfig,
+  pluginConfig: FastNodeRsbuildPluginConfig,
   { dev, baseURL }: { dev: boolean; baseURL?: string }
 ) {
-  const { _nitro, ...userConfig } = pluginConfig;
-  // The base of the Rsbuild server is the base URL of Nitro
-  const nitroConfig: NitroConfig = {
+  const { _fastnode, ...userConfig } = pluginConfig;
+  // The base of the Rsbuild server is the base URL of FastNode
+  const fastNodeConfig: FastNodeConfig = {
     rootDir,
     builder: "rspack",
     ...(baseURL ? { baseURL } : {}),
@@ -119,14 +119,14 @@ async function initNitro(
     dev,
   };
   // Builds outside of Rsbuild (prerenderer) use the Rspack version of Rsbuild too
-  const rspackPath = resolveRsbuildRspack(nitroConfig.rootDir!);
-  if (rspackPath && !nitroConfig.deps?.paths?.["@rspack/core"]) {
-    nitroConfig.deps = {
-      ...nitroConfig.deps,
-      paths: { ...nitroConfig.deps?.paths, "@rspack/core": rspackPath },
+  const rspackPath = resolveRsbuildRspack(fastNodeConfig.rootDir!);
+  if (rspackPath && !fastNodeConfig.deps?.paths?.["@rspack/core"]) {
+    fastNodeConfig.deps = {
+      ...fastNodeConfig.deps,
+      paths: { ...fastNodeConfig.deps?.paths, "@rspack/core": rspackPath },
     };
   }
-  return createNitro(nitroConfig);
+  return createFastNode(fastNodeConfig);
 }
 
 function resolveRsbuildRspack(rootDir: string): string | undefined {

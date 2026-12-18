@@ -1,4 +1,4 @@
-import { defineHandler, defineRouteMeta } from "nitro";
+import { defineHandler, defineRouteMeta } from "fastnode";
 
 defineRouteMeta({
   openAPI: { description: "HTTP" },

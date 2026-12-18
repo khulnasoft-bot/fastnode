@@ -1,18 +1,18 @@
-import type { NitroRuntimeConfig } from "nitro/types";
+import type { FastNodeRuntimeConfig } from "fastnode/types";
 import { snakeCase } from "scule";
-import { runtimeConfig } from "#nitro/virtual/runtime-config";
+import { runtimeConfig } from "#fastnode/virtual/runtime-config";
 
-export function useRuntimeConfig(): NitroRuntimeConfig {
+export function useRuntimeConfig(): FastNodeRuntimeConfig {
   return ((useRuntimeConfig as any)._cached ||= getRuntimeConfig());
 }
 
 function getRuntimeConfig() {
   const env = globalThis.process?.env || {};
   applyEnv(runtimeConfig, {
-    prefix: "NITRO_",
-    altPrefix: runtimeConfig.nitro?.envPrefix ?? env?.NITRO_ENV_PREFIX ?? "_",
+    prefix: "FASTNODE_",
+    altPrefix: runtimeConfig.fastnode?.envPrefix ?? env?.FASTNODE_ENV_PREFIX ?? "_",
     envExpansion: Boolean(
-      runtimeConfig.nitro?.envExpansion ?? _toBoolean(env?.NITRO_ENV_EXPANSION)
+      runtimeConfig.fastnode?.envExpansion ?? _toBoolean(env?.FASTNODE_ENV_EXPANSION)
     ),
   });
   return runtimeConfig;
@@ -33,7 +33,7 @@ export function applyEnv(
 ): Record<string, any> {
   for (const key in obj) {
     // Route rule keys are URL/glob patterns (e.g. `/api/**`), not env-overridable config
-    if (parentKey === "nitro" && key === "routeRules") {
+    if (parentKey === "fastnode" && key === "routeRules") {
       continue;
     }
     const subKey = parentKey ? `${parentKey}_${key}` : key;

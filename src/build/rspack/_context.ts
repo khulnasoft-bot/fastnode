@@ -20,11 +20,11 @@ export function createPluginContext(
     kind?: ImportKind;
   } = {}
 ) {
-  const logger = host.nitro.logger;
+  const logger = host.fastnode.logger;
   const format = (log: string | { message: string }) =>
     `[${plugin.name}] ${typeof log === "string" ? log : log.message}`;
   return {
-    meta: { rollupVersion: "4.0.0", watchMode: host.nitro.options.dev },
+    meta: { rollupVersion: "4.0.0", watchMode: host.fastnode.options.dev },
     resolve: (
       source: string,
       importer: string | undefined,

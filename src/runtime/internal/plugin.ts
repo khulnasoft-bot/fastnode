@@ -1,5 +1,5 @@
-import type { NitroAppPlugin } from "nitro/types";
+import type { FastNodeAppPlugin } from "fastnode/types";
 
-export function definePlugin(def: NitroAppPlugin): NitroAppPlugin {
+export function definePlugin(def: FastNodeAppPlugin): FastNodeAppPlugin {
   return def;
 }

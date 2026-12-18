@@ -4,12 +4,12 @@ import { isDeepStrictEqual } from "node:util";
 import { join } from "pathe";
 import type { ViteDevServer } from "vite";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { nitro } from "../../src/vite.ts";
+import { fastnode } from "../../src/vite.ts";
 import { publicAssetCase, scanDirCases, writeFiles } from "../unit/_scan-dirs.ts";
 import type { Fetch } from "../unit/_scan-dirs.ts";
 
 const { createServer } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 describe("vite: scan dirs reload", { concurrent: false }, () => {
@@ -32,7 +32,7 @@ describe("vite: scan dirs reload", { concurrent: false }, () => {
       root: rootDir,
       configFile: false,
       logLevel: "warn",
-      plugins: [nitro({ serverDir: "./", scanDirs: ["layer"], experimental: { tasks: true } })],
+      plugins: [fastnode({ serverDir: "./", scanDirs: ["layer"], experimental: { tasks: true } })],
     });
     await server.listen("0" as unknown as number);
     const addr = server.httpServer?.address() as { port: number; address: string; family: string };
@@ -93,7 +93,7 @@ describe("vite: deleted public asset", () => {
       root: rootDir,
       configFile: false,
       logLevel: "warn",
-      plugins: [nitro({ serverDir: "./" })],
+      plugins: [fastnode({ serverDir: "./" })],
     });
     await server.listen("0" as unknown as number);
     const addr = server.httpServer?.address() as { port: number; address: string; family: string };

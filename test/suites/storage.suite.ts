@@ -41,7 +41,7 @@ export function storageSuite(ctx: Context, callHandler: CallHandler) {
   });
 
   describe("cache", () => {
-    it.skipIf(isWindows && ctx.preset === "nitro-dev")(
+    it.skipIf(isWindows && ctx.preset === "fastnode-dev")(
       "should setItem before returning response the first time",
       async () => {
         const {

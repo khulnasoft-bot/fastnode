@@ -5,11 +5,11 @@ import { execa } from "execa";
 import { getRandomPort } from "get-port-please";
 import { dirname, join } from "pathe";
 import { afterAll, describe, expect, it } from "vitest";
-import { build, createNitro, prepare } from "../../../src/builder.ts";
+import { build, createFastNode, prepare } from "../../../src/builder.ts";
 import { waitForServer } from "../../presets/_wait-for-server.ts";
 
 // Real Rspack builds, run by the `rspack` CI job (not by `pnpm test`)
-const isRspack = process.env.NITRO_BUILDER === "rspack";
+const isRspack = process.env.FASTNODE_BUILDER === "rspack";
 
 const tmpDirs: string[] = [];
 afterAll(() => {
@@ -19,7 +19,7 @@ afterAll(() => {
 });
 
 function createApp(files: Record<string, string>) {
-  const rootDir = mkdtempSync(join(tmpdir(), "nitro-rspack-dynamic-import-"));
+  const rootDir = mkdtempSync(join(tmpdir(), "fastnode-rspack-dynamic-import-"));
   tmpDirs.push(rootDir);
   for (const [path, contents] of Object.entries({
     "package.json": JSON.stringify({ type: "module" }),
@@ -79,7 +79,7 @@ describe.skipIf(!isRspack)("rspack: non-literal dynamic import", () => {
       `,
     });
     const pluginUrl = pathToFileURL(join(rootDir, "plugin.mjs")).href;
-    const nitro = await createNitro({
+    const fastnode = await createFastNode({
       rootDir,
       serverDir: "./server",
       builder: "rspack",
@@ -90,17 +90,17 @@ describe.skipIf(!isRspack)("rspack: non-literal dynamic import", () => {
       handlers: [{ route: "/lazy", handler: join(rootDir, "lazy-handler.ts"), lazy: true }],
     });
     try {
-      await prepare(nitro);
-      await build(nitro);
+      await prepare(fastnode);
+      await build(fastnode);
     } finally {
-      await nitro.close();
+      await fastnode.close();
     }
 
-    const serverDir = nitro.options.output.serverDir;
+    const serverDir = fastnode.options.output.serverDir;
     const port = await getRandomPort();
     const child = execa(process.execPath, [join(serverDir, "index.mjs")], {
       cwd: rootDir,
-      env: { ...process.env, NITRO_PORT: String(port), NITRO_HOST: "127.0.0.1" },
+      env: { ...process.env, FASTNODE_PORT: String(port), FASTNODE_HOST: "127.0.0.1" },
       reject: false,
     });
     let stderr = "";

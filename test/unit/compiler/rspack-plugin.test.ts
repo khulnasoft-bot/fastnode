@@ -14,7 +14,7 @@ import type { Plugin } from "rollup";
 import { LOADER_PATH, RollupPluginsHost } from "../../../src/build/rspack/_plugin.ts";
 
 // Real Rspack builds, run by the `rspack` CI job (not by `pnpm test`)
-const isRspack = process.env.NITRO_BUILDER === "rspack";
+const isRspack = process.env.FASTNODE_BUILDER === "rspack";
 
 describe.skipIf(!isRspack)("rspack: plugins host", () => {
   it("resolves unclaimed bare imports once per directory", async () => {
@@ -34,7 +34,7 @@ describe.skipIf(!isRspack)("rspack: plugins host", () => {
   });
 
   it("supports `emitFile`, `getModuleInfo` and the bundle hooks", async () => {
-    const dir = realpathSync.native(mkdtempSync(join(tmpdir(), "nitro-rspack-")));
+    const dir = realpathSync.native(mkdtempSync(join(tmpdir(), "fastnode-rspack-")));
     onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
     writeFileSync(
       join(dir, "index.mjs"),
@@ -143,19 +143,19 @@ describe.skipIf(!isRspack)("rspack: plugins host", () => {
   });
 });
 
-function createNitro(rootDir: string) {
+function createFastNode(rootDir: string) {
   const warn = vi.fn();
-  const nitro = {
+  const fastnode = {
     hooks: { hookOnce: () => {} },
     logger: { warn },
-    options: { rootDir, buildDir: resolve(rootDir, ".nitro"), dev: false, node: false },
+    options: { rootDir, buildDir: resolve(rootDir, ".fastnode"), dev: false, node: false },
   };
-  return { nitro: nitro as any, warn };
+  return { fastnode: fastnode as any, warn };
 }
 
 function createHost() {
-  const { nitro, warn } = createNitro("/app");
-  const pluginsHost = new RollupPluginsHost(nitro, []);
+  const { fastnode, warn } = createFastNode("/app");
+  const pluginsHost = new RollupPluginsHost(fastnode, []);
   const resolveSpy = vi.fn((_ctx, _dir, _request, _resolveCtx, callback) => {
     callback(new Error("Not found"));
   });
@@ -165,7 +165,7 @@ function createHost() {
 
 async function build(dir: string, plugin: Plugin) {
   const { rspack } = await import("@rspack/core");
-  const pluginsHost = new RollupPluginsHost(createNitro(dir).nitro, [plugin]);
+  const pluginsHost = new RollupPluginsHost(createFastNode(dir).fastnode, [plugin]);
   const compiler = rspack({
     mode: "production",
     context: dir,

@@ -1,4 +1,4 @@
-import type { BunConfig, Nitro } from "nitro/types";
+import type { BunConfig, FastNode } from "fastnode/types";
 import type { Plugin } from "rollup";
 
 type RollupLikeConfig = {
@@ -20,9 +20,9 @@ type RollupLikeConfig = {
  * builder. Presets set them for every builder (e.g. plugins or the entry file name).
  */
 export async function fromRollupConfig(
-  nitro: Nitro
+  fastnode: FastNode
 ): Promise<{ config: BunConfig; plugins: Plugin[] }> {
-  const configs = [nitro.options.rolldownConfig, nitro.options.rollupConfig] as (
+  const configs = [fastnode.options.rolldownConfig, fastnode.options.rollupConfig] as (
     | RollupLikeConfig
     | undefined
   )[];
@@ -30,7 +30,8 @@ export async function fromRollupConfig(
     configs.map((config) => config?.output?.[key]).find((value) => value !== undefined);
 
   const format = output("format") as string | undefined;
-  const inlineDynamicImports = output("inlineDynamicImports") ?? nitro.options.inlineDynamicImports;
+  const inlineDynamicImports =
+    output("inlineDynamicImports") ?? fastnode.options.inlineDynamicImports;
   const entryFileNames = output("entryFileNames");
   const chunkFileNames = output("chunkFileNames");
 
@@ -39,7 +40,7 @@ export async function fromRollupConfig(
     splitting: !inlineDynamicImports && format !== "iife",
   };
   // e.g. Cloudflare with Node.js compatibility (Bun has no `neutral` target)
-  if (nitro.options.rolldownConfig?.platform === "node") {
+  if (fastnode.options.rolldownConfig?.platform === "node") {
     config.target = "node";
   }
   if (typeof entryFileNames === "string" || typeof chunkFileNames === "string") {
@@ -92,7 +93,7 @@ function externalPlugin(external: unknown): Plugin | undefined {
             return pattern === id;
           });
   return {
-    name: "nitro:external",
+    name: "fastnode:external",
     resolveId: {
       order: "pre",
       handler: (id, importer) => (isExternal(id, importer) ? { id, external: true } : undefined),

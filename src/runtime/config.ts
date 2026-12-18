@@ -1,8 +1,10 @@
-import type { NitroConfig } from "nitro/types";
+import type { FastNodeConfig } from "fastnode/types";
 
-export function defineConfig(config: Omit<NitroConfig, "rootDir">): Omit<NitroConfig, "rootDir"> {
+export function defineConfig(
+  config: Omit<FastNodeConfig, "rootDir">
+): Omit<FastNodeConfig, "rootDir"> {
   return config;
 }
 
-/** @deprecated Use `defineConfig` from `nitro` instead. */
-export const defineNitroConfig: typeof defineConfig = defineConfig;
+/** @deprecated Use `defineConfig` from `fastnode` instead. */
+export const defineFastNodeConfig: typeof defineConfig = defineConfig;

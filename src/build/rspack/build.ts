@@ -1,20 +1,20 @@
 import type { Configuration } from "@rspack/core";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import { importDep } from "../../utils/dep.ts";
 import { getRspackConfig } from "./config.ts";
 import { watchDev } from "./dev.ts";
 import { buildProduction } from "./prod.ts";
 
-export async function rspackBuild(nitro: Nitro) {
+export async function rspackBuild(fastnode: FastNode) {
   const rspack = await importDep({
     id: "@rspack/core",
-    dir: nitro.options.rootDir,
-    deps: nitro.options.deps,
+    dir: fastnode.options.rootDir,
+    deps: fastnode.options.deps,
   });
-  await nitro.hooks.callHook("build:before", nitro);
-  const config = await getRspackConfig(nitro, rspack);
-  await nitro.hooks.callHook("build:config", nitro, { builder: "rspack", rspack: config });
-  return nitro.options.dev
-    ? watchDev(nitro, config as Configuration, rspack)
-    : buildProduction(nitro, config as Configuration, rspack);
+  await fastnode.hooks.callHook("build:before", fastnode);
+  const config = await getRspackConfig(fastnode, rspack);
+  await fastnode.hooks.callHook("build:config", fastnode, { builder: "rspack", rspack: config });
+  return fastnode.options.dev
+    ? watchDev(fastnode, config as Configuration, rspack)
+    : buildProduction(fastnode, config as Configuration, rspack);
 }

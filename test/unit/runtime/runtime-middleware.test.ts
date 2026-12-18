@@ -12,10 +12,10 @@ vi.mock("h3", async (importOriginal) => {
   const h3 = await importOriginal<typeof import("h3")>();
   return { ...h3, composeMiddleware: vi.fn(h3.composeMiddleware) };
 });
-vi.mock("#nitro/virtual/routing", () => ({ findRouteRules }));
-vi.mock("#nitro/virtual/app", () => ({
-  createNitroApp: () => ({}),
-  initNitroPlugins: () => {},
+vi.mock("#fastnode/virtual/routing", () => ({ findRouteRules }));
+vi.mock("#fastnode/virtual/app", () => ({
+  createFastNodeApp: () => ({}),
+  initFastNodePlugins: () => {},
 }));
 
 const { createMethodNotAllowedMatcher, createRouteRulesMiddleware, createRoutedMiddleware } =

@@ -5,18 +5,18 @@ import { afterAll, describe, expect, it } from "vitest";
 import { VirtualPlaceholders } from "../../../src/build/rspack/_virtual.ts";
 
 describe("rspack: virtual placeholders", () => {
-  const dir = mkdtempSync(join(tmpdir(), "nitro-rspack-virtual-"));
+  const dir = mkdtempSync(join(tmpdir(), "fastnode-rspack-virtual-"));
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
   const virtual = new VirtualPlaceholders(join(dir, "virtual"));
 
   it("maps placeholder resources with native separators to their id", () => {
-    const placeholder = virtual.toRequest("#nitro/virtual/routing");
+    const placeholder = virtual.toRequest("#fastnode/virtual/routing");
     expect(placeholder.startsWith(join(dir, "virtual") + "/")).toBe(true);
     const native = placeholder.replace(/\//g, "\\");
-    expect(virtual.toId(native)).toBe("#nitro/virtual/routing");
+    expect(virtual.toId(native)).toBe("#fastnode/virtual/routing");
     expect(virtual.isVirtual(native)).toBe(true);
-    expect(virtual.toId(placeholder)).toBe("#nitro/virtual/routing");
+    expect(virtual.toId(placeholder)).toBe("#fastnode/virtual/routing");
   });
 
   it("keeps the extension of TypeScript virtual modules", () => {

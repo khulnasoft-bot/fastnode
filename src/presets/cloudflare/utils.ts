@@ -511,7 +511,7 @@ function findAssetsConflict(
     const isConflict =
       field === "directory"
         ? resolve(source === "ctx" ? opts.generatedDir : opts.userDir, value) !==
-        resolve(opts.generatedDir, expected.directory!)
+          resolve(opts.generatedDir, expected.directory!)
         : value !== expected.binding;
     if (isConflict) {
       return source;

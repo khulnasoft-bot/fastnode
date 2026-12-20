@@ -47,10 +47,10 @@ export const describeIf = (condition: boolean, title: string, factory: () => any
   condition
     ? describe(title, factory)
     : describe(title, () => {
-      it.skip("skipped", () => {
-        // Ignore
+        it.skip("skipped", () => {
+          // Ignore
+        });
       });
-    });
 
 export const fixtureDir = fileURLToPath(new URL("fixture", import.meta.url).href);
 

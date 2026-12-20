@@ -224,15 +224,15 @@ async function connectWebSocket(url: URL) {
     messages.includes(message)
       ? Promise.resolve()
       : new Promise<void>((resolve, reject) => {
-        const timeout = setTimeout(
-          () => reject(new Error(`Timed out waiting for "${message}"`)),
-          timeoutMs
-        );
-        waiters.set(message, () => {
-          clearTimeout(timeout);
-          resolve();
+          const timeout = setTimeout(
+            () => reject(new Error(`Timed out waiting for "${message}"`)),
+            timeoutMs
+          );
+          waiters.set(message, () => {
+            clearTimeout(timeout);
+            resolve();
+          });
         });
-      });
   await new Promise<void>((resolve, reject) => {
     ws.addEventListener("open", () => resolve());
     ws.addEventListener("error", () => reject(new Error("WebSocket connection failed")));

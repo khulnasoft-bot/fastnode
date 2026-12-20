@@ -27,7 +27,7 @@ async function createFastNode(options: Partial<FastNodeOptions>) {
   const fastnode = {
     _prerenderedRoutes: [],
     scannedHandlers: [],
-    routing: { sync: () => { }, routes: { routes: [] } },
+    routing: { sync: () => {}, routes: { routes: [] } },
     logger: { info: vi.fn(), warn: vi.fn() },
     options: {
       baseURL: "/",

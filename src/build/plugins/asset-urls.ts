@@ -66,21 +66,21 @@ export async function assetUrls(
     },
     generateBundle: opts.dropOtherAssets
       ? {
-        order: "post",
-        handler(_options, bundle) {
-          // Same exceptions as Vite, when `build.emitAssets` is disabled
-          for (const [fileName, output] of Object.entries(bundle)) {
-            if (
-              output.type === "asset" &&
-              !fileNames.has(fileName) &&
-              !fileName.endsWith(".map") &&
-              !fileName.endsWith("ssr-manifest.json")
-            ) {
-              delete bundle[fileName];
+          order: "post",
+          handler(_options, bundle) {
+            // Same exceptions as Vite, when `build.emitAssets` is disabled
+            for (const [fileName, output] of Object.entries(bundle)) {
+              if (
+                output.type === "asset" &&
+                !fileNames.has(fileName) &&
+                !fileName.endsWith(".map") &&
+                !fileName.endsWith("ssr-manifest.json")
+              ) {
+                delete bundle[fileName];
+              }
             }
-          }
-        },
-      }
+          },
+        }
       : undefined,
     transform: {
       filter: {

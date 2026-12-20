@@ -76,7 +76,7 @@ for (const mode of ["fastnode", "vite", "build", "vite-build"] as const) {
           const builder = await createBuilder({ root: rootDir, logLevel: "warn" });
           await builder.buildApp();
           serverDir = resolve(rootDir, ".output/server");
-          close = async () => { };
+          close = async () => {};
         } else {
           const fastnode = await createFastNode({
             rootDir,
@@ -278,7 +278,7 @@ for (const mode of ["fastnode", "vite", "build", "vite-build"] as const) {
           await writeFile(
             path,
             `import { extra } from ${JSON.stringify(extraId)};\n` +
-            source.replace("{ count }", "{ count, extra }")
+              source.replace("{ count }", "{ count, extra }")
           );
           await new Promise((resolve) => setTimeout(resolve, 500));
           await writeFile(extraPath, `export const extra = "fixed";`);
@@ -329,25 +329,25 @@ for (const mode of ["fastnode", "vite"] as const) {
           ],
           cloudflare: binding
             ? {
-              wranglerEnv: "test",
-              wrangler: {
-                name: "fastnode-dev",
-                env: {
-                  test: {
-                    durable_objects: {
-                      // `script_name` of the Worker itself (`<name>-<env>`) is a local binding
-                      bindings: [
-                        {
-                          name: "$DurableObject",
-                          class_name: "$DurableObject",
-                          script_name: "fastnode-dev-test",
-                        },
-                      ],
+                wranglerEnv: "test",
+                wrangler: {
+                  name: "fastnode-dev",
+                  env: {
+                    test: {
+                      durable_objects: {
+                        // `script_name` of the Worker itself (`<name>-<env>`) is a local binding
+                        bindings: [
+                          {
+                            name: "$DurableObject",
+                            class_name: "$DurableObject",
+                            script_name: "fastnode-dev-test",
+                          },
+                        ],
+                      },
                     },
                   },
                 },
-              },
-            }
+              }
             : undefined,
         } satisfies FastNodeConfig;
         let serverURL: string;
@@ -435,12 +435,12 @@ async function connect(url: URL) {
     queue.length > 0
       ? Promise.resolve(queue.shift()!)
       : new Promise<string>((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error("Timed out")), timeout);
-        waiters.push((message) => {
-          clearTimeout(timer);
-          resolve(message);
+          const timer = setTimeout(() => reject(new Error("Timed out")), timeout);
+          waiters.push((message) => {
+            clearTimeout(timer);
+            resolve(message);
+          });
         });
-      });
   return { ws, next };
 }
 

@@ -3,8 +3,8 @@ FastNode provides a built-in database layer that uses SQL template literals for 
 ## Querying the Database
 
 ```ts [server.ts]
-import { defineHandler } from "fastnode";
-import { useDatabase } from "fastnode/database";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useDatabase } from "@khulnasoft/fastnode/database";
 
 export default defineHandler(async () => {
   const db = useDatabase();
@@ -33,8 +33,8 @@ Retrieve the database instance using `useDatabase()`. The database can be querie
 FastNode tasks let you run operations outside of request handlers. For database migrations, create a task file in `tasks/` and run it via the CLI. This keeps schema changes separate from your application code.
 
 ```ts [tasks/db/migrate.ts]
-import { defineTask } from "fastnode/task";
-import { useDatabase } from "fastnode/database";
+import { defineTask } from "@khulnasoft/fastnode/task";
+import { useDatabase } from "@khulnasoft/fastnode/database";
 
 export default defineTask({
   meta: {

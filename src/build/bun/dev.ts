@@ -1,4 +1,4 @@
-import type { BunConfig, FastNode } from "fastnode/types";
+import type { BunConfig, FastNode } from "@khulnasoft/fastnode/types";
 import { basename, join, resolve } from "pathe";
 import { debounce } from "perfect-debounce";
 import { formatCompatibilityDate } from "compatx";

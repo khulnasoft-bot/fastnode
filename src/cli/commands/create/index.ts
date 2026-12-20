@@ -276,9 +276,9 @@ export default defineCommand({
       `\nSummary:\n${summary.map(([label, value]) => `  ${`${label}:`.padEnd(17)} ${value}`).join("\n")}`
     );
     const agentHint = isAgent
-      ? "\n\nAgents: read AGENTS.md, and test routes with `npx fastnode fetch /api/hello` (no build or running server needed)."
+      ? "\n\nAgents: read AGENTS.md, and test routes with `npx @khulnasoft/fastnode fetch /api/hello` (no build or running server needed)."
       : "";
-    const nextStepsText = `Next steps:\n\n${nextSteps.map((step) => `  ${step}`).join("\n")}${agentHint}\n\nFastNode v3 docs: https://fastnode.build/docs`;
+    const nextStepsText = `Next steps:\n\n${nextSteps.map((step) => `  ${step}`).join("\n")}${agentHint}\n\nFastNode v3 docs: https://fastnode.khulnasoft.com/docs`;
     if (interactive) {
       consola.box(nextStepsText);
     } else {

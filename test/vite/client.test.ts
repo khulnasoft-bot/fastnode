@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import { parseSync } from "rolldown/utils";
 import { describe, expect, test } from "vitest";
 

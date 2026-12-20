@@ -42,7 +42,7 @@ export async function createProject(
     private: true,
     type: "module",
     scripts: template.scripts,
-    dependencies: { fastnode: await fastNodeDependency() },
+    dependencies: { "@khulnasoft/fastnode": await fastNodeDependency() },
     devDependencies: sortKeys({
       "@types/node": "latest",
       typescript: "latest",
@@ -72,7 +72,7 @@ export async function isEmptyDir(dir: string): Promise<boolean> {
 
 async function fastNodeDependency(): Promise<string> {
   const { name, version } = JSON.parse(await readFile(join(pkgDir, "package.json"), "utf8"));
-  return name === "fastnode" ? `^${version}` : `npm:${name}@${version}`;
+  return name === "@khulnasoft/fastnode" ? `^${version}` : `npm:${name}@${version}`;
 }
 
 function packageName(dir: string): string {

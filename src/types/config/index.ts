@@ -12,7 +12,7 @@ import type { FastNodeAdvancedOptions } from "./advanced.ts";
  * These are the normalized options after preset defaults and user config
  * have been merged. For the user-facing input type, see {@link FastNodeConfig}.
  *
- * @see https://fastnode.build/config
+ * @see https://fastnode.khulnasoft.com/config
  */
 export interface FastNodeOptions
   extends

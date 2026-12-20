@@ -7,8 +7,8 @@ export type DatabaseConnectionName = "default" | (string & {});
 /**
  * Database connection configuration specifying a db0 connector and options.
  *
- * @see https://fastnode.build/config/storage#database
- * @see https://fastnode.build/docs/database
+ * @see https://fastnode.khulnasoft.com/config/storage#database
+ * @see https://fastnode.khulnasoft.com/docs/database
  */
 export type DatabaseConnectionConfig = [DatabaseConnectorName] extends [never]
   ? { connector: string; options?: Record<string, JsonValue> }

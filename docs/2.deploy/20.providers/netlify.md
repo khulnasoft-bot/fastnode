@@ -52,7 +52,7 @@ Use the `netlify_static` preset to pre-render your app and deploy it to Netlify 
 You can provide additional deploy configuration using the `netlify.config` key inside `fastnode.config`. It follows the [Netlify Frameworks API](https://docs.netlify.com/build/frameworks/frameworks-api/) `config.json` format and is written to `.netlify/v1/config.json`, which Netlify merges with your site configuration during the build.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   netlify: {

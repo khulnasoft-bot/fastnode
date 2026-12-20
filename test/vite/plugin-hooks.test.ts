@@ -1,5 +1,5 @@
 import { fileURLToPath } from "node:url";
-import type { FastNode, FastNodeBuildConfig } from "fastnode/types";
+import type { FastNode, FastNodeBuildConfig } from "@khulnasoft/fastnode/types";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { fastnode } from "../../src/vite.ts";
 
@@ -9,7 +9,7 @@ const { resolveConfig } = (await import(
 
 const rootDir = fileURLToPath(new URL("./app-fixture", import.meta.url));
 
-// #1382: hooks with the same name from `fastnode()` options and the `fastnode` key of the Vite config
+// #1382: hooks with the same name from `fastnode()` options and the `@khulnasoft/fastnode` key of the Vite config
 // must both run instead of overriding each other.
 describe("vite: plugin and user config hooks", () => {
   let instance: FastNode | undefined;

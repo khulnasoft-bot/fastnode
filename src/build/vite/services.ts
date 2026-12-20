@@ -1,4 +1,4 @@
-import type { FastNodeServiceLoader } from "fastnode/types";
+import type { FastNodeServiceLoader } from "@khulnasoft/fastnode/types";
 import type { FastNodePluginContext } from "./types.ts";
 import type { Plugin as VitePlugin } from "vite";
 import { readFile } from "node:fs/promises";
@@ -32,11 +32,11 @@ export function viteServiceLoader(ctx: FastNodePluginContext, name: string): Fas
   };
 }
 
-// Service environments (e.g. SSR) must not bundle their own copy of `fastnode/*`
+// Service environments (e.g. SSR) must not bundle their own copy of `@khulnasoft/fastnode/*`
 // runtime modules. In dev, imports are proxied to the FastNode environment via
 // __VITE_ENVIRONMENT_RUNNER_IMPORT__. In prod, they are externalized (see createServiceEnvironment).
 const FASTNODE_PROXY_PREFIX = "\0fastnode-env-proxy:";
-// Vitest runs no dev worker to proxy to: test files import `fastnode/*` from the fastnode environment.
+// Vitest runs no dev worker to proxy to: test files import `@khulnasoft/fastnode/*` from the fastnode environment.
 export function fastNodeDevServiceProxy(ctx: FastNodePluginContext): VitePlugin {
   return {
     name: "fastnode:dev-service-proxy",
@@ -46,9 +46,9 @@ export function fastNodeDevServiceProxy(ctx: FastNodePluginContext): VitePlugin 
     apply: (_config, configEnv) => configEnv.command === "serve",
 
     resolveId: {
-      filter: { id: /^fastnode(\/|$)/ },
+      filter: { id: /^@khulnasoft\/fastnode(\/|$)/ },
       handler(id) {
-        if (id === "fastnode" || id.startsWith("fastnode/")) {
+        if (id === "@khulnasoft/fastnode" || id.startsWith("@khulnasoft/fastnode/")) {
           return { id: FASTNODE_PROXY_PREFIX + id, moduleSideEffects: false };
         }
       },

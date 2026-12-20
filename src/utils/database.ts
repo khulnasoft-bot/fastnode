@@ -1,5 +1,5 @@
 import type { ConnectorName } from "db0";
-import type { FastNodeDepsOptions, FastNodeOptions } from "fastnode/types";
+import type { FastNodeDepsOptions, FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { importDep } from "./dep.ts";
 import type { LibDep } from "./dep.ts";
 

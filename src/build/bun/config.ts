@@ -1,4 +1,4 @@
-import type { BunConfig, FastNode } from "fastnode/types";
+import type { BunConfig, FastNode } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import { defu } from "defu";
 import alias from "@rollup/plugin-alias";

@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 import rsc from "@vitejs/plugin-rsc";
 import react from "@vitejs/plugin-react";

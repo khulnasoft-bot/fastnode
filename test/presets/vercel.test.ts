@@ -252,14 +252,14 @@ describe("fastnode:preset:vercel:web", async () => {
               },
               {
                 "headers": {
-                  "Location": "https://fastnode.build/$1",
+                  "Location": "https://fastnode.khulnasoft.com/$1",
                 },
                 "src": "^\\/rules\\/redirect\\/wildcard(?:\\/(?<_0>(?:[\\s\\S]*[^/])?\\/*?))??\\/?$",
                 "status": 307,
               },
               {
                 "headers": {
-                  "Location": "https://fastnode.build/",
+                  "Location": "https://fastnode.khulnasoft.com/",
                 },
                 "src": "^\\/rules\\/redirect\\/obj\\/?$",
                 "status": 308,

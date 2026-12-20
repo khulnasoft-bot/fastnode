@@ -13,7 +13,7 @@ icon: i-simple-icons-express
 ::code-tree{defaultValue="server.node.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({});
 ```
@@ -26,9 +26,9 @@ export default defineConfig({});
     "dev": "fastnode dev"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@types/express": "^5.0.6",
     "express": "^5.3.0",
-    "fastnode": "latest",
     "rolldown": "latest"
   }
 }
@@ -48,13 +48,13 @@ export default app;
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```

@@ -1,1 +1,1 @@
-export default () => "fastnode";
+export default () => "@khulnasoft/fastnode";

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { setupImmutableStaticFiles } from "../../../src/presets/vercel/immutable.ts";
 
 function createFastNode(options: { baseURL: string; immutableStaticFiles?: boolean }) {

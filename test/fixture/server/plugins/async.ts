@@ -1,4 +1,4 @@
-import { definePlugin } from "fastnode";
+import { definePlugin } from "@khulnasoft/fastnode";
 
 export default definePlugin(async (fastNodeApp) => {
   const value = await Promise.resolve("async plugin works!");

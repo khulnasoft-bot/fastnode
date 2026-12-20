@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { defu } from "defu";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { resolve } from "pathe";
 import { withLeadingSlash, withoutTrailingSlash } from "ufo";
 

@@ -1,7 +1,7 @@
 import consola from "consola";
 import type { ConsolaInstance } from "../../types/_consola.ts";
 import { resolveModulePath } from "exsolve";
-import type { LegacyUnenvPreset, FastNodeOptions } from "fastnode/types";
+import type { LegacyUnenvPreset, FastNodeOptions } from "@khulnasoft/fastnode/types";
 import type { PresetEnv } from "../../build/env.ts";
 
 let warned = false;

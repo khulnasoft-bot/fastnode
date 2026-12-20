@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { build, createFastNode, prepare } from "fastnode/builder";
+import { build, createFastNode, prepare } from "@khulnasoft/fastnode/builder";
 
 // A server entry can be used for startup logic only, without a `fetch` handler
 const entries = {

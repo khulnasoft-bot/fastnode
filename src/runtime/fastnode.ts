@@ -1,5 +1,5 @@
 // Config
-import type { FastNodeConfig } from "fastnode/types";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { createSubRequest, type FetchContext } from "./internal/sub-request.ts";
 
 declare global {

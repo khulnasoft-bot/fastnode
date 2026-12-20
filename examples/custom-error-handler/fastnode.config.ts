@@ -1,4 +1,4 @@
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 // import errorHandler from "./error";
 
 export default defineConfig({

@@ -1,6 +1,6 @@
 import type { RunnerName } from "env-runner";
 import type { MiniflareEnvRunnerOptions } from "env-runner/runners/miniflare";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 import { pathToFileURL } from "node:url";
 import { resolveModulePath } from "exsolve";

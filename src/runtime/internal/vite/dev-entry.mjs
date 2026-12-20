@@ -1,6 +1,6 @@
 import "#fastnode/virtual/polyfills";
 
-import { useFastNodeApp, useFastNodeHooks } from "fastnode/app";
+import { useFastNodeApp, useFastNodeHooks } from "@khulnasoft/fastnode/app";
 import { resolveWebsocketHooks } from "#fastnode/runtime/app";
 import { startScheduleRunner } from "#fastnode/runtime/task";
 import {

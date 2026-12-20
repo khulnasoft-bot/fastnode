@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { H3Core } from "h3";
-import type { FastNodeApp } from "fastnode/types";
+import type { FastNodeApp } from "@khulnasoft/fastnode/types";
 import {
   afterFastNodeReady,
   initAsyncPlugins,

@@ -1,7 +1,7 @@
 blank_issues_enabled: true
 contact_links:
   - name: 📚 FastNode Documentation
-    url: https://fastnode.build/
+    url: https://fastnode.khulnasoft.com/
     about: Check the documentation for usage of Nuxt 3
   - name: 💬 Discussions
     url: https://github.com/khulnasoft-bot/fastnode/discussions

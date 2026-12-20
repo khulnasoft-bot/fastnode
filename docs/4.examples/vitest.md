@@ -13,7 +13,7 @@ icon: i-logos-vitest
 ::code-tree{defaultValue="test/api.test.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",
@@ -35,7 +35,7 @@ export default defineConfig({
     "unstorage": "^2.0.0-beta.0"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "vite": "latest",
     "vitest": "latest"
   }
@@ -44,20 +44,20 @@ export default defineConfig({
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
 
 ```ts [api/hello.ts]
-import { defineHandler } from "fastnode";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 
 export default defineHandler(() => {
   const { greeting } = useRuntimeConfig();
@@ -66,8 +66,8 @@ export default defineHandler(() => {
 ```
 
 ```ts [api/visits.ts]
-import { defineHandler } from "fastnode";
-import { useKV } from "fastnode/kv";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 export default defineHandler(async () => {
   const kv = useKV<number>();
@@ -79,8 +79,8 @@ export default defineHandler(async () => {
 
 ```ts [test/api.test.ts]
 import { beforeEach, expect, test } from "vitest";
-import { serverFetch } from "fastnode";
-import { useKV } from "fastnode/kv";
+import { serverFetch } from "@khulnasoft/fastnode";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 beforeEach(async () => {
   await useKV().removeItem("visits");
@@ -111,8 +111,8 @@ Test your server routes with [Vitest](https://vitest.dev). Vitest picks up the `
 ## Routes
 
 ```ts [api/hello.ts]
-import { defineHandler } from "fastnode";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 
 export default defineHandler(() => {
   const { greeting } = useRuntimeConfig();
@@ -121,8 +121,8 @@ export default defineHandler(() => {
 ```
 
 ```ts [api/visits.ts]
-import { defineHandler } from "fastnode";
-import { useKV } from "fastnode/kv";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 export default defineHandler(async () => {
   const kv = useKV<number>();
@@ -136,8 +136,8 @@ export default defineHandler(async () => {
 
 ```ts [test/api.test.ts]
 import { beforeEach, expect, test } from "vitest";
-import { serverFetch } from "fastnode";
-import { useKV } from "fastnode/kv";
+import { serverFetch } from "@khulnasoft/fastnode";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 beforeEach(async () => {
   await useKV().removeItem("visits");

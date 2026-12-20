@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";

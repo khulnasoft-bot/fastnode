@@ -6,7 +6,7 @@ import type {
 } from "@cloudflare/workers-types";
 import wsAdapter from "crossws/adapters/cloudflare";
 
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 import { isPublicAssetURL } from "#fastnode/virtual/public-assets";
 import { runCronTasks } from "#fastnode/runtime/task";
 import { resolveWebsocketHooks } from "#fastnode/runtime/app";

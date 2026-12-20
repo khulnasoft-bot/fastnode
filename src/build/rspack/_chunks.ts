@@ -7,7 +7,7 @@ import type {
   PathData,
   RspackPluginInstance,
 } from "@rspack/core";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { getChunkName, libChunkName, NODE_MODULES_RE } from "../chunks.ts";
 import { chunkModuleIds } from "./_modules.ts";
 

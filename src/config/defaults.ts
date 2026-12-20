@@ -1,4 +1,4 @@
-import type { FastNodeConfig } from "fastnode/types";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { isDebug, isTest } from "std-env";
 import { version as fastNodeVersion } from "#fastnode/meta";
 import { getEngineEnv } from "./env.ts";

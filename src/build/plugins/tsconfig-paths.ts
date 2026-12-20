@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import { existsSync, statSync } from "node:fs";
 import { createPathsMatcher } from "get-tsconfig";

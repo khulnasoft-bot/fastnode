@@ -1,5 +1,5 @@
-import { html } from "fastnode";
-import { defineCachedHandler } from "fastnode/cache";
+import { html } from "@khulnasoft/fastnode";
+import { defineCachedHandler } from "@khulnasoft/fastnode/cache";
 
 export default defineCachedHandler(
   async () => {

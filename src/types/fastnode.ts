@@ -45,7 +45,7 @@ export interface FastNode {
      * catch-all (such as the SSR renderer). `HEAD` falls back to `GET` routes.
      *
      * In development, the dev server of the builder also matches its own routes (e.g. dev
-     * handlers and dev proxies with `fastnode/vite`) and excludes requests it serves itself.
+     * handlers and dev proxies with `@khulnasoft/fastnode/vite`) and excludes requests it serves itself.
      *
      * @param method Method to match, e.g. `access-control-request-method` of a preflight request.
      * @param url Request URL as received by the dev server (before Vite strips its `base`), with or
@@ -58,7 +58,7 @@ export interface FastNode {
   _prerenderedRoutes?: PrerenderRoute[];
 
   /**
-   * Page template provided by a builder integration (e.g. `fastnode/vite`), compiled into the
+   * Page template provided by a builder integration (e.g. `@khulnasoft/fastnode/vite`), compiled into the
    * renderer template at build time (in development too).
    *
    * @internal
@@ -76,7 +76,7 @@ export interface FastNode {
   };
 
   /**
-   * Set by the builder integration that builds the `services` (e.g. `fastnode/vite`): how the
+   * Set by the builder integration that builds the `services` (e.g. `@khulnasoft/fastnode/vite`): how the
    * server loads the output of each service.
    *
    * @internal
@@ -119,7 +119,7 @@ export type FastNodeDynamicConfig = Pick<FastNodeConfig, "runtimeConfig" | "rout
 /**
  * Metadata about the framework using FastNode.
  *
- * @see https://fastnode.build/config/advanced#framework
+ * @see https://fastnode.khulnasoft.com/config/advanced#framework
  */
 export interface FastNodeFrameworkInfo {
   name?: "fastnode" | (string & {});
@@ -129,7 +129,7 @@ export interface FastNodeFrameworkInfo {
    *
    * Display-only: FastNode never executes this. Use this when the framework
    * wraps `fastnode preview` with its own CLI (e.g. `npx nuxt preview`).
-   * Defaults to `npx fastnode preview`.
+   * Defaults to `npx @khulnasoft/fastnode preview`.
    */
   previewCommand?: string;
   /**
@@ -137,7 +137,7 @@ export interface FastNodeFrameworkInfo {
    *
    * Display-only: FastNode never executes this. Use this when the framework
    * wraps `fastnode deploy` with its own CLI (e.g. `npx nuxt deploy`).
-   * Defaults to `npx fastnode deploy --prebuilt`.
+   * Defaults to `npx @khulnasoft/fastnode deploy --prebuilt`.
    */
   deployCommand?: string;
 }

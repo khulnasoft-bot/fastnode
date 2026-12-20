@@ -8,7 +8,7 @@ import type {
   FastNodeBuildConfig,
   FastNodeHooks,
   RollupConfig,
-} from "fastnode/types";
+} from "@khulnasoft/fastnode/types";
 import { version as fastNodeVersion } from "#fastnode/meta";
 import { loadOptions } from "../config/loader.ts";
 import { updateFastNodeConfig } from "../config/update.ts";

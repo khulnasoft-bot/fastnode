@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { FastNode, FastNodeOptions } from "fastnode/types";
+import type { FastNode, FastNodeOptions } from "@khulnasoft/fastnode/types";
 
 import { generateStaticFiles } from "../../../src/presets/vercel/utils.ts";
 

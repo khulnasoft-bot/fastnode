@@ -119,8 +119,8 @@ icon: i-material-symbols-html
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@tailwindcss/vite": "^4.3.5",
-    "fastnode": "latest",
     "tailwindcss": "^4.3.5",
     "vite": "latest"
   }
@@ -129,13 +129,13 @@ icon: i-material-symbols-html
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 import tailwindcss from "@tailwindcss/vite";
 
@@ -150,7 +150,7 @@ export default defineConfig({
 ```
 
 ```ts [app/entry-server.ts]
-import { fetch } from "fastnode";
+import { fetch } from "@khulnasoft/fastnode";
 
 export default {
   async fetch() {

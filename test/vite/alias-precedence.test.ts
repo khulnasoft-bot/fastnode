@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { rm, mkdir } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
-import { createFastNode, build, prepare } from "fastnode/builder";
+import { createFastNode, build, prepare } from "@khulnasoft/fastnode/builder";
 
 const fixtureDir = fileURLToPath(new URL("./alias-precedence-fixture", import.meta.url));
 const tmpDir = fileURLToPath(new URL("./alias-precedence-fixture/.tmp", import.meta.url));

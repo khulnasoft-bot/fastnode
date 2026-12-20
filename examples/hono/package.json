@@ -5,7 +5,7 @@
     "dev": "fastnode dev"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "hono": "^5.0.1",
     "rolldown": "latest"
   }

@@ -80,7 +80,7 @@ describe("vite: vitest watch", () => {
         () =>
           writeFileSync(
             addedRouteFile,
-            `import { defineHandler } from "fastnode";\nexport default defineHandler(() => "added");\n`
+            `import { defineHandler } from "@khulnasoft/fastnode";\nexport default defineHandler(() => "added");\n`
           ),
         { added: 200 }
       );
@@ -134,7 +134,7 @@ describe("vite: vitest watch", () => {
       const appRuns = runs().length;
       writeFileSync(
         addedRouteFile,
-        `import { defineHandler } from "fastnode";\nexport default defineHandler(() => "added");\n`
+        `import { defineHandler } from "@khulnasoft/fastnode";\nexport default defineHandler(() => "added");\n`
       );
       await waitFor(() => runs().length > appRuns);
       expect(runs().at(-1), output).toMatchObject({ added: 200 });

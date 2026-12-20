@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 import app from "../../../src/build/virtual/app.ts";
 

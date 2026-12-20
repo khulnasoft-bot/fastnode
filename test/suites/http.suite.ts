@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isBun } from "std-env";
-import { build } from "fastnode/builder";
+import { build } from "@khulnasoft/fastnode/builder";
 import { Server } from "node:http";
 import type { CallHandler, Context } from "../tests.ts";
 

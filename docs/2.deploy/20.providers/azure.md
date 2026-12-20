@@ -21,7 +21,7 @@ The server is deployed as a managed Azure Function using the [Node.js v4 program
 To keep using the legacy [v3 programming model](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-node?pivots=nodejs-model-v3) (`function.json`), which does not require `@azure/functions`, set the `azure.functionsVersion` option:
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   azure: {

@@ -1,5 +1,5 @@
-import { defineRouteMeta } from "fastnode";
-import { defineHandler } from "fastnode/h3";
+import { defineRouteMeta } from "@khulnasoft/fastnode";
+import { defineHandler } from "@khulnasoft/fastnode/h3";
 
 defineRouteMeta({
   openAPI: {

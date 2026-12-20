@@ -1,5 +1,5 @@
 import type { RsbuildPlugin } from "@rsbuild/core";
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 import type { FastNodeRsbuildContext } from "./_context.ts";
 import { resolveModulePath } from "exsolve";
 import { createFastNode } from "../../builder.ts";

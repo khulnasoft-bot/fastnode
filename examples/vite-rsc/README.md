@@ -133,7 +133,7 @@ function App(props: { url: URL }) {
           <img src={reactLogo} className="logo react" alt="React logo" />
         </a>
 
-        <a href="https://fastnode.build" target="_blank">
+        <a href="https://fastnode.khulnasoft.com" target="_blank">
           <img src={fastNodeLogo} className="logo" alt="FastNode logo" />
         </a>
       </div>

@@ -13,7 +13,7 @@ icon: i-lucide-plug
 ::code-tree{defaultValue="server/plugins/test.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: true,
@@ -28,34 +28,34 @@ export default defineConfig({
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
 ```
 
 ```ts [server.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "<h1>Hello FastNode!</h1>");
 ```
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
 
 ```ts [server/plugins/test.ts]
-import { definePlugin } from "fastnode";
-import { useFastNodeHooks } from "fastnode/app";
+import { definePlugin } from "@khulnasoft/fastnode";
+import { useFastNodeHooks } from "@khulnasoft/fastnode/app";
 
 export default definePlugin(() => {
   const hooks = useFastNodeHooks();
@@ -76,8 +76,8 @@ Plugins let you hook into FastNode's runtime lifecycle. This example shows a plu
 ## Defining a Plugin
 
 ```ts [server/plugins/test.ts]
-import { definePlugin } from "fastnode";
-import { useFastNodeHooks } from "fastnode/app";
+import { definePlugin } from "@khulnasoft/fastnode";
+import { useFastNodeHooks } from "@khulnasoft/fastnode/app";
 
 export default definePlugin(() => {
   const hooks = useFastNodeHooks();
@@ -92,7 +92,7 @@ The plugin uses `useFastNodeHooks()` to access the hooks system, then registers 
 ## Main Handler
 
 ```ts [server.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "<h1>Hello FastNode!</h1>");
 ```

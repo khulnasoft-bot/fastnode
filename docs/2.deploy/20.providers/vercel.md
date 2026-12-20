@@ -59,7 +59,7 @@ Steps 2 and 3 follow the same precedence as Vercel.
 You can use [Bun](https://bun.com) instead of Node.js by specifying the runtime using the `vercel.functions` key inside `fastnode.config`:
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   vercel: {
@@ -94,7 +94,7 @@ Array properties (e.g., `regions`) from route config replace the base config arr
 This is useful when certain routes need different resource limits, regions, or features like [Vercel Queues triggers](https://vercel.com/docs/queues).
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   vercel: {
@@ -121,7 +121,7 @@ Route patterns support wildcards via [rou3](https://github.com/h3js/rou3) matchi
 Each `functionRules` route gets a full copy of the server output. Use `excludeFiles` to remove large dependencies a function never loads.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   vercel: {
@@ -153,7 +153,7 @@ Make sure a function never loads a file excluded from it at runtime.
 FastNode automatically optimizes `proxy` route rules on Vercel by generating [CDN-level rewrites](https://vercel.com/docs/rewrites) at build time. This means matching requests are proxied at the edge without invoking a serverless function, reducing latency and cost.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   routeRules: {
@@ -193,7 +193,7 @@ Response headers defined on the route rule via the `headers` option are still ap
 FastNode automatically converts your [`scheduledTasks`](/docs/tasks#scheduled-tasks) configuration into [Vercel Cron Jobs](https://vercel.com/docs/cron-jobs) at build time. Define your schedules in your FastNode config and deploy. No manual `vercel.json` cron configuration is required.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   experimental: {
@@ -229,7 +229,7 @@ Vercel Schedules is in beta and must be enabled for your Vercel team.
 You can run your `scheduledTasks` with [Vercel Schedules](https://vercel.com/docs/schedules) instead of Cron Jobs. Your tasks and `scheduledTasks` config stay the same. Enable it in your FastNode config, or with the `FASTNODE_VERCEL_SCHEDULES=private` environment variable:
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   vercel: {
@@ -264,7 +264,7 @@ Like `/_fastnode/tasks`, the routes that `vercel dev` uses to discover and run y
 FastNode integrates with [Vercel Queues](https://vercel.com/docs/queues) to process messages asynchronously. Define your queue topics in the FastNode config and handle incoming messages with the `vercel:queue` runtime hook.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   // Standalone FastNode scans `serverDir` for routes and plugins
@@ -286,7 +286,7 @@ export default defineConfig({
 Use the `vercel:queue` hook in a [FastNode plugin](/docs/plugins) to process incoming queue messages:
 
 ```ts [server/plugins/queues.ts]
-import { definePlugin } from "fastnode";
+import { definePlugin } from "@khulnasoft/fastnode";
 
 export default definePlugin((fastNodeApp) => {
   fastNodeApp.hooks.hook("vercel:queue", ({ message, metadata, send }) => {
@@ -300,8 +300,8 @@ export default definePlugin((fastNodeApp) => {
 You can use queue messages to trigger [FastNode tasks](/docs/tasks):
 
 ```ts [server/plugins/queues.ts]
-import { definePlugin } from "fastnode";
-import { runTask } from "fastnode/task";
+import { definePlugin } from "@khulnasoft/fastnode";
+import { runTask } from "@khulnasoft/fastnode/task";
 
 export default definePlugin((fastNodeApp) => {
   fastNodeApp.hooks.hook("vercel:queue", async ({ message, metadata }) => {
@@ -317,7 +317,7 @@ export default definePlugin((fastNodeApp) => {
 Use the `@vercel/queue` package directly to send messages to a topic:
 
 ```ts [server/routes/api/orders.post.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import { send } from "@vercel/queue";
 
 export default defineHandler(async (event) => {
@@ -342,7 +342,7 @@ You can provide additional [build output configuration](https://vercel.com/docs/
 Public asset directories that do not fall through (the default for any non-root `baseURL`) are served by Vercel's CDN straight from the filesystem, with a `Cache-Control` header built from the directory's `maxAge`. Directories without an explicit `maxAge` are cached for one year, which is a Vercel-specific default kept for backwards compatibility.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   publicAssets: [
@@ -396,7 +396,7 @@ Client build assets (such as JS and CSS chunks) can be emitted as **immutable st
 This feature is opt-in. Enable it with the `vercel.immutableStaticFiles` option or by setting the `FASTNODE_VERCEL_IMMUTABLE_STATIC_FILES_ENABLED` environment variable.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   vercel: {
@@ -446,7 +446,7 @@ To revalidate a page on demand:
 2. Update your configuration:
 
     ```ts [fastnode.config.ts]
-    import { defineConfig } from "fastnode";
+    import { defineConfig } from "@khulnasoft/fastnode";
 
     export default defineConfig({
       vercel: {
@@ -475,7 +475,7 @@ You can pass an options object to the `isr` route rule to configure caching beha
 - `exposeErrBody`: When `true`, expose the response body regardless of status code, including error status codes (default: `false`).
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   routeRules: {

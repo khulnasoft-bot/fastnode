@@ -23,7 +23,7 @@ This lets you keep Zephyr's deployment workflow while using any supported Zephyr
 Use FastNode's deploy command to build and upload your app to Zephyr in one step:
 
 ```bash
-npx fastnode deploy --preset zephyr
+npx @khulnasoft/fastnode deploy --preset zephyr
 ```
 
 FastNode will upload the generated output using `zephyr-agent`. If `zephyr-agent` is missing, FastNode will prompt to install it locally. In CI, add it to your dependencies (or enable [`deps.install`](/config/build#deps)).
@@ -35,7 +35,7 @@ For Zephyr, the recommended workflow is to deploy during `fastnode build` and tr
 If your CI pipeline already runs `fastnode build`, enable deployment during the build step:
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   preset: "zephyr",

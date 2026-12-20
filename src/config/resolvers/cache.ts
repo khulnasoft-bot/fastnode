@@ -1,6 +1,6 @@
 import consola from "consola";
 import { isAbsolute, resolve } from "pathe";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { importUnstorage, resolveKVMounts } from "../../utils/storage.ts";
 
 const cacheDrivers = new Set(["memory", "fs", "kv"]);

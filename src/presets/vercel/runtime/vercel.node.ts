@@ -3,7 +3,7 @@ import type { NodeServerRequest, NodeServerResponse, ServerRequest } from "srvx"
 import type { ServerResponse, IncomingMessage } from "node:http";
 import { toNodeHandler } from "srvx/node";
 import wsAdapter from "crossws/adapters/vercel";
-import { useFastNodeApp, getRouteRules } from "fastnode/app";
+import { useFastNodeApp, getRouteRules } from "@khulnasoft/fastnode/app";
 import { resolveWebsocketHooks } from "#fastnode/runtime/app";
 import { isrRouteRewrite } from "./isr.ts";
 

@@ -14,7 +14,7 @@ export function isVitest(config: UserConfig): boolean {
 }
 
 /**
- * Runs Vitest test files in the `fastnode` Vite environment by default, so they resolve `fastnode/*`
+ * Runs Vitest test files in the `fastnode` Vite environment by default, so they resolve `@khulnasoft/fastnode/*`
  * runtime imports, virtual modules and aliases the same way server code does.
  *
  * The environment is set by path, since Vitest resolves named environments as packages before

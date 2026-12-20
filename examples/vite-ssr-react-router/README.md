@@ -16,7 +16,7 @@ Add the React Router, Tailwind CSS, and FastNode plugins to your Vite config:
 import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 import reactRouterConfig from "./react-router.config";
 
@@ -81,7 +81,7 @@ FastNode invokes the exported Web `fetch` handler through the Vite `ssr` service
 Add API and other server routes under `server/routes/`:
 
 ```ts [server/routes/health.get.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => {
   return { status: "OK" };

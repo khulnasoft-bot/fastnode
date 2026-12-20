@@ -13,7 +13,7 @@ icon: i-lucide-at-sign
 ::code-tree{defaultValue="server/routes/index.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: true,
@@ -32,7 +32,7 @@ export default defineConfig({
     "preview": "node .output/server/index.mjs"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
@@ -40,7 +40,7 @@ export default defineConfig({
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "paths": {
       "~server/*": ["./server/*"]
@@ -51,7 +51,7 @@ export default defineConfig({
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```

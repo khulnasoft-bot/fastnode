@@ -1,7 +1,7 @@
 import { appendFileSync } from "node:fs";
 import { test } from "vitest";
-import { serverFetch } from "fastnode";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { serverFetch } from "@khulnasoft/fastnode";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 import { version } from "../utils/version.ts";
 
 // Logs what the app serves on each (re)run, for `vitest-watch.test.ts` to observe

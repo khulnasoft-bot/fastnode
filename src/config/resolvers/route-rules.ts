@@ -1,4 +1,8 @@
-import type { FastNodeConfig, FastNodeOptions, NormalizedRouteRules } from "fastnode/types";
+import type {
+  FastNodeConfig,
+  FastNodeOptions,
+  NormalizedRouteRules,
+} from "@khulnasoft/fastnode/types";
 import { normalizeRouteRules as _normalizeRouteRules } from "h3/rules";
 
 export async function resolveRouteRulesOptions(options: FastNodeOptions) {

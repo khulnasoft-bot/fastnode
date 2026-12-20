@@ -13,7 +13,7 @@ icon: i-lucide-radio
 ::code-tree{defaultValue="routes/_ws.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",
@@ -203,7 +203,7 @@ export default defineConfig({
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
@@ -211,19 +211,19 @@ export default defineConfig({
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
 
 ```ts [routes/_ws.ts]
-import { defineWebSocketHandler } from "fastnode";
+import { defineWebSocketHandler } from "@khulnasoft/fastnode";
 
 export default defineWebSocketHandler({
   open(peer) {
@@ -262,7 +262,7 @@ This example implements a simple chat room using WebSockets. Clients connect, se
 Create a WebSocket route using `defineWebSocketHandler`.
 
 ```ts [routes/_ws.ts]
-import { defineWebSocketHandler } from "fastnode";
+import { defineWebSocketHandler } from "@khulnasoft/fastnode";
 
 export default defineWebSocketHandler({
   open(peer) {

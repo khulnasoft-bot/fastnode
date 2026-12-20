@@ -15,8 +15,8 @@ import type { LegacyUnenvPreset, TracingChannelOptions } from "./shared.ts";
  * All properties are optional and will be merged with defaults and preset
  * values to produce the fully resolved {@link FastNodeOptions}.
  *
- * @see https://fastnode.build/config
- * @see https://fastnode.build/docs/configuration
+ * @see https://fastnode.khulnasoft.com/config
+ * @see https://fastnode.khulnasoft.com/docs/configuration
  */
 export interface FastNodeConfig
   extends
@@ -56,7 +56,7 @@ export interface FastNodeConfig
    *
    * Accepts a preset name or an inline preset definition.
    *
-   * @see https://fastnode.build/config/general#defaultpreset
+   * @see https://fastnode.khulnasoft.com/config/general#defaultpreset
    */
   defaultPreset?: PresetNameInput | FastNodePreset;
 

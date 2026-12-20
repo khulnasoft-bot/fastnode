@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeDepsOptions } from "fastnode/types";
+import type { FastNode, FastNodeDepsOptions } from "@khulnasoft/fastnode/types";
 import type { ResolvedConfig } from "vite";
 import { resolveModulePath } from "exsolve";
 import { resolveFromDepPath } from "../../utils/_dep-path.ts";
@@ -15,7 +15,7 @@ export interface ViteImportOptions {
    * as a path or `file://` URL (the `vite.path` or `deps.paths.vite` option).
    */
   path?: string;
-  /** Throw instead of installing `vite` when it cannot be resolved (the `fastnode/vite` plugin). */
+  /** Throw instead of installing `vite` when it cannot be resolved (the `@khulnasoft/fastnode/vite` plugin). */
   plugin?: boolean;
   /** The `deps` option (`deps.paths.vite` is passed as `path`). */
   deps?: FastNodeDepsOptions;
@@ -24,7 +24,7 @@ export interface ViteImportOptions {
 /**
  * Import `vite` from the user project.
  *
- * FastNode does not depend on `vite` itself: the `vite` builder and the `fastnode/vite`
+ * FastNode does not depend on `vite` itself: the `vite` builder and the `@khulnasoft/fastnode/vite`
  * plugin are opt-in and the version installed next to the app is the version that runs.
  */
 export async function importVite(opts: ViteImportOptions): Promise<typeof import("vite")> {
@@ -58,7 +58,7 @@ export async function resolveViteModuleRunner(opts: ViteImportOptions): Promise<
 }
 
 /**
- * The `vite` to use: the one explicitly configured, the one running the `fastnode/vite` plugin,
+ * The `vite` to use: the one explicitly configured, the one running the `@khulnasoft/fastnode/vite` plugin,
  * or the one of the project root.
  */
 export function viteImportOptions(fastnode: FastNode): ViteImportOptions {
@@ -72,7 +72,7 @@ export function viteImportOptions(fastnode: FastNode): ViteImportOptions {
 
 /**
  * The `deps.paths` option with the `vite` of {@link viteImportOptions}, so `rolldown` is also
- * resolved through the `vite` running the `fastnode/vite` plugin.
+ * resolved through the `vite` running the `@khulnasoft/fastnode/vite` plugin.
  */
 export function viteDepPaths(fastnode: FastNode): Record<string, string> | undefined {
   const paths = fastnode.options.deps?.paths;
@@ -80,7 +80,7 @@ export function viteDepPaths(fastnode: FastNode): Record<string, string> | undef
   return vite && !paths?.vite ? { ...paths, vite } : paths;
 }
 
-/** Use the `vite` package running the `fastnode/vite` plugin, located from its resolved config. */
+/** Use the `vite` package running the `@khulnasoft/fastnode/vite` plugin, located from its resolved config. */
 export function setRunningVite(fastnode: FastNode, config: ResolvedConfig): void {
   let entry = _viteEnvEntry(config);
   if (entry) {
@@ -99,7 +99,7 @@ function _assertPluginVite(opts: ViteImportOptions): void {
   const dep = _viteDep(opts);
   if (opts.plugin && !opts.path && !resolveDep(dep.id, dep)) {
     throw new Error(
-      `Cannot locate the \`vite\` package running the \`fastnode/vite\` plugin, and \`vite\` cannot be resolved from \`${opts.dir}\`. Set the \`vite.path\` option to the running \`vite\` package (e.g. \`import.meta.resolve("vite")\`).`
+      `Cannot locate the \`vite\` package running the \`@khulnasoft/fastnode/vite\` plugin, and \`vite\` cannot be resolved from \`${opts.dir}\`. Set the \`vite.path\` option to the running \`vite\` package (e.g. \`import.meta.resolve("vite")\`).`
     );
   }
 }

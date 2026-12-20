@@ -4,7 +4,7 @@ import type { ServerRequest, ServerRuntimeContext } from "srvx";
 
 import { runCronTasks } from "#fastnode/runtime/task";
 import { afterFastNodeReady } from "#fastnode/runtime/async-plugins";
-import { useFastNodeApp, useFastNodeHooks } from "fastnode/app";
+import { useFastNodeApp, useFastNodeHooks } from "@khulnasoft/fastnode/app";
 
 type MaybePromise<T> = T | Promise<T>;
 

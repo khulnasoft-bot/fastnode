@@ -16,7 +16,7 @@ In your project, set the FastNode preset to `cleavr`.
 
 ::code-group
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   preset: "cleavr",

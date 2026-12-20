@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { resolveAssetsOptions } from "../../../src/config/resolvers/assets.ts";
 
 // `rootDir` intentionally has no `public/` directory, so only the configured

@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { WranglerConfig } from "./types.ts";
 import { join } from "pathe";
 import { presetsDir } from "#fastnode/meta";

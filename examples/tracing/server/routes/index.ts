@@ -1,5 +1,5 @@
-import { defineHandler } from "fastnode";
-import { useKV } from "fastnode/kv";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 // Reads and writes storage so the request emits `unstorage.*` spans (CLIENT)
 // alongside the `srvx.request`, `middleware` and route (`h3.request`) spans.

@@ -13,7 +13,7 @@ icon: i-lucide-settings
 ::code-tree{defaultValue="fastnode.config.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",
@@ -31,15 +31,15 @@ export default defineConfig({
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
 ```
 
 ```ts [server.ts]
-import { defineHandler } from "fastnode";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 
 export default defineHandler((event) => {
   const runtimeConfig = useRuntimeConfig();
@@ -49,13 +49,13 @@ export default defineHandler((event) => {
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
@@ -73,7 +73,7 @@ Runtime config lets you define configuration values that can be overridden by en
 Declare your runtime config with default values in `fastnode.config.ts`:
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",
@@ -88,8 +88,8 @@ export default defineConfig({
 Use `useRuntimeConfig` to access configuration values in your handlers:
 
 ```ts [server.ts]
-import { defineHandler } from "fastnode";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 
 export default defineHandler((event) => {
   const runtimeConfig = useRuntimeConfig();

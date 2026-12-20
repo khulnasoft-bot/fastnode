@@ -13,7 +13,7 @@ Add the FastNode and React plugins to your Vite config. Define the `client` envi
 
 ```js [vite.config.mjs]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({

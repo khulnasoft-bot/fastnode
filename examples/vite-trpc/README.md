@@ -12,7 +12,7 @@ Add the FastNode plugin and configure the `/trpc/**` route to point to your tRPC
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [

@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeBuildPluginOption, RspackConfig } from "fastnode/types";
+import type { FastNode, FastNodeBuildPluginOption, RspackConfig } from "@khulnasoft/fastnode/types";
 import type {
   Configuration,
   ExternalItem,

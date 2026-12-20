@@ -1,4 +1,4 @@
-Set up [TanStack Start](https://tanstack.com/start) on [Rsbuild](https://rsbuild.rs) with FastNode, using the experimental `fastnode/rsbuild` plugin: server-side rendering, file-based routing, server functions and API routes.
+Set up [TanStack Start](https://tanstack.com/start) on [Rsbuild](https://rsbuild.rs) with FastNode, using the experimental `@khulnasoft/fastnode/rsbuild` plugin: server-side rendering, file-based routing, server functions and API routes.
 
 ## Overview
 
@@ -13,7 +13,7 @@ Set up [TanStack Start](https://tanstack.com/start) on [Rsbuild](https://rsbuild
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { tanstackStart } from "@tanstack/react-start/plugin/rsbuild";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   plugins: [

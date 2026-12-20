@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { build, prerender } from "fastnode/builder";
+import { build, prerender } from "@khulnasoft/fastnode/builder";
 import type { CallHandler, Context } from "../tests.ts";
 
 export function runtimeSuite(ctx: Context, callHandler: CallHandler) {

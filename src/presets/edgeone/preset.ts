@@ -1,6 +1,6 @@
 import { defineFastNodePreset } from "../_utils/preset.ts";
 import { writeEdgeOneConfig } from "./utils.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 const edgeone = defineFastNodePreset(
   {

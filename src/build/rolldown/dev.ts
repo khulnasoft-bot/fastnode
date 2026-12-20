@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { RolldownWatcher, RolldownOptions } from "rolldown";
 import { basename, join, resolve } from "pathe";
 import { debounce } from "perfect-debounce";

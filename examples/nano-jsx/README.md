@@ -1,7 +1,7 @@
 ## Server Entry
 
 ```tsx [server.tsx]
-import { defineHandler, html } from "fastnode";
+import { defineHandler, html } from "@khulnasoft/fastnode";
 import { renderSSR } from "nano-jsx";
 
 export default defineHandler(() => {

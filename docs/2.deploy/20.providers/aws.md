@@ -23,7 +23,7 @@ const { statusCode, headers, body } = handler({ rawPath: '/' })
 By default, FastNode output uses dynamic chunks to lazy-load code only when needed. However, this is not always ideal for performance (see the discussion in [khulnasoft-bot/fastnode#650](https://github.com/khulnasoft-bot/fastnode/pull/650)). You can enable chunk inlining using the [`inlineDynamicImports`](/config/build#inlinedynamicimports) config.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   inlineDynamicImports: true
@@ -38,7 +38,7 @@ export default defineConfig({
 To enable response streaming, set the `awsLambda.streaming` flag:
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   awsLambda: {

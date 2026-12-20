@@ -7,7 +7,7 @@
  *
  * Spec: https://pages.edgeone.ai/document/building-output-configuration
  */
-import type { FastNode, RedirectRuleOptions } from "fastnode/types";
+import type { FastNode, RedirectRuleOptions } from "@khulnasoft/fastnode/types";
 import { join } from "pathe";
 import { compareRoutes, routeToRegExp } from "rou3";
 import { joinURL } from "ufo";

@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { formatCompatibilityDate } from "compatx";
 import { normalize } from "pathe";
 import { withTrailingSlash } from "ufo";

@@ -9,7 +9,7 @@
 You can involve in discussions using:
 
 - [GitHub Discussions](https://github.com/khulnasoft-bot/fastnode/discussions)
-- [FastNode Discord](https://discord.fastnode.build)
+- [FastNode Discord](https://discord.fastnode.khulnasoft.com)
 
 ## Contribute to the Code
 

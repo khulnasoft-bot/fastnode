@@ -5,7 +5,7 @@ This example shows how to intercept all errors and return a custom response form
 Create an `error.ts` file in your project root to define the global error handler:
 
 ```ts [error.ts]
-import { defineErrorHandler } from "fastnode";
+import { defineErrorHandler } from "@khulnasoft/fastnode";
 
 export default defineErrorHandler((error, _event) => {
   return new Response(`Custom Error Handler: ${error.message}`, {
@@ -22,7 +22,7 @@ The handler receives the thrown error and the H3 event object. You can use the e
 The main handler throws an error to demonstrate the custom error handler:
 
 ```ts [server.ts]
-import { defineHandler, HTTPError } from "fastnode";
+import { defineHandler, HTTPError } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => {
   throw new HTTPError("Example Error!", { status: 500 });

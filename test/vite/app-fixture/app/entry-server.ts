@@ -1,6 +1,6 @@
 import { HTTPError } from "h3";
-import { useKV } from "fastnode/kv";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { useKV } from "@khulnasoft/fastnode/kv";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 
 export default {
   async fetch(req: Request) {

@@ -1,5 +1,5 @@
 import { genImport, genSafeVariableName } from "knitwork";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { isDepInstalled, isLibOption } from "../../utils/dep.ts";
 import { resolveKVDrivers } from "../../utils/storage.ts";
 import type { ResolvedKVMount } from "../../utils/storage.ts";

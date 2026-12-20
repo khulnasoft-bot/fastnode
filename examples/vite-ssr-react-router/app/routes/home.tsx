@@ -34,7 +34,7 @@ export default function Home() {
       <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
         <a
           className="text-sm font-medium text-gray-700 underline decoration-gray-300 underline-offset-4 transition-colors hover:text-gray-950 hover:decoration-gray-500 dark:text-gray-300 dark:decoration-gray-700 dark:hover:text-white dark:hover:decoration-gray-500"
-          href="https://fastnode.build"
+          href="https://fastnode.khulnasoft.com"
           target="_blank"
           rel="noreferrer"
         >

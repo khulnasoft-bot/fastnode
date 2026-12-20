@@ -4,7 +4,7 @@ import type { Context as FunctionContext } from "@netlify/functions";
 import { execa, execaSync } from "execa";
 import { join, resolve } from "pathe";
 import { describe, expect, it, vi } from "vitest";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import {
   generateNetlifyEdgeFunction,
   getStaticPaths,
@@ -56,8 +56,8 @@ describe("fastnode:preset:netlify", async () => {
           /rules/redirect	/base	302!
           /rules/redirect/legacy/*	/:splat	302!
           /rules/redirect/wildcard-query/*	/target?param=:splat	301!
-          /rules/redirect/wildcard/*	https://fastnode.build/:splat	302!
-          /rules/redirect/obj	https://fastnode.build/	301!
+          /rules/redirect/wildcard/*	https://fastnode.khulnasoft.com/:splat	302!
+          /rules/redirect/obj	https://fastnode.khulnasoft.com/	301!
           "
         `);
       });

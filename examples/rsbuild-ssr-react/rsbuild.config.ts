@@ -1,6 +1,6 @@
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   source: {

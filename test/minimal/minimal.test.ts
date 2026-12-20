@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from "vitest";
-import { createFastNode, build, prepare } from "fastnode/builder";
+import { createFastNode, build, prepare } from "@khulnasoft/fastnode/builder";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { mkdir, rm, stat } from "node:fs/promises";

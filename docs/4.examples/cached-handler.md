@@ -13,7 +13,7 @@ icon: i-lucide-clock
 ::code-tree{defaultValue="server.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({});
 ```
@@ -26,15 +26,15 @@ export default defineConfig({});
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
 ```
 
 ```ts [server.ts]
-import { html } from "fastnode";
-import { defineCachedHandler } from "fastnode/cache";
+import { html } from "@khulnasoft/fastnode";
+import { defineCachedHandler } from "@khulnasoft/fastnode/cache";
 
 export default defineCachedHandler(
   async () => {
@@ -50,13 +50,13 @@ export default defineCachedHandler(
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
@@ -72,8 +72,8 @@ This example shows how to cache an expensive operation (a 500 ms delay) and cond
 ## How It Works
 
 ```ts [server.ts]
-import { html } from "fastnode";
-import { defineCachedHandler } from "fastnode/cache";
+import { html } from "@khulnasoft/fastnode";
+import { defineCachedHandler } from "@khulnasoft/fastnode/cache";
 
 export default defineCachedHandler(
   async () => {

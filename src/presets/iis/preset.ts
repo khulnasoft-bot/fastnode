@@ -1,5 +1,5 @@
 import { defineFastNodePreset } from "../_utils/preset.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { writeIISFiles, writeIISNodeFiles } from "./utils.ts";
 
 export type { IisOptions as PresetOptions } from "./types.ts";

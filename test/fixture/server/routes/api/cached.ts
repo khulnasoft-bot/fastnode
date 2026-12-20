@@ -1,4 +1,4 @@
-import { defineCachedHandler } from "fastnode/cache";
+import { defineCachedHandler } from "@khulnasoft/fastnode/cache";
 
 export default defineCachedHandler(
   (event) => {

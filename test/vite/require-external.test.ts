@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { glob, readFile, rm } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
-import { createFastNode, build, prepare } from "fastnode/builder";
+import { createFastNode, build, prepare } from "@khulnasoft/fastnode/builder";
 
 // #4171: a `require()` of an SSR external from bundled CommonJS must resolve to the copy FastNode bundles
 describe("vite: require of SSR externals", () => {

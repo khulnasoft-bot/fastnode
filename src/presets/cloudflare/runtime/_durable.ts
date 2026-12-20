@@ -2,7 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import wsAdapter from "crossws/adapters/cloudflare";
 import { augmentReq } from "./_module-handler.ts";
 
-import { useFastNodeApp, useFastNodeHooks } from "fastnode/app";
+import { useFastNodeApp, useFastNodeHooks } from "@khulnasoft/fastnode/app";
 import { afterFastNodeReady } from "#fastnode/runtime/async-plugins";
 import { resolveWebsocketHooks } from "#fastnode/runtime/app";
 

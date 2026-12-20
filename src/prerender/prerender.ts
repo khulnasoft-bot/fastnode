@@ -5,7 +5,7 @@ import type {
   NormalizedRouteRules,
   PrerenderRoute,
   PublicAssetDir,
-} from "fastnode/types";
+} from "@khulnasoft/fastnode/types";
 import { relative } from "pathe";
 import { createRouter, addRoute, findAllRoutes } from "rou3";
 import { decodePath, withTrailingSlash } from "ufo";

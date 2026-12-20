@@ -1,4 +1,4 @@
-import { defineHandler, defineWebSocketHandler } from "fastnode";
+import { defineHandler, defineWebSocketHandler } from "@khulnasoft/fastnode";
 
 const ws = defineWebSocketHandler({
   open(peer) {

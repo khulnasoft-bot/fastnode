@@ -5,7 +5,7 @@ import {
   getLinkParents,
   matchesIgnorePattern,
 } from "../../../src/prerender/utils.ts";
-import type { PrerenderRoute } from "fastnode/types";
+import type { PrerenderRoute } from "@khulnasoft/fastnode/types";
 
 describe("prerender utils", () => {
   it("reports parents of crawled links by their `baseURL`-relative route", async () => {

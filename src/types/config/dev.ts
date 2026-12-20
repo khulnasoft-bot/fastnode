@@ -8,7 +8,7 @@ export interface FastNodeDevOptions {
    *
    * Defaults to `true` during development and `false` for production.
    *
-   * @see https://fastnode.build/config/advanced#dev
+   * @see https://fastnode.khulnasoft.com/config/advanced#dev
    */
   dev: boolean;
 
@@ -20,14 +20,14 @@ export interface FastNodeDevOptions {
    * `c12.envName` load option of `createFastNode()`. Available in server code as
    * `import.meta.envName`.
    *
-   * @see https://fastnode.build/docs/configuration#environment-specific-config
+   * @see https://fastnode.khulnasoft.com/docs/configuration#environment-specific-config
    */
   envName: string;
 
   /**
    * Development server options.
    *
-   * @see https://fastnode.build/config/dev#devserver
+   * @see https://fastnode.khulnasoft.com/config/dev#devserver
    */
   devServer: {
     /** Port number for the dev server. */
@@ -60,7 +60,7 @@ export interface FastNodeDevOptions {
   /**
    * File watcher options for development mode.
    *
-   * @see https://fastnode.build/config/dev#watchoptions
+   * @see https://fastnode.khulnasoft.com/config/dev#watchoptions
    * @see https://github.com/paulmillr/chokidar
    */
   watchOptions: ChokidarOptions;
@@ -78,7 +78,7 @@ export interface FastNodeDevOptions {
    * }
    * ```
    *
-   * @see https://fastnode.build/config/dev#devproxy
+   * @see https://fastnode.khulnasoft.com/config/dev#devproxy
    * @see https://github.com/unjs/httpxy
    */
   devProxy: Record<string, string | ProxyServerOptions>;
@@ -86,7 +86,7 @@ export interface FastNodeDevOptions {
   /**
    * Build logging behavior.
    *
-   * @see https://fastnode.build/config/general#logging
+   * @see https://fastnode.khulnasoft.com/config/general#logging
    */
   logging: {
     /** Report compressed bundle sizes after build. */

@@ -7,7 +7,7 @@ import type {
   TaskEvent,
   TaskPayload,
   TaskResult,
-} from "fastnode/types";
+} from "@khulnasoft/fastnode/types";
 import { useFastNodeApp, useFastNodeHooks } from "./app.ts";
 import { scheduledTasks, scheduleRunner, tasks } from "#fastnode/virtual/tasks";
 

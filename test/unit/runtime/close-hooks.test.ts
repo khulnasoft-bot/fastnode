@@ -1,5 +1,5 @@
 import type { Server } from "srvx";
-import type { FastNodeShutdownContext } from "fastnode/types";
+import type { FastNodeShutdownContext } from "@khulnasoft/fastnode/types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const hooks = vi.hoisted(() => ({ close: vi.fn(), shutdown: vi.fn() }));

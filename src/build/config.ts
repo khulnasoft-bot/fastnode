@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeImportMeta } from "fastnode/types";
+import type { FastNode, FastNodeImportMeta } from "@khulnasoft/fastnode/types";
 import { pkgDir } from "#fastnode/meta";
 import { pathRegExp, toPathRegExp } from "../utils/regex.ts";
 import { BUILD_EXTENSIONS } from "./_extensions.ts";

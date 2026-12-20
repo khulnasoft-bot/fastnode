@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeEventHandler } from "fastnode/types";
+import type { FastNode, FastNodeEventHandler } from "@khulnasoft/fastnode/types";
 import { compileRouteRules } from "h3/rules/compiler";
 import { hasServerEntryDefaultExport } from "./server-entry.ts";
 

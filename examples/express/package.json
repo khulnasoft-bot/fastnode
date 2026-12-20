@@ -5,9 +5,9 @@
     "dev": "fastnode dev"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@types/express": "^5.0.6",
     "express": "^5.3.0",
-    "fastnode": "latest",
     "rolldown": "latest"
   }
 }

@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Compiler, Configuration, Stats, Watching } from "@rspack/core";
 import { existsSync } from "node:fs";
 import { basename, join, normalize, resolve } from "pathe";

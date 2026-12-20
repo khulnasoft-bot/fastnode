@@ -6,10 +6,10 @@
     "dev": "vite dev"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "fastnode": "latest",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-refresh": "^0.19.0",

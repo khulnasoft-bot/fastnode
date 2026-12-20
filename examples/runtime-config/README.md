@@ -5,7 +5,7 @@ Runtime config lets you define configuration values that can be overridden by en
 Declare your runtime config with default values in `fastnode.config.ts`:
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",
@@ -20,8 +20,8 @@ export default defineConfig({
 Use `useRuntimeConfig` to access configuration values in your handlers:
 
 ```ts [server.ts]
-import { defineHandler } from "fastnode";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 
 export default defineHandler((event) => {
   const runtimeConfig = useRuntimeConfig();

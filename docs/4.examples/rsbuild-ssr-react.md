@@ -21,11 +21,11 @@ icon: i-logos-react
     "preview": "rsbuild preview"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@rsbuild/core": "^2.3.10",
     "@rsbuild/plugin-react": "^2.1.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "fastnode": "latest",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
@@ -35,7 +35,7 @@ icon: i-logos-react
 ```ts [rsbuild.config.ts]
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   source: {
@@ -49,7 +49,7 @@ export default defineConfig({
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react"
@@ -112,7 +112,7 @@ export default {
 
 ```ts [src/env.d.ts]
 /// <reference types="@rsbuild/core/types" />
-/// <reference types="fastnode/rsbuild/types" />
+/// <reference types="@khulnasoft/fastnode/rsbuild/types" />
 ```
 
 ```css [src/styles.css]
@@ -126,7 +126,7 @@ button {
 ```
 
 ```ts [routes/api/hello.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => ({ message: "Hello from FastNode!" }));
 ```
@@ -137,7 +137,7 @@ export default defineHandler(() => ({ message: "Hello from FastNode!" }));
 
 <!-- automd:file src="../../examples/rsbuild-ssr-react/README.md" -->
 
-Set up server-side rendering (SSR) with React, [Rsbuild](https://rsbuild.rs), and the experimental `fastnode/rsbuild` plugin. This setup enables streaming HTML responses, client asset injection with `?assets` imports, and client hydration.
+Set up server-side rendering (SSR) with React, [Rsbuild](https://rsbuild.rs), and the experimental `@khulnasoft/fastnode/rsbuild` plugin. This setup enables streaming HTML responses, client asset injection with `?assets` imports, and client hydration.
 
 ## Overview
 
@@ -154,7 +154,7 @@ Add the FastNode and React plugins to your Rsbuild config, and set the client en
 ```ts [rsbuild.config.ts]
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   source: {
@@ -242,7 +242,7 @@ The `hydrateRoot` function attaches React to the existing server-rendered DOM wi
 Server routes (like `routes/api/hello.ts`) are served by FastNode next to the pages:
 
 ```ts [routes/api/hello.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => ({ message: "Hello from FastNode!" }));
 ```

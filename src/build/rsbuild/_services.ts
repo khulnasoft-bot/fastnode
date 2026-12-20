@@ -1,5 +1,5 @@
 import type { EnvironmentConfig, RsbuildConfig, Rspack } from "@rsbuild/core";
-import type { FastNode, FastNodeServiceLoader } from "fastnode/types";
+import type { FastNode, FastNodeServiceLoader } from "@khulnasoft/fastnode/types";
 import type { FastNodeRsbuildContext } from "./_context.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";

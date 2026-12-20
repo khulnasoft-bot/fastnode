@@ -1,4 +1,4 @@
-import { useDatabase } from "fastnode/database";
+import { useDatabase } from "@khulnasoft/fastnode/database";
 
 export default async () => {
   const db = useDatabase();

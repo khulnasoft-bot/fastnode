@@ -1,5 +1,5 @@
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "jsx": "preserve",
     "jsxImportSource": "solid-js"

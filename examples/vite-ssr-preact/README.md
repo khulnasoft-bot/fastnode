@@ -13,7 +13,7 @@ Add the FastNode and Preact plugins to your Vite config. Define the `client` env
 
 ```js [vite.config.mjs]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import preact from "@preact/preset-vite";
 
 export default defineConfig({

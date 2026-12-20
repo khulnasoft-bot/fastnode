@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { consola } from "consola";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { resolve } from "pathe";
 import { isBun } from "std-env";
 import { assertBunRuntime } from "../../build/bun/_runtime.ts";

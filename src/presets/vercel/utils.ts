@@ -10,7 +10,7 @@ import type {
   ProxyRuleOptions,
   PublicAssetDir,
   RedirectRuleOptions,
-} from "fastnode/types";
+} from "@khulnasoft/fastnode/types";
 import { basename, dirname, relative, resolve } from "pathe";
 import { readPackageJSON } from "pkg-types";
 import {

@@ -24,7 +24,7 @@ Integration with this provider is possible with [zero configuration](/deploy#zer
 You can configure advanced options of this preset using the `awsAmplify` option.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   awsAmplify: {

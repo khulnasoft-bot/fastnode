@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { addClientAssetsDir } from "../../../src/build/assets.ts";
 import { createFastNode } from "../../../src/core/fastnode.ts";
 

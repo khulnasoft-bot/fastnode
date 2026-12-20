@@ -1,4 +1,4 @@
-import type { FastNode, RollupConfig } from "fastnode/types";
+import type { FastNode, RollupConfig } from "@khulnasoft/fastnode/types";
 import type { RollupOptions, RollupWatcher } from "rollup";
 import { defu } from "defu";
 import { basename, join, resolve } from "pathe";

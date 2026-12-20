@@ -1,4 +1,4 @@
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import { container, text } from "takumi-js/helpers";
 import ImageResponse from "takumi-js/response";
 

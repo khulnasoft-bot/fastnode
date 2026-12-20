@@ -1,5 +1,5 @@
 import type { H3Event, HTTPError, HTTPEvent } from "h3";
-import type { FastNodeErrorHandler } from "fastnode/types";
+import type { FastNodeErrorHandler } from "@khulnasoft/fastnode/types";
 
 export function defineErrorHandler(handler: FastNodeErrorHandler): FastNodeErrorHandler {
   return handler;

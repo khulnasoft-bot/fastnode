@@ -5,12 +5,12 @@ import type {
   FastNodeConfig,
   FastNodeModule,
   FastNodeServiceConfig,
-} from "fastnode/types";
+} from "@khulnasoft/fastnode/types";
 import type { RunnerManager } from "env-runner";
 import type { FastNodeDevApp } from "../../dev/app.ts";
 import type { AssetsImportState } from "./_assets.ts";
 
-export type { ViteServiceConfig } from "fastnode/types";
+export type { ViteServiceConfig } from "@khulnasoft/fastnode/types";
 
 declare module "vite" {
   interface UserConfig {

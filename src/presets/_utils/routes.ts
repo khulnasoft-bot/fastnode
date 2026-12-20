@@ -1,4 +1,4 @@
-import type { FastNode, NormalizedRouteRules } from "fastnode/types";
+import type { FastNode, NormalizedRouteRules } from "@khulnasoft/fastnode/types";
 import { addRoute, compareRoutes, createRouter, findOverlappingRoutes } from "rou3";
 
 const CATCH_ALL_RE = /\*\*(?::\w+)?/g;

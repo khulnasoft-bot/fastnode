@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 export default function polyfills(_fastnode: FastNode, polyfills: string[]) {
   return {

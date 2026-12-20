@@ -1,7 +1,7 @@
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { tanstackStart } from "@tanstack/react-start/plugin/rsbuild";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   plugins: [

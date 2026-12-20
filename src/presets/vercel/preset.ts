@@ -1,5 +1,5 @@
 import { defineFastNodePreset } from "../_utils/preset.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { presetsDir } from "#fastnode/meta";
 import { join } from "pathe";
 import { importDep } from "../../utils/dep.ts";

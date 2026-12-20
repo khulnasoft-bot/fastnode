@@ -1,4 +1,4 @@
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 // Module-level `new URL(x, import.meta.url)` must not throw on Workers where
 // `import.meta.url` is `undefined`. See https://github.com/khulnasoft-bot/fastnode/issues/5148

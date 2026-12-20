@@ -1,4 +1,4 @@
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {}
 }

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { scanModules } from "../../../src/scanner/modules.ts";
 import { scanPlugins } from "../../../src/scanner/plugins.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 let dir: string;
 

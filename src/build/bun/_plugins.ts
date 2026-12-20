@@ -37,7 +37,7 @@ export interface PluginContainerOptions {
   onWarn: (message: string) => void;
 }
 
-export const VIRTUAL_NAMESPACE = "fastnode";
+export const VIRTUAL_NAMESPACE = "@khulnasoft/fastnode";
 
 const SCRIPT_LOADERS = new Set<string>(["js", "jsx", "ts", "tsx"]);
 

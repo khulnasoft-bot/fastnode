@@ -1,4 +1,4 @@
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 
 export default {
   fetch(req) {

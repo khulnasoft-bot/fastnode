@@ -1,4 +1,4 @@
-import { definePlugin } from "fastnode";
+import { definePlugin } from "@khulnasoft/fastnode";
 // Handle older compatibility dates without the custom-spans API
 import * as cloudflare from "cloudflare:workers";
 import type { Span, Tracing } from "@cloudflare/workers-types";

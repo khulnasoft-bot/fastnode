@@ -32,8 +32,8 @@ export type KVMount = BuiltinKVMount | CustomKVMount;
  * Keys are mount-point paths; values specify the unstorage driver
  * and its options.
  *
- * @see https://fastnode.build/config/storage#kv
- * @see https://fastnode.build/docs/storage
+ * @see https://fastnode.khulnasoft.com/config/storage#kv
+ * @see https://fastnode.khulnasoft.com/docs/storage
  */
 export interface KVMounts {
   [path: string]: KVMount;

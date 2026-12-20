@@ -3,7 +3,7 @@ import fsp from "node:fs/promises";
 import zlib from "node:zlib";
 import { glob } from "tinyglobby";
 import mime from "mime";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { resolve } from "pathe";
 
 const EncodingMap = { gzip: ".gz", br: ".br", zstd: ".zst" } as const;

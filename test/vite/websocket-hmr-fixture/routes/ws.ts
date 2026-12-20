@@ -1,4 +1,4 @@
-import { defineWebSocketHandler } from "fastnode";
+import { defineWebSocketHandler } from "@khulnasoft/fastnode";
 
 // Accepts the offered subprotocol, like a route proxying the HMR socket of an upstream Vite.
 export default defineWebSocketHandler({

@@ -1,6 +1,6 @@
 import type { EnvironmentContext, RsbuildPluginAPI } from "@rsbuild/core";
 import type { Stats } from "@rspack/core";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { FastNodeRsbuildContext } from "./_context.ts";
 import { rm } from "node:fs/promises";
 import { relative, resolve } from "pathe";

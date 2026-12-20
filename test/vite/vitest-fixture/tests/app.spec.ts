@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
-import { serverFetch } from "fastnode/app";
-import { useRuntimeConfig } from "fastnode/runtime-config";
-import { useKV } from "fastnode/kv";
+import { serverFetch } from "@khulnasoft/fastnode/app";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 test("runtime config", () => {
   expect(useRuntimeConfig().greeting).toBe("hello");

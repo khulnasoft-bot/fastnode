@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { FastNode, FastNodeOptions } from "fastnode/types";
+import type { FastNode, FastNodeOptions } from "@khulnasoft/fastnode/types";
 
 import {
   getVercelBuildOutputSchedules,

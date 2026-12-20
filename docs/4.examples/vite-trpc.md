@@ -111,9 +111,9 @@ icon: i-simple-icons-trpc
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@trpc/client": "^11.36.9",
     "@trpc/server": "^11.36.9",
-    "fastnode": "latest",
     "vite": "latest",
     "zod": "^4.6.7"
   }
@@ -122,14 +122,14 @@ icon: i-simple-icons-trpc
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {}
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [
@@ -194,7 +194,7 @@ Add the FastNode plugin and configure the `/trpc/**` route to point to your tRPC
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [

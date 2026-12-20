@@ -87,7 +87,7 @@ export interface CloudflareOptions {
   };
 }
 
-declare module "fastnode/types" {
+declare module "@khulnasoft/fastnode/types" {
   export interface FastNodeRuntimeHooks {
     // https://developers.cloudflare.com/workers/runtime-apis/handlers/scheduled/
     "cloudflare:scheduled": (_: {

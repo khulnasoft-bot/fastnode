@@ -1,4 +1,4 @@
-import { definePlugin } from "fastnode";
+import { definePlugin } from "@khulnasoft/fastnode";
 
 export default definePlugin((fastNodeApp) => {
   fastNodeApp.hooks.hook("response", (res) => {

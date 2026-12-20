@@ -1,6 +1,6 @@
 import { join } from "pathe";
 import { runtimeDir } from "#fastnode/meta";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 
 export async function resolveTracingChannelOptions(options: FastNodeOptions) {
   if (!options.tracingChannel) return;

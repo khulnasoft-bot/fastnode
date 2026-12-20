@@ -9,7 +9,7 @@
     "preview": "node .output/server/index.mjs"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }

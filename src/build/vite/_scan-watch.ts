@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { DevEnvironment, ViteDevServer } from "vite";
 import { basename, dirname, join, normalize } from "pathe";
 import { scanHandlers } from "../../scanner/handlers.ts";

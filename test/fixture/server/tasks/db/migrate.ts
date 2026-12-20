@@ -1,4 +1,4 @@
-import { defineTask } from "fastnode/task";
+import { defineTask } from "@khulnasoft/fastnode/task";
 
 export default defineTask({
   meta: {

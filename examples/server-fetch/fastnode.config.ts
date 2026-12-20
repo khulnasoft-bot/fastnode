@@ -1,4 +1,4 @@
-import { defineConfig, serverFetch } from "fastnode";
+import { defineConfig, serverFetch } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",

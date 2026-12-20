@@ -3,7 +3,7 @@ import cluster from "node:cluster";
 import { NodeRequest, serve } from "srvx/node";
 import wsAdapter from "crossws/adapters/node";
 
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 import { startScheduleRunner } from "#fastnode/runtime/task";
 import { trapUnhandledErrors } from "#fastnode/runtime/error/hooks";
 import { resolveWebsocketHooks } from "#fastnode/runtime/app";

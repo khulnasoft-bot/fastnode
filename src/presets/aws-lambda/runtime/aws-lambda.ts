@@ -1,6 +1,6 @@
 import "#fastnode/virtual/polyfills";
 import { handleLambdaEvent } from "srvx/aws-lambda";
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 
 import type { AwsLambdaEvent } from "srvx/aws-lambda";
 import type { Context } from "aws-lambda";

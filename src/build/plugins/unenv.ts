@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import type { BuildEnv } from "../env.ts";
 import { deps } from "../../utils/_deps.ts";

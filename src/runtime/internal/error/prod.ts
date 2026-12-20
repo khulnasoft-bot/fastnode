@@ -1,7 +1,7 @@
 import { HTTPError, type H3Event, type HTTPEvent } from "h3";
 import { createErrorHeaders, type InternalHandlerResponse } from "./utils.ts";
 import { FastResponse } from "srvx";
-import type { FastNodeErrorHandler } from "fastnode/types";
+import type { FastNodeErrorHandler } from "@khulnasoft/fastnode/types";
 
 const errorHandler: FastNodeErrorHandler = (error, event) => {
   const res = defaultHandler(error, event);

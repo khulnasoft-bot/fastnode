@@ -9,7 +9,7 @@ import { mergeConfig } from "../../config/_merge.ts";
 import { FastNodeDefaults } from "../../config/defaults.ts";
 import { prettyPath } from "../../utils/fs.ts";
 import { FastNodeDevApp } from "../../dev/app.ts";
-import type { FastNodeConfig } from "fastnode/types";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { viteServiceLoader } from "./services.ts";
 import { checkServerEntry, findSSREntry } from "../services.ts";
 import { resolveServiceEntry, resolveServices } from "../../config/resolvers/services.ts";
@@ -146,7 +146,7 @@ async function setupFastNodeContext(
 
   // Page template context (the page HTML and the SSR outlet are set by dev and build)
   ctx.fastnode._pageTemplate = {
-    context: [{ from: "fastnode/vite/runtime", name: "fetchViteEnv" }],
+    context: [{ from: "@khulnasoft/fastnode/vite/runtime", name: "fetchViteEnv" }],
   };
 
   // Services (from config, modules and registered server environments) are built by Vite.

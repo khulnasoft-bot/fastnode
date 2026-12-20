@@ -1,5 +1,5 @@
 import { defineFastNodePreset } from "../_utils/preset.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { setupAzureFunctions, writeFunctionFiles } from "./_functions.ts";
 import { writeSWARoutes } from "./utils.ts";
 

@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import type * as ESTree from "oxbox";
 import { readFileSync, statSync } from "node:fs";

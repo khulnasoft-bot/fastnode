@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 import { initFastNodeRouting } from "../../../src/routing/fastnode.ts";
 import routing from "../../../src/build/virtual/routing.ts";

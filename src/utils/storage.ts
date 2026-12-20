@@ -1,4 +1,4 @@
-import type { FastNodeDepsOptions, FastNodeOptions } from "fastnode/types";
+import type { FastNodeDepsOptions, FastNodeOptions } from "@khulnasoft/fastnode/types";
 import type { BuiltinDriverName } from "unstorage";
 import { importDep } from "./dep.ts";
 import type { LibDep } from "./dep.ts";

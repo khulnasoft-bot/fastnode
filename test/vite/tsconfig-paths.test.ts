@@ -2,8 +2,8 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { rm, mkdir, readFile } from "node:fs/promises";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { createFastNode, createDevServer, build, prepare } from "fastnode/builder";
-import type { FastNode } from "fastnode/types";
+import { createFastNode, createDevServer, build, prepare } from "@khulnasoft/fastnode/builder";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Server } from "srvx";
 import type { ViteDevServer } from "vite";
 

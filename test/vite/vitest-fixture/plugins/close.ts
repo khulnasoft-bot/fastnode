@@ -1,5 +1,5 @@
 import { appendFileSync } from "node:fs";
-import { definePlugin, serverFetch } from "fastnode";
+import { definePlugin, serverFetch } from "@khulnasoft/fastnode";
 
 export default definePlugin((fastNodeApp) => {
   fastNodeApp.hooks.hook("close", async () => {

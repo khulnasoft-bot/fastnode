@@ -1,4 +1,4 @@
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 import { fileURLToPath } from "node:url";
 
 const runtimeDir = fileURLToPath(new URL("./pkg/runtime", import.meta.url));

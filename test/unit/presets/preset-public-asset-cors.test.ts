@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { FastNode, FastNodeConfig, PublicAssetDir } from "fastnode/types";
+import type { FastNode, FastNodeConfig, PublicAssetDir } from "@khulnasoft/fastnode/types";
 import { normalizeRouteRules } from "../../../src/config/resolvers/route-rules.ts";
 import { getPublicAssetCorsHeaders } from "../../../src/presets/_utils/cors.ts";
 
@@ -73,7 +73,9 @@ describe("getPublicAssetCorsHeaders", () => {
   });
 
   it("skips origin allowlists with a warning", () => {
-    const fastnode = createFastNode({ "/**": { cors: { origin: ["https://fastnode.build"] } } });
+    const fastnode = createFastNode({
+      "/**": { cors: { origin: ["https://fastnode.khulnasoft.com"] } },
+    });
     expect(getPublicAssetCorsHeaders(fastnode)).toEqual([]);
     expect(fastnode.logger.warn).toHaveBeenCalledWith(expect.stringMatching(/`\/build`.*origins/));
   });
@@ -81,7 +83,7 @@ describe("getPublicAssetCorsHeaders", () => {
   it("skips dirs where a rule sets another `cors` for some files only", () => {
     const cases: FastNodeConfig["routeRules"][] = [
       { "/build/private/**": { cors: false } },
-      { "/build/*.js": { cors: { origin: ["https://fastnode.build"] } } },
+      { "/build/*.js": { cors: { origin: ["https://fastnode.khulnasoft.com"] } } },
       { "GET /build/**": { cors: false } },
     ];
     for (const rules of cases) {
@@ -100,7 +102,7 @@ describe("getPublicAssetCorsHeaders", () => {
     for (const key of ["/build/fonts/**", "GET /build/**"]) {
       const fastnode = createFastNode({
         "/**": { cors: true },
-        [key]: { headers: { "access-control-allow-origin": "https://fastnode.build" } },
+        [key]: { headers: { "access-control-allow-origin": "https://fastnode.khulnasoft.com" } },
       });
       expect(getPublicAssetCorsHeaders(fastnode)).toEqual([]);
       expect(fastnode.logger.warn).toHaveBeenCalledWith(expect.stringContaining(`\`${key}\``));
@@ -117,7 +119,9 @@ describe("getPublicAssetCorsHeaders", () => {
       getPublicAssetCorsHeaders(
         createFastNode({
           "/**": { cors: true },
-          "/build/**": { headers: { "Access-Control-Allow-Origin": "https://fastnode.build" } },
+          "/build/**": {
+            headers: { "Access-Control-Allow-Origin": "https://fastnode.khulnasoft.com" },
+          },
         })
       )
     ).toEqual([{ base: "/build", headers: { "access-control-expose-headers": "*" } }]);
@@ -126,15 +130,15 @@ describe("getPublicAssetCorsHeaders", () => {
   it("leaves headers set in the user's `_headers` file to it", () => {
     const fastnode = createFastNode({ "/**": { cors: true } });
     const corsFor = (headersFile: string) => getPublicAssetCorsHeaders(fastnode, { headersFile });
-    expect(corsFor("/build/*\n  Access-Control-Allow-Origin: https://fastnode.build\n")).toEqual([
-      { base: "/build", headers: { "access-control-expose-headers": "*" } },
-    ]);
+    expect(
+      corsFor("/build/*\n  Access-Control-Allow-Origin: https://fastnode.khulnasoft.com\n")
+    ).toEqual([{ base: "/build", headers: { "access-control-expose-headers": "*" } }]);
     expect(corsFor("/*\n  ! Access-Control-Expose-Headers\n")).toEqual([
       { base: "/build", headers: { "access-control-allow-origin": "*" } },
     ]);
     expect(
       corsFor(
-        "/api/*\n  access-control-allow-origin: https://fastnode.build\n  # access-control-expose-headers: x\n"
+        "/api/*\n  access-control-allow-origin: https://fastnode.khulnasoft.com\n  # access-control-expose-headers: x\n"
       )
     ).toEqual([{ base: "/build", headers: CORS }]);
   });

@@ -1,5 +1,5 @@
 import { existsSync, promises as fsp } from "node:fs";
-import type { FastNode, PublicAssetDir } from "fastnode/types";
+import type { FastNode, PublicAssetDir } from "@khulnasoft/fastnode/types";
 import { dirname, join } from "pathe";
 import { joinURL, withoutTrailingSlash } from "ufo";
 import { escapeRegExp } from "../../utils/regex.ts";

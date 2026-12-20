@@ -3,7 +3,7 @@ import { readdir, rm } from "node:fs/promises";
 import { join } from "pathe";
 import type { ViteDevServer } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { build, createFastNode, prepare } from "fastnode/builder";
+import { build, createFastNode, prepare } from "@khulnasoft/fastnode/builder";
 
 const { createServer } = (await import(
   process.env.FASTNODE_VITE_PKG || "vite"

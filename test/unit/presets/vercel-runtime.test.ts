@@ -1,7 +1,7 @@
 import { mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { isBun } from "std-env";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFastNode } from "../../../src/builder.ts";

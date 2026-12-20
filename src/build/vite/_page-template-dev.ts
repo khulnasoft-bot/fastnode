@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { ViteDevServer } from "vite";
 import type { FastNodePluginContext } from "./types.ts";
 import type { FetchableDevEnvironment } from "./dev.ts";

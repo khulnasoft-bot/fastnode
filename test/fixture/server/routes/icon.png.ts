@@ -1,4 +1,4 @@
-import { defineHandler } from "fastnode/h3";
+import { defineHandler } from "@khulnasoft/fastnode/h3";
 
 export default defineHandler((event) => {
   event.res.headers.set("Content-Type", "image/png");

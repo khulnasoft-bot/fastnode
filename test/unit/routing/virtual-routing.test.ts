@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { H3, toEventHandler } from "h3";
 import { toFetchHandler } from "srvx/node";
 import type { NodeHttp1Handler } from "srvx";
-import type { FastNode, FastNodeEventHandler } from "fastnode/types";
+import type { FastNode, FastNodeEventHandler } from "@khulnasoft/fastnode/types";
 
 import routing from "../../../src/build/virtual/routing.ts";
 

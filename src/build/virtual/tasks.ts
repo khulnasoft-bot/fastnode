@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { normalize } from "pathe";
 
 export default function tasks(fastnode: FastNode) {

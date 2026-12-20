@@ -1,9 +1,9 @@
 **FastNode** extends your Vite app with a **production-ready server**, designed to run **anywhere**.
 Add server routes, deploy across multiple platforms, and enjoy a **zero-config** experience.
 
-- 📖 **Documentation:** [fastnode.build](https://fastnode.build)
+- 📖 **Documentation:** [fastnode.khulnasoft.com](https://fastnode.khulnasoft.com)
 - 🐙 **GitHub:** [khulnasoft-bot/fastnode](https://github.com/khulnasoft-bot/fastnode)
-- 💬 **Community:** [Discord](https://discord.fastnode.build)
+- 💬 **Community:** [Discord](https://discord.fastnode.khulnasoft.com)
 
 ## Features
 
@@ -18,18 +18,18 @@ Add server routes, deploy across multiple platforms, and enjoy a **zero-config**
 ### Create a new project
 
 ```sh
-npx fastnode@latest create
+npx @khulnasoft/fastnode@latest create
 ```
 
 ### Add to an existing Vite project
 
 ```sh
-npm install fastnode vite
+npm install @khulnasoft/fastnode vite
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [fastnode()],
@@ -39,34 +39,34 @@ export default defineConfig({
 Then add a server route — for example `server/api/hello.ts`:
 
 ```ts
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => ({ hello: "world" }));
 ```
 
 ```sh
-npx fastnode dev
+npx @khulnasoft/fastnode dev
 ```
 
-Your route is now live at `/api/hello`. See the [Quick Start guide](https://fastnode.build/docs/quick-start) for the full walkthrough.
+Your route is now live at `/api/hello`. See the [Quick Start guide](https://fastnode.khulnasoft.com/docs/quick-start) for the full walkthrough.
 
 ## Deploy
 
 Build for any supported platform with a single command:
 
 ```sh
-npx fastnode build --preset cloudflare_module
-npx fastnode deploy
+npx @khulnasoft/fastnode build --preset cloudflare_module
+npx @khulnasoft/fastnode deploy
 ```
 
-Supported targets include Node.js, Bun, Deno, Cloudflare Workers, Vercel, Netlify, AWS Lambda, Azure Functions, Firebase, Fly.io–style containers (Render, Koyeb, Railway-style hosts), static hosts, and more — see [Deploy](https://fastnode.build/deploy) for the full list.
+Supported targets include Node.js, Bun, Deno, Cloudflare Workers, Vercel, Netlify, AWS Lambda, Azure Functions, Firebase, Fly.io–style containers (Render, Koyeb, Railway-style hosts), static hosts, and more — see [Deploy](https://fastnode.khulnasoft.com/deploy) for the full list.
 
 ## Documentation
 
-- [Documentation](https://fastnode.build/docs) — guides, API reference, and configuration
-- [Deploy](https://fastnode.build/deploy) — platform guides and presets
-- [Config](https://fastnode.build/config) — every `fastnode.config` option
-- [Blog](https://fastnode.build/blog) — releases and deep dives
+- [Documentation](https://fastnode.khulnasoft.com/docs) — guides, API reference, and configuration
+- [Deploy](https://fastnode.khulnasoft.com/deploy) — platform guides and presets
+- [Config](https://fastnode.khulnasoft.com/config) — every `fastnode.config` option
+- [Blog](https://fastnode.khulnasoft.com/blog) — releases and deep dives
 
 ## Contributing
 

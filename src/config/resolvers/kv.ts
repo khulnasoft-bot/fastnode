@@ -1,5 +1,5 @@
 import consola from "consola";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { ensureLibDeps } from "../../utils/dep.ts";
 import { resolveKVDrivers } from "../../utils/storage.ts";
 

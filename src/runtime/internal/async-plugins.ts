@@ -1,4 +1,4 @@
-import type { FastNodeApp, FastNodeAppPlugin } from "fastnode/types";
+import type { FastNodeApp, FastNodeAppPlugin } from "@khulnasoft/fastnode/types";
 import type { H3Core } from "h3";
 
 /**

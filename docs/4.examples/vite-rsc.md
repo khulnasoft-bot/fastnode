@@ -29,11 +29,11 @@ icon: i-logos-react
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitejs/plugin-rsc": "^0.5.41",
-    "fastnode": "latest",
     "rsc-html-stream": "^0.0.8",
     "vite": "latest"
   }
@@ -42,7 +42,7 @@ icon: i-logos-react
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": ["vite/client", "@vitejs/plugin-rsc/types"],
@@ -53,7 +53,7 @@ icon: i-logos-react
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 import rsc from "@vitejs/plugin-rsc";
 import react from "@vitejs/plugin-react";
@@ -260,7 +260,7 @@ function App(props: { url: URL }) {
           <img src={reactLogo} className="logo react" alt="React logo" />
         </a>
 
-        <a href="https://fastnode.build" target="_blank">
+        <a href="https://fastnode.khulnasoft.com" target="_blank">
           <img src={fastNodeLogo} className="logo" alt="FastNode logo" />
         </a>
       </div>
@@ -991,7 +991,7 @@ function App(props: { url: URL }) {
           <img src={reactLogo} className="logo react" alt="React logo" />
         </a>
 
-        <a href="https://fastnode.build" target="_blank">
+        <a href="https://fastnode.khulnasoft.com" target="_blank">
           <img src={fastNodeLogo} className="logo" alt="FastNode logo" />
         </a>
       </div>

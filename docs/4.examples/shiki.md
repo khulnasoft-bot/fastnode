@@ -13,7 +13,7 @@ icon: i-lucide-highlighter
 ::code-tree{defaultValue="api/highlight.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",
@@ -53,7 +53,7 @@ export default defineConfig({
     "build": "vite build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "shiki": "latest",
     "vite": "latest"
   }
@@ -102,13 +102,13 @@ pre {
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [fastnode()],

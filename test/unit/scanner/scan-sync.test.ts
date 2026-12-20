@@ -4,7 +4,7 @@ import { dirname, join } from "pathe";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scanHandlers } from "../../../src/scanner/handlers.ts";
 import { scanAndSyncOptions } from "../../../src/scanner/sync.ts";
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 
 let dir: string;
 

@@ -21,9 +21,9 @@ icon: i-logos-preact
     "dev": "vite dev"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@preact/preset-vite": "^2.10.6",
     "@tailwindcss/vite": "^4.3.5",
-    "fastnode": "latest",
     "preact": "^11.3.0",
     "preact-render-to-string": "^6.8.4",
     "tailwindcss": "^4.3.5",
@@ -34,7 +34,7 @@ icon: i-logos-preact
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
@@ -44,7 +44,7 @@ icon: i-logos-preact
 
 ```js [vite.config.mjs]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import preact from "@preact/preset-vite";
 
 export default defineConfig({
@@ -156,7 +156,7 @@ Add the FastNode and Preact plugins to your Vite config. Define the `client` env
 
 ```js [vite.config.mjs]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import preact from "@preact/preset-vite";
 
 export default defineConfig({

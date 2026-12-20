@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { readFile } from "node:fs/promises";
 import {
   compileTemplate,
@@ -46,7 +46,7 @@ export const rendererTemplate = () => new HTTPResponse("<!-- renderer.template i
 `;
   }
 
-  // Services are fetchable when built by the builder integration (e.g. `fastnode/vite`)
+  // Services are fetchable when built by the builder integration (e.g. `@khulnasoft/fastnode/vite`)
   const hasServices = !!fastnode._serviceLoader;
   if (
     hasServices &&
@@ -77,13 +77,13 @@ export const rendererTemplate = () => new HTTPResponse(${JSON.stringify(html)}, 
   }
   const template = compileTemplateToString(html, { contextKeys });
   const contextImports = [
-    ...(hasServices ? [{ from: "fastnode/services", name: "fetchService" }] : []),
+    ...(hasServices ? [{ from: "@khulnasoft/fastnode/services", name: "fetchService" }] : []),
     ...(fastnode._pageTemplate?.context || []),
   ];
   return /* js */ `
 import { HTTPError } from "h3";
 import { renderToResponse } from "#fastnode/runtime/rendu";
-import { fetch as _fetch, serverFetch as _serverFetch } from "fastnode/app";
+import { fetch as _fetch, serverFetch as _serverFetch } from "@khulnasoft/fastnode/app";
 import { extendFetchContext } from "#fastnode/runtime/sub-request";
 ${contextImports.map((i) => `import { ${i.name} } from ${JSON.stringify(i.from)};`).join("\n")}
 const fetch = (resource, init, context) => _fetch(resource, init, extendFetchContext(context, { rendererTemplate: true }));

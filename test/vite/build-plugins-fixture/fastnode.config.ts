@@ -1,5 +1,5 @@
-import { defineConfig } from "fastnode";
-import type { FastNodeBuildPlugin } from "fastnode/types";
+import { defineConfig } from "@khulnasoft/fastnode";
+import type { FastNodeBuildPlugin } from "@khulnasoft/fastnode/types";
 
 export default defineConfig({
   preset: "standard",

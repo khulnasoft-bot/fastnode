@@ -1,5 +1,5 @@
 import { glob } from "tinyglobby";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { join, relative } from "pathe";
 import { parseScanPath } from "../utils/scan-suffix.ts";
 import type { ParsedScanPath, ScanSuffixOptions } from "../utils/scan-suffix.ts";

@@ -5,7 +5,7 @@
     "build": "vite build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "shiki": "latest",
     "vite": "latest"
   }

@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeModule, FastNodeModuleInput } from "fastnode/types";
+import type { FastNode, FastNodeModule, FastNodeModuleInput } from "@khulnasoft/fastnode/types";
 import { resolveModuleURL } from "exsolve";
 
 // Modules already installed for a FastNode instance, keyed by resolved URL (string inputs)

@@ -1,4 +1,4 @@
-import type { FastNode, PublicAsset } from "fastnode/types";
+import type { FastNode, PublicAsset } from "@khulnasoft/fastnode/types";
 import publicAssets from "../../src/build/virtual/public-assets.ts";
 
 export type PublicAssetsLookup = {

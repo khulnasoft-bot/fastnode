@@ -4,7 +4,7 @@ import { services } from "#fastnode/virtual/services";
 /**
  * Fetch a request from a service of the app (e.g. `ssr`).
  *
- * @see https://fastnode.build/config/build#services
+ * @see https://fastnode.khulnasoft.com/config/build#services
  */
 export function fetchService(
   name: string,

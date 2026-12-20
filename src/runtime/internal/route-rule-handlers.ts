@@ -14,9 +14,9 @@ import { cacheStorage, defaultOnError } from "./cache.ts";
 export const cache: RuleHandler<"cache"> = /* @__PURE__ */ createOcacheRuleHandler({
   storage: cacheStorage,
   defaults: {
-    // Preserve FastNode's cache storage key convention (`fastnode/route-rules`) so
+    // Preserve FastNode's cache storage key convention (`@khulnasoft/fastnode/route-rules`) so
     // existing cache entries stay valid.
-    group: "fastnode/route-rules",
+    group: "@khulnasoft/fastnode/route-rules",
     onError: defaultOnError,
     createResponse: (body, init) => new FastResponse(body as BodyInit, init),
     ...cacheHandlerDefaults,

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { resolveKVOptions } from "../../../src/config/resolvers/kv.ts";
 import { resolveKVMounts } from "../../../src/utils/storage.ts";
 

@@ -3,7 +3,7 @@ Virtual routes let you define handlers as strings in your config instead of crea
 ## Configuration
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   routes: {

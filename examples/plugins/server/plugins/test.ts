@@ -1,5 +1,5 @@
-import { definePlugin } from "fastnode";
-import { useFastNodeHooks } from "fastnode/app";
+import { definePlugin } from "@khulnasoft/fastnode";
+import { useFastNodeHooks } from "@khulnasoft/fastnode/app";
 
 export default definePlugin(() => {
   const hooks = useFastNodeHooks();

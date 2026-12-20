@@ -1,4 +1,4 @@
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 import { dirname, resolve } from "node:path";
 import { existsSync } from "node:fs";
@@ -174,9 +174,9 @@ export default defineConfig({
     "/rules/swr/**": { swr: true },
     "/rules/swr-ttl/**": { swr: 60 },
     "/rules/redirect/obj": {
-      redirect: { to: "https://fastnode.build/", status: 308 },
+      redirect: { to: "https://fastnode.khulnasoft.com/", status: 308 },
     },
-    "/rules/redirect/wildcard/**": { redirect: "https://fastnode.build/**" },
+    "/rules/redirect/wildcard/**": { redirect: "https://fastnode.khulnasoft.com/**" },
     "/rules/redirect/wildcard-query/**": {
       redirect: { to: "/target?param=**", status: 301 },
     },

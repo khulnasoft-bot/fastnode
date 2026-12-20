@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { createFastNode } from "../../../src/builder.ts";
 import { resolveBuildEnv } from "../../../src/build/env.ts";
 

@@ -1,7 +1,7 @@
 import { existsSync, promises as fsp } from "node:fs";
 import { glob } from "tinyglobby";
 import { isDirectory, prettyPath } from "../utils/fs.ts";
-import type { FastNode, FastNodeOptions } from "fastnode/types";
+import type { FastNode, FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { join, relative, resolve } from "pathe";
 import { withoutTrailingSlash } from "ufo";
 import { compressPublicAssets } from "../utils/compress.ts";

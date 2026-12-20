@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { isTest } from "std-env";
 import { fastnode as fastNodePlugin } from "../../vite.ts";
 import { importVite, viteImportOptions } from "./_import.ts";

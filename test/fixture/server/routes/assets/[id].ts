@@ -1,5 +1,5 @@
-import { defineHandler, HTTPError } from "fastnode/h3";
-import { useKV } from "fastnode/kv";
+import { defineHandler, HTTPError } from "@khulnasoft/fastnode/h3";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 export default defineHandler(async (event) => {
   const serverAssets = useKV("assets/server");

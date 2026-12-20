@@ -13,7 +13,7 @@ import type {
 } from "env-runner";
 import type { RunnerName } from "env-runner";
 import { RunnerManager, loadRunner } from "env-runner";
-import type { FastNode, WorkerAddress } from "fastnode/types";
+import type { FastNode, WorkerAddress } from "@khulnasoft/fastnode/types";
 
 import { HTTPError } from "h3";
 

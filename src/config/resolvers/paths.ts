@@ -1,6 +1,6 @@
 import { prettyPath, resolveFastNodePath } from "../../utils/fs.ts";
 import { runtimeDir } from "#fastnode/meta";
-import type { FastNodeOptions, FastNodeConfig } from "fastnode/types";
+import type { FastNodeOptions, FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { join, resolve } from "pathe";
 import { findWorkspaceDir } from "pkg-types";
 import { FastNodeDefaults } from "../defaults.ts";

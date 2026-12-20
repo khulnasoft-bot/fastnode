@@ -1,8 +1,14 @@
 import { mkdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "pathe";
-import { build, copyPublicAssets, createFastNode, prepare, prerender } from "fastnode/builder";
-import type { LoadConfigOptions, FastNodeConfig } from "fastnode/types";
+import {
+  build,
+  copyPublicAssets,
+  createFastNode,
+  prepare,
+  prerender,
+} from "@khulnasoft/fastnode/builder";
+import type { LoadConfigOptions, FastNodeConfig } from "@khulnasoft/fastnode/types";
 
 const tmpDir = fileURLToPath(new URL("./.tmp", import.meta.url));
 

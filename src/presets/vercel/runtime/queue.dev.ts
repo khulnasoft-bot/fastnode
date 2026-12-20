@@ -1,10 +1,10 @@
 import * as queueSdk from "@vercel/queue";
 import { send } from "@vercel/queue";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 import { registerVercelQueueConsumer } from "env-runner/runners/vercel/queue-dev";
 
 import type { MessageMetadata } from "@vercel/queue";
-import type { FastNodeAppPlugin } from "fastnode/types";
+import type { FastNodeAppPlugin } from "@khulnasoft/fastnode/types";
 
 interface DevTrigger {
   topic: string;

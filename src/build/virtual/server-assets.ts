@@ -1,7 +1,7 @@
 import { promises as fsp } from "node:fs";
 import { glob } from "tinyglobby";
 import mime from "mime";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { resolve } from "pathe";
 import { getFileEtag } from "../../utils/etag.ts";
 

@@ -1,5 +1,5 @@
-import { html } from "fastnode/h3";
-import { serverFetch } from "fastnode";
+import { html } from "@khulnasoft/fastnode/h3";
+import { serverFetch } from "@khulnasoft/fastnode";
 import { state } from "../shared.ts";
 import { ssrEvals } from "./ssr-state.ts";
 

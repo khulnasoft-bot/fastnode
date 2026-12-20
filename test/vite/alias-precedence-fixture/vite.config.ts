@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import { fileURLToPath } from "node:url";
 
 const runtimeDir = fileURLToPath(new URL("./pkg/runtime", import.meta.url));

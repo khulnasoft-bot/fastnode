@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Configuration, Stats } from "@rspack/core";
 import { formatCompatibilityDate } from "compatx";
 
@@ -90,11 +90,12 @@ export async function afterServerBuild(
   const rewriteRelativePaths = (input: string) => {
     return input.replace(/([\s:])\.\/(\S*)/g, `$1${rOutput}/$2`);
   };
-  const previewCommand = fastnode.options.framework.previewCommand || "npx fastnode preview";
+  const previewCommand =
+    fastnode.options.framework.previewCommand || "npx @khulnasoft/fastnode preview";
   fastnode.logger.success(`You can preview this build using \`${previewCommand}\``);
   if (fastnode.options.commands.deploy) {
     const deployCommand =
-      fastnode.options.framework.deployCommand || "npx fastnode deploy --prebuilt";
+      fastnode.options.framework.deployCommand || "npx @khulnasoft/fastnode deploy --prebuilt";
     fastnode.logger.success(
       rewriteRelativePaths(`You can deploy this build using \`${deployCommand}\``)
     );

@@ -21,7 +21,7 @@ const NAME = "fastnode:assets-import";
 const ASSETS_QUERY_RE = /\?(?:.*&)?assets(?:[=&]|$)/;
 
 /**
- * `?assets` imports of the server environments (`fastnode` and services): the default export is the
+ * `?assets` imports of the server environments (`@khulnasoft/fastnode` and services): the default export is the
  * scripts and styles of a module in a client environment (`?assets=<env>`, `client` is the
  * environment owning pages, which `?assets` also targets). Imports are replaced by a module reading
  * the assets collected from the client build ({@link ASSETS_ID}), so that server environments do not

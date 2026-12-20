@@ -1,5 +1,5 @@
 import type { Configuration } from "@rspack/core";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { importDep } from "../../utils/dep.ts";
 import { getRspackConfig } from "./config.ts";
 import { watchDev } from "./dev.ts";

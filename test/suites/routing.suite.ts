@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isWindows } from "std-env";
 import { relative } from "pathe";
-import { build } from "fastnode/builder";
+import { build } from "@khulnasoft/fastnode/builder";
 import type { CallHandler, Context } from "../tests.ts";
 
 export function routingSuite(ctx: Context, callHandler: CallHandler) {
@@ -65,13 +65,13 @@ export function routingSuite(ctx: Context, callHandler: CallHandler) {
 
     const obj = await callHandler({ url: "/rules/redirect/obj" });
     expect(obj.status).toBe(308);
-    expect(obj.headers.location).toBe("https://fastnode.build/");
+    expect(obj.headers.location).toBe("https://fastnode.khulnasoft.com/");
 
     const wildcard = await callHandler({
       url: "/rules/redirect/wildcard/nuxt",
     });
     expect(wildcard.status).toBe(307);
-    expect(wildcard.headers.location).toBe("https://fastnode.build/nuxt");
+    expect(wildcard.headers.location).toBe("https://fastnode.khulnasoft.com/nuxt");
 
     // Regression test for GHSA-9phm-9p8f-hw5m: a leading `//` after the
     // wildcard prefix must not be forwarded as a protocol-relative URL.

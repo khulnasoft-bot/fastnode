@@ -1,6 +1,6 @@
 import { appendFileSync } from "node:fs";
 import { test } from "vitest";
-import { serverFetch } from "fastnode";
+import { serverFetch } from "@khulnasoft/fastnode";
 
 // Logs its runs, for the filename filter case in `vitest-watch.test.ts`
 test("filtered", async () => {

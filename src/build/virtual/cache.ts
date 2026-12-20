@@ -1,4 +1,8 @@
-import type { FastNode, FastNodeCacheConfig, FastNodeCacheDefaults } from "fastnode/types";
+import type {
+  FastNode,
+  FastNodeCacheConfig,
+  FastNodeCacheDefaults,
+} from "@khulnasoft/fastnode/types";
 
 const functionDefaultKeys = ["maxAge", "swr", "staleMaxAge", "maxResolveTime", "base"] as const;
 

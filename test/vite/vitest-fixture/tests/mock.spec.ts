@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { serverFetch } from "fastnode";
+import { serverFetch } from "@khulnasoft/fastnode";
 
 vi.mock("../utils/value.ts", () => ({ value: "mocked" }));
 

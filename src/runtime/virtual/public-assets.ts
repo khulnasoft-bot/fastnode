@@ -1,5 +1,5 @@
 import "./_runtime_warn.ts";
-import type { PublicAsset } from "fastnode/types";
+import type { PublicAsset } from "@khulnasoft/fastnode/types";
 
 export const publicAssetBases: string[] = [];
 

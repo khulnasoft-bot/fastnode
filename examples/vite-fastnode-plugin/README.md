@@ -4,7 +4,7 @@ Instead of using a separate `fastnode.config.ts`, you can configure FastNode dir
 
 ```js [vite.config.mjs]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [

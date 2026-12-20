@@ -13,7 +13,7 @@ icon: i-lucide-brackets
 ::code-tree{defaultValue="server.tsx" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({});
 ```
@@ -26,7 +26,7 @@ export default defineConfig({});
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "mono-jsx": "latest",
     "rolldown": "latest"
   }
@@ -43,7 +43,7 @@ export default () => (
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "mono-jsx"
@@ -53,7 +53,7 @@ export default () => (
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```

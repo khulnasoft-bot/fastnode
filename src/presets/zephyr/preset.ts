@@ -1,5 +1,5 @@
 import { defineFastNodePreset } from "../_utils/preset.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { unenvCfExternals, unenvCfNodeCompat } from "../cloudflare/unenv/preset.ts";
 import { extendEnv } from "../../build/env.ts";
 import { resolve } from "pathe";

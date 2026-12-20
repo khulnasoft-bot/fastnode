@@ -108,16 +108,16 @@ forms resolve at runtime, but docs use the underscore form.
 FastNode v1 uses subpath exports — not deep runtime imports:
 
 ```ts
-import { defineConfig } from "fastnode"; // fastnode config (fastnode.config.ts)
-import { defineHandler } from "fastnode"; // event handlers
-import { definePlugin } from "fastnode"; // runtime plugin
-import { defineRouteMeta } from "fastnode"; // route meta macro
-import { readBody, getQuery } from "fastnode/h3"; // other h3 utilities
-import { defineCachedHandler, defineCachedFunction } from "fastnode/cache";
-import { useKV } from "fastnode/kv";
-import { useDatabase } from "fastnode/database";
-import { useRuntimeConfig } from "fastnode/runtime-config";
-import { defineTask, runTask } from "fastnode/task";
+import { defineConfig } from "@khulnasoft/fastnode"; // fastnode config (fastnode.config.ts)
+import { defineHandler } from "@khulnasoft/fastnode"; // event handlers
+import { definePlugin } from "@khulnasoft/fastnode"; // runtime plugin
+import { defineRouteMeta } from "@khulnasoft/fastnode"; // route meta macro
+import { readBody, getQuery } from "@khulnasoft/fastnode/h3"; // other h3 utilities
+import { defineCachedHandler, defineCachedFunction } from "@khulnasoft/fastnode/cache";
+import { useKV } from "@khulnasoft/fastnode/kv";
+import { useDatabase } from "@khulnasoft/fastnode/database";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
+import { defineTask, runTask } from "@khulnasoft/fastnode/task";
 ```
 
 ### H3 v2 API
@@ -132,9 +132,9 @@ import { defineTask, runTask } from "fastnode/task";
 ### Code examples
 
 - Auto imports are not available — always show explicit imports
-- Always use `defineHandler` from `"fastnode"` (not `eventHandler`)
-- Always use `defineConfig` from `"fastnode"` for fastnode config (not `defineNuxtConfig` or Vite's `defineConfig`)
-- Use `"fastnode/*"` imports, never `"fastnode/*"`
+- Always use `defineHandler` from `"@khulnasoft/fastnode"` (not `eventHandler`)
+- Always use `defineConfig` from `"@khulnasoft/fastnode"` for fastnode config (not `defineNuxtConfig` or Vite's `defineConfig`)
+- Use `"@khulnasoft/fastnode/*"` imports, never `"@khulnasoft/fastnode/*"`
 - Node.js >= 20 in all deployment examples
 - Preset env var is `FASTNODE_PRESET`; runtime config overrides use the `FASTNODE_` prefix
   (camelCase in config, UPPER_SNAKE_CASE in env)
@@ -142,8 +142,8 @@ import { defineTask, runTask } from "fastnode/task";
 ### Common mistakes
 
 - `send(event, value)`, `createError()`, `eventHandler()` — all removed in h3 v2
-- Importing `defineConfig`/`defineHandler` from subpaths — both come from the main `"fastnode"` entry
-- Duplicate imports (e.g. `defineHandler` from both `fastnode/h3` and `fastnode/cache`)
+- Importing `defineConfig`/`defineHandler` from subpaths — both come from the main `"@khulnasoft/fastnode"` entry
+- Duplicate imports (e.g. `defineHandler` from both `@khulnasoft/fastnode/h3` and `@khulnasoft/fastnode/cache`)
 - Hyphenated preset names, outdated Node.js versions, wrong env var names
 - Nuxt-era idioms in `.docs/`: `U*` components, `NuxtLink`, `ContentRenderer`, `queryCollection`,
   `~/` aliases, `definePageMeta` as a macro, `nuxt.config.ts` / `app.config.ts`

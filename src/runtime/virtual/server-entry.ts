@@ -1,5 +1,5 @@
 import "./_runtime_warn.ts";
-import type { FastNodeServerEntry } from "fastnode/types";
+import type { FastNodeServerEntry } from "@khulnasoft/fastnode/types";
 
 export const serverEntryOptions: Omit<FastNodeServerEntry, "fetch"> = {};
 

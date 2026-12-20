@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeOptions } from "fastnode/types";
+import type { FastNode, FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { presetsDir } from "#fastnode/meta";
 import { join } from "pathe";
 import { joinURL, withoutLeadingSlash } from "ufo";

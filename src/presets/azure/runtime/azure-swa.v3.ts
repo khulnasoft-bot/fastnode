@@ -1,5 +1,5 @@
 import "#fastnode/virtual/polyfills";
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 import { getAzureParsedCookiesFromHeaders, getRequestURL } from "./_utils.ts";
 
 import type { Cookie } from "@azure/functions";

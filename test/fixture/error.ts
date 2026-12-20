@@ -1,4 +1,4 @@
-import { defineErrorHandler } from "fastnode";
+import { defineErrorHandler } from "@khulnasoft/fastnode";
 
 export default defineErrorHandler(async (error, event, { defaultHandler }) => {
   if (event.req.url.includes("?json")) {

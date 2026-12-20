@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { join } from "pathe";
 import type { UserConfig } from "vite";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { afterEach, describe, expect, test } from "vitest";
 import { fastnode } from "../../src/vite.ts";
 import type { FastNodePluginConfig } from "../../src/vite.ts";
@@ -57,7 +57,7 @@ describe("vite: plugin options", () => {
     expect(config.environments.ssr.build.emitAssets).toBe(true);
   });
 
-  test("reads `vite` options from the `fastnode` key of the vite config", async () => {
+  test("reads `vite` options from the `@khulnasoft/fastnode` key of the vite config", async () => {
     const { config, fastnode } = await resolve(
       {},
       { fastnode: { vite: { services: { other: { entry: "./api-entry.ts" } } } } }

@@ -1,4 +1,4 @@
-import type { FastNode, RolldownConfig } from "fastnode/types";
+import type { FastNode, RolldownConfig } from "@khulnasoft/fastnode/types";
 import type { OutputOptions, RolldownOptions, RolldownPlugin } from "rolldown";
 import { baseBuildConfig } from "../config.ts";
 import { baseBuildPlugins, withBuildPlugins } from "../plugins.ts";

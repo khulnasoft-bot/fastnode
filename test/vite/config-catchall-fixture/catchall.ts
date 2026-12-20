@@ -1,4 +1,4 @@
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler((event) => {
   const { pathname } = event.url;

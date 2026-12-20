@@ -6,7 +6,7 @@ import { dirname, join, normalize } from "pathe";
 import { hasTTY, isAgent, isCI, isTest } from "std-env";
 import { depPackageName, resolveFromDepPath } from "./_dep-path.ts";
 import { getDepMeta } from "./_deps.ts";
-import type { FastNodeDepsOptions } from "fastnode/types";
+import type { FastNodeDepsOptions } from "@khulnasoft/fastnode/types";
 import type { DepId, DepModules } from "./_deps.ts";
 
 /**
@@ -300,7 +300,7 @@ function _checkVersion(opts: ResolvedDepOptions, entry: string): void {
   if (!pkg?.version || _isSupportedVersion(pkg.version, opts.version)) {
     return;
   }
-  // Not `opts.dir`: an explicit path (or the `vite` running `fastnode/vite`) can be outside of it
+  // Not `opts.dir`: an explicit path (or the `vite` running `@khulnasoft/fastnode/vite`) can be outside of it
   consola.warn(
     `\`${opts.id}@${pkg.version}\` is used from \`${pkg.dir}\` but ${opts.reason} requires \`${opts.version}\`. Please update it if you run into issues.`
   );

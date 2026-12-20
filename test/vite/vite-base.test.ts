@@ -1,6 +1,6 @@
 import { readdir, rm } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 import type { InlineConfig } from "vite";
 import { join } from "pathe";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";

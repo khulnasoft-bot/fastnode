@@ -111,9 +111,9 @@ Only if multiple genuinely different dev integrations appear, split into
 ```
 lib/
 ├── assets.types.d.mts      # ambient `*?assets` module declarations
-├── h3.d.mts / h3.mjs       # `fastnode/h3` subpath (re-export of h3 + types)
+├── h3.d.mts / h3.mjs       # `@khulnasoft/fastnode/h3` subpath (re-export of h3 + types)
 ├── rsbuild.types.{d.mts,mjs}
-├── tsconfig.json           # shared compilerOptions, exported as `fastnode/tsconfig`
+├── tsconfig.json           # shared compilerOptions, exported as `@khulnasoft/fastnode/tsconfig`
 ├── vite.types.{d.mts,mjs}
 ```
 
@@ -127,7 +127,7 @@ lib/
 | `package.json:52` | `"./tsconfig": "./lib/tsconfig.json"` | → `./package/tsconfig.json` |
 | `package.json:56` | `"./vite/types": "./lib/vite.types.mjs"` | → `./package/exports/vite.types.mjs` |
 | `tsconfig.json:2` | `"extends": "./lib/tsconfig.json"` | → `./package/tsconfig.json` |
-| `test/unit/build-env.test.ts:116` | expects alias `fastnode/h3` → `lib/h3.mjs` | → `package/exports/h3.mjs` |
+| `test/unit/build-env.test.ts:116` | expects alias `@khulnasoft/fastnode/h3` → `lib/h3.mjs` | → `package/exports/h3.mjs` |
 | `.agents/vite.md:252` | doc mentions `lib/assets.types.d.mts` | update path |
 | `automd.config.ts:195` | `./lib/meta.mjs` inside a **commented-out** code block | stale example; update or leave (comment only) |
 
@@ -138,10 +138,10 @@ chunk naming, unrelated — do not touch.
 ### How the alias resolves (why this is safe)
 
 `src/build/env.ts` `selfEnv()` (lines 133-142) builds bundler aliases for every
-`fastnode/*` subpath **from `package.json` `exports` at runtime** —
-`fastnode/h3` → `<pkgDir>/<export target>`. Updating the exports map automatically
-updates all aliases; no source changes needed. Same for `fastnode/vite/types`,
-`fastnode/rsbuild/types`, `fastnode/tsconfig`.
+`@khulnasoft/fastnode/*` subpath **from `package.json` `exports` at runtime** —
+`@khulnasoft/fastnode/h3` → `<pkgDir>/<export target>`. Updating the exports map automatically
+updates all aliases; no source changes needed. Same for `@khulnasoft/fastnode/vite/types`,
+`@khulnasoft/fastnode/rsbuild/types`, `@khulnasoft/fastnode/tsconfig`.
 
 ### Migration map
 
@@ -166,9 +166,9 @@ wrapper.
 
 - **`files` list**: `"package"` must replace `"lib"` or the files won't ship.
   Verify with `pnpm pack --dry-run`.
-- **Published consumers** importing `fastnode/h3` etc. are unaffected — subpath
+- **Published consumers** importing `@khulnasoft/fastnode/h3` etc. are unaffected — subpath
   names don't change, only internal targets.
-- **`fastnode/tsconfig` consumers** (`"extends": "fastnode/tsconfig"` in user
+- **`@khulnasoft/fastnode/tsconfig` consumers** (`"extends": "@khulnasoft/fastnode/tsconfig"` in user
   projects) unaffected — subpath unchanged.
 - Name collision: `package/` vs `package.json` — legal, but slightly unusual.
   Acceptable per decision; alternative would be `pkg/` or `support/` — not
@@ -199,8 +199,8 @@ cd playground && pnpm dev          # manual: /, /hello, /api/health, static asse
 ```
 
 Consumer subpath spot-check (from a temp dir or playground):
-`import "fastnode/h3"`, `fastnode/vite/types`, `fastnode/rsbuild/types`,
-`fastnode/tsconfig` resolve correctly.
+`import "@khulnasoft/fastnode/h3"`, `@khulnasoft/fastnode/vite/types`, `@khulnasoft/fastnode/rsbuild/types`,
+`@khulnasoft/fastnode/tsconfig` resolve correctly.
 
 ### Commit strategy
 

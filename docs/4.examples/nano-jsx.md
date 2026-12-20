@@ -13,7 +13,7 @@ icon: i-lucide-brackets
 ::code-tree{defaultValue="server.tsx" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({});
 ```
@@ -26,7 +26,7 @@ export default defineConfig({});
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "nano-jsx": "^0.2.1",
     "rolldown": "latest"
   }
@@ -34,7 +34,7 @@ export default defineConfig({});
 ```
 
 ```tsx [server.tsx]
-import { defineHandler, html } from "fastnode";
+import { defineHandler, html } from "@khulnasoft/fastnode";
 import { renderSSR } from "nano-jsx";
 
 export default defineHandler(() => {
@@ -44,7 +44,7 @@ export default defineHandler(() => {
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "nano-jsx/esm"
@@ -54,7 +54,7 @@ export default defineHandler(() => {
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
@@ -68,7 +68,7 @@ export default defineConfig({ plugins: [fastnode()] });
 ## Server Entry
 
 ```tsx [server.tsx]
-import { defineHandler, html } from "fastnode";
+import { defineHandler, html } from "@khulnasoft/fastnode";
 import { renderSSR } from "nano-jsx";
 
 export default defineHandler(() => {

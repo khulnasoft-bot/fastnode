@@ -120,7 +120,7 @@ describe("vite: dev error page recovery (base, middleware mode)", { concurrent: 
 
   test("waits on the reload route under the FastNode `baseURL`", async () => {
     process.chdir(rootDir);
-    const { fastnode } = await import("fastnode/vite");
+    const { fastnode } = await import("@khulnasoft/fastnode/vite");
     const server = await createServer({
       root: rootDir,
       logLevel: "warn",
@@ -144,7 +144,7 @@ describe("vite: dev error page recovery (base, middleware mode)", { concurrent: 
 
   test("gives a restarted server with inline plugins a new reload state", async () => {
     process.chdir(rootDir);
-    const { fastnode } = await import("fastnode/vite");
+    const { fastnode } = await import("@khulnasoft/fastnode/vite");
     const server = await createServer({
       root: rootDir,
       logLevel: "warn",

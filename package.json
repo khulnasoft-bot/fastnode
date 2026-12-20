@@ -1,6 +1,6 @@
 {
-  "name": "fastnode",
-  "version": "1.0.0",
+  "name": "@khulnasoft/fastnode",
+  "version": "1.0.1",
   "description": "Build and Deploy Universal JavaScript Servers",
   "keywords": [
     "api-routes",
@@ -13,7 +13,7 @@
     "vite-plugin",
     "web"
   ],
-  "homepage": "https://fastnode.build",
+  "homepage": "https://fastnode.khulnasoft.com",
   "license": "MIT",
   "repository": "khulnasoft-bot/fastnode",
   "bin": {
@@ -54,6 +54,9 @@
     "./vite": "./dist/vite.mjs",
     "./vite/runtime": "./dist/runtime/vite.mjs",
     "./vite/types": "./dist/exports/vite.types.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "pnpm gen-presets && obuild",

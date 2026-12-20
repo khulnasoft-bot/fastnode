@@ -12,7 +12,7 @@ import type {
   FastNodeConfigLayer,
   FastNodeOptions,
   FastNodePresetMeta,
-} from "fastnode/types";
+} from "@khulnasoft/fastnode/types";
 
 import { FastNodeDefaults } from "./defaults.ts";
 import { mergeConfig, mergeConfigHooks } from "./_merge.ts";

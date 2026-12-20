@@ -1,4 +1,4 @@
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { resolveCompatibilityDatesFromEnv } from "compatx";
 
 export async function resolveCompatibilityOptions(options: FastNodeOptions) {

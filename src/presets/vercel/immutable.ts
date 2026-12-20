@@ -2,7 +2,7 @@ import { glob } from "tinyglobby";
 import { resolve } from "pathe";
 import { joinURL, withLeadingSlash } from "ufo";
 import { provider } from "std-env";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { writeFile } from "../_utils/fs.ts";
 import { getEngineEnv } from "../../config/env.ts";
 

@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { ChokidarOptions, FSWatcher } from "chokidar";
 import { watch } from "chokidar";
 

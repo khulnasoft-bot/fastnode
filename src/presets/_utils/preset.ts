@@ -1,4 +1,4 @@
-import type { FastNodePreset, FastNodePresetMeta } from "fastnode/types";
+import type { FastNodePreset, FastNodePresetMeta } from "@khulnasoft/fastnode/types";
 
 import { presetsDir } from "#fastnode/meta";
 import { resolve } from "node:path";

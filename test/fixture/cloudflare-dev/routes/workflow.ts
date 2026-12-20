@@ -1,4 +1,4 @@
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import type { Workflow } from "@cloudflare/workers-types";
 
 export default defineHandler(async (event) => {

@@ -1,4 +1,4 @@
-import type { FastNodeAsyncContext } from "fastnode/types";
+import type { FastNodeAsyncContext } from "@khulnasoft/fastnode/types";
 import type { ServerRequest } from "srvx";
 
 import { AsyncLocalStorage } from "node:async_hooks";

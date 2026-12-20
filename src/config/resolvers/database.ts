@@ -1,4 +1,4 @@
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { resolveDatabaseConnections } from "../../utils/database.ts";
 import { ensureLibDeps } from "../../utils/dep.ts";
 

@@ -1,6 +1,6 @@
 import { defineFastNodePreset } from "../_utils/preset.ts";
 import { writeFile } from "../_utils/fs.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { join, resolve } from "pathe";
 import { presetsDir } from "#fastnode/meta";
 import { unenvCfExternals, unenvCfPrerender } from "./unenv/preset.ts";

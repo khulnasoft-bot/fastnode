@@ -34,8 +34,8 @@ export interface SwaggerUIConfig {
 /**
  * FastNode OpenAPI configuration.
  *
- * @see https://fastnode.build/config/features#openapi
- * @see https://fastnode.build/docs/openapi
+ * @see https://fastnode.khulnasoft.com/config/features#openapi
+ * @see https://fastnode.khulnasoft.com/docs/openapi
  */
 export interface FastNodeOpenAPIConfig {
   /**
@@ -61,7 +61,7 @@ export interface FastNodeOpenAPIConfig {
    * - `"prerender"` — prerender the JSON response at build time (most efficient).
    * - `false` — disable in production.
    *
-   * @see https://fastnode.build/config/features#openapi
+   * @see https://fastnode.khulnasoft.com/config/features#openapi
    */
   production?: false | "runtime" | "prerender";
 

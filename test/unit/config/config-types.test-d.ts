@@ -1,5 +1,5 @@
 import type { SerializableOptions } from "../../../src/types/_utils.ts";
-import type { DatabaseConnectionConfigs, KVMounts } from "fastnode/types";
+import type { DatabaseConnectionConfigs, KVMounts } from "@khulnasoft/fastnode/types";
 import type { ChokidarOptions } from "chokidar";
 
 // Storage: options are mapped from the builtin driver name.

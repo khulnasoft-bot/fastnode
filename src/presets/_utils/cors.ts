@@ -1,4 +1,4 @@
-import type { FastNode, NormalizedRouteRules } from "fastnode/types";
+import type { FastNode, NormalizedRouteRules } from "@khulnasoft/fastnode/types";
 import { compareRoutes } from "rou3";
 import { joinURL } from "ufo";
 import { parseRouteKey, sortRoutes } from "./routes.ts";

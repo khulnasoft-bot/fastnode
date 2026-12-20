@@ -1,4 +1,4 @@
-import { definePlugin } from "fastnode";
+import { definePlugin } from "@khulnasoft/fastnode";
 
 export const allErrors: { error: Error; context: any }[] = [];
 

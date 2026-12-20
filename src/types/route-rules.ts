@@ -15,12 +15,12 @@ export type {
 import type { NormalizedRouteRules, RouteRuleConfig } from "h3/rules";
 
 /**
- * @deprecated Use `RouteRuleConfig` from `h3/rules` (re-exported by `fastnode/types`).
+ * @deprecated Use `RouteRuleConfig` from `h3/rules` (re-exported by `@khulnasoft/fastnode/types`).
  */
 export type FastNodeRouteConfig = RouteRuleConfig;
 
 /**
- * @deprecated Use `NormalizedRouteRules` from `h3/rules` (re-exported by `fastnode/types`).
+ * @deprecated Use `NormalizedRouteRules` from `h3/rules` (re-exported by `@khulnasoft/fastnode/types`).
  */
 export type FastNodeRouteRules = NormalizedRouteRules;
 
@@ -38,7 +38,7 @@ declare module "h3/rules" {
      * not auto-added to the queue. Set to `false` to explicitly exclude a
      * route from prerendering.
      *
-     * @see https://fastnode.build/docs/routing#prerender
+     * @see https://fastnode.khulnasoft.com/docs/routing#prerender
      */
     prerender?: boolean;
 
@@ -55,7 +55,7 @@ declare module "h3/rules" {
      * Do not combine with `prerender` on the same route — prerendered pages are
      * generated at build time and ISR will not apply.
      *
-     * @see https://fastnode.build/docs/routing#isr-vercel
+     * @see https://fastnode.khulnasoft.com/docs/routing#isr-vercel
      */
     isr?: number /* expiration */ | boolean | VercelISRConfig;
 

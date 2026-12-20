@@ -1,6 +1,6 @@
 import "./_runtime_warn.ts";
 import { H3Event, toResponse } from "h3";
-import type { FastNodeErrorHandler } from "fastnode/types";
+import type { FastNodeErrorHandler } from "@khulnasoft/fastnode/types";
 
 type EParams = Parameters<FastNodeErrorHandler>;
 type EReturn = ReturnType<FastNodeErrorHandler>;

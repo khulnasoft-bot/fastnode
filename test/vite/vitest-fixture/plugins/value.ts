@@ -1,4 +1,4 @@
-import { definePlugin } from "fastnode";
+import { definePlugin } from "@khulnasoft/fastnode";
 import { value } from "../utils/value.ts";
 
 export default definePlugin(() => {

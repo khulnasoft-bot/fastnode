@@ -1,5 +1,5 @@
 import "#fastnode/virtual/polyfills";
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 import { isPublicAssetURL } from "#fastnode/virtual/public-assets";
 import type { Context } from "@netlify/edge-functions";
 import type { ServerRequest } from "srvx";

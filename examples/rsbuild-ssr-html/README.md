@@ -1,4 +1,4 @@
-This example renders an HTML template on the server with [Rsbuild](https://rsbuild.rs) and the experimental `fastnode/rsbuild` plugin, without a framework.
+This example renders an HTML template on the server with [Rsbuild](https://rsbuild.rs) and the experimental `@khulnasoft/fastnode/rsbuild` plugin, without a framework.
 
 ## Overview
 

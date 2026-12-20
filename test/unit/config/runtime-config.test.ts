@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { normalizeRuntimeConfig } from "../../../src/config/resolvers/runtime-config.ts";
-import type { FastNodeConfig } from "fastnode/types";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 
 const defaultRuntimeConfig = {
   textProperty: "value",

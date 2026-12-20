@@ -1,5 +1,5 @@
-import { defineTask } from "fastnode/task";
-import { useDatabase } from "fastnode/database";
+import { defineTask } from "@khulnasoft/fastnode/task";
+import { useDatabase } from "@khulnasoft/fastnode/database";
 
 export default defineTask({
   meta: {

@@ -1,4 +1,4 @@
-import { defineWebSocketHandler } from "fastnode";
+import { defineWebSocketHandler } from "@khulnasoft/fastnode";
 
 export default defineWebSocketHandler({
   upgrade(request) {

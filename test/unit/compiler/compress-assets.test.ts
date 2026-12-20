@@ -7,9 +7,9 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { build, createFastNode, prepare, prerender } from "../../../src/builder.ts";
 import { compressPublicAssets } from "../../../src/utils/compress.ts";
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 
-// The vite builder loads `fastnode/vite` from `dist/`, so it would not use the sources here
+// The vite builder loads `@khulnasoft/fastnode/vite` from `dist/`, so it would not use the sources here
 const builders = ["rolldown", "rollup"] as const;
 
 describe("compressPublicAssets", () => {

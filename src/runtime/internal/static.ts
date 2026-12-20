@@ -1,6 +1,6 @@
 import { HTTPError, defineHandler } from "h3";
 import type { EventHandler, HTTPMethod } from "h3";
-import type { PublicAsset } from "fastnode/types";
+import type { PublicAsset } from "@khulnasoft/fastnode/types";
 import { decodePath, withLeadingSlash, withoutTrailingSlash } from "ufo";
 import {
   getAsset,

@@ -1,4 +1,4 @@
-import { defineHandler, HTTPError } from "fastnode/h3";
+import { defineHandler, HTTPError } from "@khulnasoft/fastnode/h3";
 import { runTask } from "#fastnode/runtime/task";
 
 // https://vercel.com/docs/schedules

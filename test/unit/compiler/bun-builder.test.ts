@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "pathe";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { PluginContainer } from "../../../src/build/bun/_plugins.ts";
 import { fromRollupConfig } from "../../../src/build/bun/_rollup-config.ts";
 import { writeOutput } from "../../../src/build/bun/_output.ts";

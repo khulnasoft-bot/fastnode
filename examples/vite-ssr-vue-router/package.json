@@ -6,8 +6,8 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@vitejs/plugin-vue": "^6.1.1",
-    "fastnode": "latest",
     "unhead": "^3.5.5",
     "vite": "latest",
     "vite-plugin-devtools-json": "^1.1.2",

@@ -8,7 +8,7 @@ export interface FastNodeAdvancedOptions {
   /**
    * TypeScript configuration options.
    *
-   * @see https://fastnode.build/config/advanced#typescript
+   * @see https://fastnode.khulnasoft.com/config/advanced#typescript
    */
   typescript: {
     /**
@@ -29,8 +29,8 @@ export interface FastNodeAdvancedOptions {
   /**
    * FastNode lifecycle hooks.
    *
-   * @see https://fastnode.build/config/advanced#hooks
-   * @see https://fastnode.build/docs/lifecycle
+   * @see https://fastnode.khulnasoft.com/config/advanced#hooks
+   * @see https://fastnode.khulnasoft.com/docs/lifecycle
    * @see https://github.com/unjs/hookable
    */
   hooks: NestedHooks<FastNodeHooks>;
@@ -38,7 +38,7 @@ export interface FastNodeAdvancedOptions {
   /**
    * Preview and deploy command hints (usually filled by deployment presets).
    *
-   * @see https://fastnode.build/config/advanced#commands
+   * @see https://fastnode.khulnasoft.com/config/advanced#commands
    */
   commands: {
     /** Command to preview the production build locally. */
@@ -57,7 +57,7 @@ export interface FastNodeAdvancedOptions {
    *
    * Used by presets and included in build info output.
    *
-   * @see https://fastnode.build/config/advanced#framework
+   * @see https://fastnode.khulnasoft.com/config/advanced#framework
    */
   framework: FastNodeFrameworkInfo;
 }

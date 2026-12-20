@@ -1,5 +1,5 @@
 import type { ModifyRsbuildConfigUtils, RsbuildConfig, Rspack } from "@rsbuild/core";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { FastNodeRsbuildContext } from "./_context.ts";
 import { prepare } from "../../builder.ts";
 import { scanHandlers } from "../../scanner/handlers.ts";
@@ -9,7 +9,7 @@ import { RollupPluginsHost } from "../rspack/_plugin.ts";
 import { useFastNode } from "./_context.ts";
 import { configureServices } from "./_services.ts";
 
-export const FASTNODE_ENV = "fastnode";
+export const FASTNODE_ENV = "@khulnasoft/fastnode";
 
 /**
  * Adds the `fastnode` environment (server build) next to the client environments (the default `web`

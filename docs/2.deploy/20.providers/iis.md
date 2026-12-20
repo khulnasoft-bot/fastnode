@@ -25,7 +25,7 @@ You can use the IIS HttpPlatformHandler directly.
 ## IIS config options
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   iis: {

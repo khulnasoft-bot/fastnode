@@ -21,10 +21,10 @@ icon: i-logos-solidjs-icon
     "build": "vite build"
   },
   "dependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@solidjs/meta": "^0.29.8",
     "@solidjs/router": "^1.0.3",
     "@solidjs/start": "^2.2.5",
-    "fastnode": "latest",
     "solid-js": "^1.9.18",
     "vite": "latest"
   },
@@ -59,7 +59,7 @@ icon: i-logos-solidjs-icon
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
 import { solidStart } from "@solidjs/start/config";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [solidStart(), fastnode()],
@@ -225,7 +225,7 @@ Add the SolidStart and FastNode plugins to your Vite config.
 ```js [vite.config.ts]
 import { defineConfig } from "vite";
 import { solidStart } from "@solidjs/start/config";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [solidStart(), fastnode()],

@@ -1,6 +1,10 @@
 import { defu } from "defu";
 
-import type { FastNodeConfig, FastNodeOptions, FastNodeRuntimeConfig } from "fastnode/types";
+import type {
+  FastNodeConfig,
+  FastNodeOptions,
+  FastNodeRuntimeConfig,
+} from "@khulnasoft/fastnode/types";
 
 export async function resolveRuntimeConfigOptions(options: FastNodeOptions) {
   options.runtimeConfig = normalizeRuntimeConfig(options);

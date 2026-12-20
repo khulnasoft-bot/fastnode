@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fileURLToPath } from "node:url";
 import { join } from "pathe";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { resolveServicesOptions } from "../../../src/config/resolvers/services.ts";
 
 const rootDir = fileURLToPath(new URL("../../vite/plugin-options-fixture", import.meta.url));

@@ -1,4 +1,4 @@
-import { useKV } from "fastnode/kv";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 export default () => {
   const storage = useKV();

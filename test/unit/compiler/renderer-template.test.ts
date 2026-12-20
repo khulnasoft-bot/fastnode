@@ -7,7 +7,7 @@ import rendererTemplate from "../../../src/build/virtual/renderer-template.ts";
 
 const { appFetch } = vi.hoisted(() => ({ appFetch: vi.fn() }));
 
-vi.mock("fastnode/app", () => ({ fetch: appFetch, serverFetch: appFetch }));
+vi.mock("@khulnasoft/fastnode/app", () => ({ fetch: appFetch, serverFetch: appFetch }));
 vi.mock("#fastnode/runtime/rendu", () => ({
   renderToResponse: (_template: unknown, { request, context }: any) =>
     Promise.all([
@@ -57,7 +57,7 @@ describe("renderer template", () => {
       html: `<div id="app"><!--ssr-outlet--></div>`,
       ssr: true,
     });
-    expect(code).toContain(`import { fetchService } from "fastnode/services";`);
+    expect(code).toContain(`import { fetchService } from "@khulnasoft/fastnode/services";`);
     expect(code).toContain(`fetchService("ssr", $REQUEST)`);
     expect(code).not.toContain("<!--ssr-outlet-->");
   });

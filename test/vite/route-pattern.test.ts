@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { rm, mkdir, readFile } from "node:fs/promises";
 import { beforeAll, describe, expect, it } from "vitest";
-import { createFastNode, build, prepare } from "fastnode/builder";
+import { createFastNode, build, prepare } from "@khulnasoft/fastnode/builder";
 
 import { routes } from "./route-pattern-fixture/fastnode.config.ts";
 

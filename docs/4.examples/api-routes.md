@@ -13,7 +13,7 @@ icon: i-lucide-route
 ::code-tree{defaultValue="api/hello.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",
@@ -47,7 +47,7 @@ export default defineConfig({
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
@@ -55,31 +55,31 @@ export default defineConfig({
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
 
 ```ts [api/hello.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "FastNode is amazing!");
 ```
 
 ```ts [api/test.get.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "Test get handler");
 ```
 
 ```ts [api/test.post.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(async (event) => {
   const body = await event.req.json();
@@ -91,7 +91,7 @@ export default defineHandler(async (event) => {
 ```
 
 ```ts [api/hello/[name].ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler((event) => `Hello (param: ${event.context.params!.name})!`);
 ```
@@ -109,7 +109,7 @@ FastNode supports file-based routing in the `api/` or `routes/` directory. Each 
 Create a file in the `api/` directory to define a route. The file path becomes the URL path:
 
 ```ts [api/hello.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "FastNode is amazing!");
 ```
@@ -121,7 +121,7 @@ This creates a `GET /api/hello` endpoint.
 Use square brackets `[param]` for dynamic URL segments. Access params via `event.context.params`:
 
 ```ts [api/hello/[name].ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler((event) => `Hello (param: ${event.context.params!.name})!`);
 ```
@@ -135,7 +135,7 @@ Suffix your file with the HTTP method (`.get.ts`, `.post.ts`, `.put.ts`, `.delet
 ### GET Handler
 
 ```ts [api/test.get.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "Test get handler");
 ```
@@ -143,7 +143,7 @@ export default defineHandler(() => "Test get handler");
 ### POST Handler
 
 ```ts [api/test.post.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(async (event) => {
   const body = await event.req.json();

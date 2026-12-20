@@ -1,4 +1,4 @@
-import { defineHandler } from "fastnode";
-import { fetch } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { fetch } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => fetch("/hello"));

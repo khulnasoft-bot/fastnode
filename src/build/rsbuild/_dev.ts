@@ -1,5 +1,5 @@
 import type { RsbuildPluginAPI } from "@rsbuild/core";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import type { FastNodeRsbuildContext } from "./_context.ts";
 import { NodeRequest, sendNodeResponse } from "srvx/node";

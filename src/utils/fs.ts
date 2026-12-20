@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { ConsolaInstance } from "../types/_consola.ts";
 import { randomBytes } from "node:crypto";
 import { stat, mkdir, rm, writeFile as fspWriteFile } from "node:fs/promises";

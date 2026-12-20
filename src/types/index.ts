@@ -1,14 +1,14 @@
-import "fastnode";
-import "fastnode/app";
-import "fastnode/cache";
-import "fastnode/context";
-import "fastnode/database";
-import "fastnode/h3";
-import "fastnode/kv";
-import "fastnode/runtime-config";
-import "fastnode/services";
-import "fastnode/storage";
-import "fastnode/task";
+import "@khulnasoft/fastnode";
+import "@khulnasoft/fastnode/app";
+import "@khulnasoft/fastnode/cache";
+import "@khulnasoft/fastnode/context";
+import "@khulnasoft/fastnode/database";
+import "@khulnasoft/fastnode/h3";
+import "@khulnasoft/fastnode/kv";
+import "@khulnasoft/fastnode/runtime-config";
+import "@khulnasoft/fastnode/services";
+import "@khulnasoft/fastnode/storage";
+import "@khulnasoft/fastnode/task";
 
 export * from "./runtime/index.ts";
 export * from "./config/index.ts";

@@ -211,7 +211,7 @@ export interface VercelOptions {
   cronHandlerRoute?: string;
 
   /**
-   * Run [`scheduledTasks`](https://fastnode.build/docs/tasks#scheduled-tasks) with Vercel Schedules
+   * Run [`scheduledTasks`](https://fastnode.khulnasoft.com/docs/tasks#scheduled-tasks) with Vercel Schedules
    * instead of Vercel Cron Jobs. FastNode emits one schedule per task in the Build Output API.
    *
    * - `"private"`: every schedule targets a private function that runs the task. Only Vercel
@@ -238,7 +238,7 @@ export interface VercelOptions {
    * @example
    * ```ts
    * // fastnode.config.ts
-   * import { defineConfig } from "fastnode";
+   * import { defineConfig } from "@khulnasoft/fastnode";
    *
    * export default defineConfig({
    *   vercel: {
@@ -251,7 +251,7 @@ export interface VercelOptions {
    *
    * ```ts
    * // server/plugins/queues.ts
-   * import { definePlugin } from "fastnode";
+   * import { definePlugin } from "@khulnasoft/fastnode";
    *
    * export default definePlugin((fastnode) => {
    *   fastnode.hooks.hook("vercel:queue", ({ message, metadata }) => {
@@ -337,7 +337,7 @@ export type PrerenderFunctionConfig = {
   exposeErrBody?: boolean;
 };
 
-declare module "fastnode/types" {
+declare module "@khulnasoft/fastnode/types" {
   export interface FastNodeRuntimeHooks {
     "vercel:queue": (_: {
       message: unknown;

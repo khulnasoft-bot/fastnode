@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 import { EnvServer } from "env-runner";
 import { scanHandlers } from "../../scanner/handlers.ts";

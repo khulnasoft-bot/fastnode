@@ -1,5 +1,5 @@
 import type { EnvRunner, ListenOptions } from "env-runner";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 import { loadRunner } from "env-runner";
 import { joinURL, withTrailingSlash } from "ufo";

@@ -1,5 +1,5 @@
-import { defineHandler } from "fastnode";
-import { useDatabase } from "fastnode/database";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useDatabase } from "@khulnasoft/fastnode/database";
 
 export default defineHandler(async () => {
   const db = useDatabase();

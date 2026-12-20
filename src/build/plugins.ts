@@ -1,4 +1,8 @@
-import type { FastNode, FastNodeBuildPlugin, FastNodeBuildPluginOption } from "fastnode/types";
+import type {
+  FastNode,
+  FastNodeBuildPlugin,
+  FastNodeBuildPluginOption,
+} from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import type { BaseBuildConfig } from "./config.ts";
 import type { ExternalsTraceOptions } from "nf3";
@@ -70,7 +74,7 @@ export async function baseBuildPlugins(fastnode: FastNode, base: BaseBuildConfig
         trace: isDevOrPrerender
           ? false
           : {
-              // `fastnode/types` has its own bundled copy of the `nf3` types
+              // `@khulnasoft/fastnode/types` has its own bundled copy of the `nf3` types
               ...(fastnode.options.traceOpts as Partial<ExternalsTraceOptions>),
               outDir: fastnode.options.output.serverDir,
             },

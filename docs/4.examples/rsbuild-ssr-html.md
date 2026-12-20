@@ -37,15 +37,15 @@ icon: i-material-symbols-html
     "preview": "rsbuild preview"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.3.10",
-    "fastnode": "latest"
+    "@khulnasoft/fastnode": "latest",
+    "@rsbuild/core": "^2.3.10"
   }
 }
 ```
 
 ```ts [rsbuild.config.ts]
 import { defineConfig } from "@rsbuild/core";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   source: {
@@ -60,7 +60,7 @@ export default defineConfig({
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
@@ -75,7 +75,7 @@ button.addEventListener("click", () => {
 ```
 
 ```ts [app/entry-server.ts]
-import { fetch } from "fastnode";
+import { fetch } from "@khulnasoft/fastnode";
 
 export default {
   async fetch(req: Request) {
@@ -92,7 +92,7 @@ export default {
 ```
 
 ```ts [routes/api/hello.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => ({ message: "Hello from FastNode and Rsbuild!" }));
 ```
@@ -103,7 +103,7 @@ export default defineHandler(() => ({ message: "Hello from FastNode and Rsbuild!
 
 <!-- automd:file src="../../examples/rsbuild-ssr-html/README.md" -->
 
-This example renders an HTML template on the server with [Rsbuild](https://rsbuild.rs) and the experimental `fastnode/rsbuild` plugin, without a framework.
+This example renders an HTML template on the server with [Rsbuild](https://rsbuild.rs) and the experimental `@khulnasoft/fastnode/rsbuild` plugin, without a framework.
 
 ## Overview
 

@@ -8,7 +8,7 @@ import { builtinExternals } from "../plugins/builtins.ts";
 import { serviceSourcemap } from "../plugins/service-sourcemap.ts";
 import { excludeSourcemapSources } from "../plugins/sourcemap.ts";
 
-import type { RolldownConfig, RollupConfig } from "fastnode/types";
+import type { RolldownConfig, RollupConfig } from "@khulnasoft/fastnode/types";
 import type { Plugin as RollupPlugin } from "rollup";
 import type { FastNodePluginContext } from "./types.ts";
 

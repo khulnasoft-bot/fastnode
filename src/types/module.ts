@@ -6,7 +6,7 @@ import type { FastNode } from "./fastnode.ts";
  * Can be a module path string, a {@link FastNodeModule} object, a bare setup
  * function, or an object with a `fastnode` key containing a {@link FastNodeModule}.
  *
- * @see https://fastnode.build/config/features#modules
+ * @see https://fastnode.khulnasoft.com/config/features#modules
  */
 export type FastNodeModuleInput =
   | string
@@ -34,7 +34,7 @@ export type FastNodeModuleInput =
  * };
  * ```
  *
- * @see https://fastnode.build/config/features#modules
+ * @see https://fastnode.khulnasoft.com/config/features#modules
  */
 export interface FastNodeModule {
   name?: string;

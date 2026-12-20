@@ -20,7 +20,7 @@ icon: i-logos-solidjs-icon
     "dev": "vite dev"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "solid-js": "^1.9.18",
     "vite": "latest",
     "vite-plugin-solid": "^2.11.17"
@@ -30,7 +30,7 @@ icon: i-logos-solidjs-icon
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "jsx": "preserve",
     "jsxImportSource": "solid-js"
@@ -41,7 +41,7 @@ icon: i-logos-solidjs-icon
 ```js [vite.config.mjs]
 import solid from "vite-plugin-solid";
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [solid({ ssr: true }), fastnode()],
@@ -164,7 +164,7 @@ Add the FastNode and SolidJS plugins to your Vite config. SolidJS requires expli
 ```js [vite.config.mjs]
 import solid from "vite-plugin-solid";
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [solid({ ssr: true }), fastnode()],

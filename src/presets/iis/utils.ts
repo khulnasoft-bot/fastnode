@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { defu } from "defu";
 import { writeFile } from "../_utils/fs.ts";
 import { importDep } from "../../utils/dep.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { resolve } from "pathe";
 
 export async function writeIISFiles(fastnode: FastNode) {

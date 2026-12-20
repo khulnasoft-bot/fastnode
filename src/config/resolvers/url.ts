@@ -1,4 +1,4 @@
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { withLeadingSlash, withTrailingSlash } from "ufo";
 
 export async function resolveURLOptions(options: FastNodeOptions) {

@@ -1,5 +1,5 @@
 import { createServer } from "node:net";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Server } from "srvx";
 import { serve } from "crossws/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";

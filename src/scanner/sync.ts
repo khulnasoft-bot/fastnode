@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { scanModules } from "./modules.ts";
 import { syncScannedPlugins } from "./plugins.ts";
 import { syncScannedTasks } from "./tasks.ts";

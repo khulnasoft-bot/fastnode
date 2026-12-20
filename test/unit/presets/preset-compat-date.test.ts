@@ -4,7 +4,7 @@ import { join } from "pathe";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadOptions } from "../../../src/config/loader.ts";
 
-vi.mock("fastnode/meta", () => ({
+vi.mock("@khulnasoft/fastnode/meta", () => ({
   version: "0.0.0-test",
   runtimeDir: "/tmp",
   presetsDir: "/tmp",

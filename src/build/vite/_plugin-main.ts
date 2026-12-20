@@ -21,12 +21,12 @@ export function fastNodeMain(ctx: FastNodePluginContext): VitePlugin {
       const aliases = Object.entries(ctx.bundlerConfig.base.aliases).filter(
         ([, replacement]) => !replacement.startsWith("node:")
       );
-      // Scoped to the `fastnode` environment (not with Vitest): `fastnode/*` in dev, so
+      // Scoped to the `fastnode` environment (not with Vitest): `@khulnasoft/fastnode/*` in dev, so
       // they do not bypass the dev service proxy, and keys the host config maps elsewhere
       const scopeSelfAliases = ctx.fastnode?.options.dev && !ctx._isVitest;
       const hostAliases = ctx._isVitest ? new Map() : stringAliases(userConfig.resolve?.alias);
       const isScoped = ([find, replacement]: [string, string]) =>
-        (scopeSelfAliases && /^fastnode(\/|$)/.test(find)) ||
+        (scopeSelfAliases && /^(?:@[^/]+\/)?fastnode(\/|$)/.test(find)) ||
         (hostAliases.has(find) && hostAliases.get(find) !== replacement);
       ctx._fastNodeEnvAliases = aliases.filter(isScoped).map(([find]) => find);
       // Client assets are served under the base URL of FastNode

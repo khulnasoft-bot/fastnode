@@ -1,7 +1,7 @@
 import fsp from "node:fs/promises";
 import { writeFile } from "../_utils/fs.ts";
 import { defineFastNodePreset } from "../_utils/preset.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { dirname, relative, resolve } from "pathe";
 
 // https://zeabur.com/docs/advanced/serverless-output-format

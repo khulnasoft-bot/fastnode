@@ -19,8 +19,8 @@ export interface FastNodeFeaturesOptions {
    * Keys are mount-point paths; values specify the unstorage driver and
    * its options.
    *
-   * @see https://fastnode.build/config/storage#kv
-   * @see https://fastnode.build/docs/storage
+   * @see https://fastnode.khulnasoft.com/config/storage#kv
+   * @see https://fastnode.khulnasoft.com/docs/storage
    */
   kv: KVMounts;
 
@@ -34,8 +34,8 @@ export interface FastNodeFeaturesOptions {
    * Cache storage and global default options for cached functions, cached handlers
    * and `cache` route rules.
    *
-   * @see https://fastnode.build/config/storage#cache
-   * @see https://fastnode.build/docs/cache
+   * @see https://fastnode.khulnasoft.com/config/storage#cache
+   * @see https://fastnode.khulnasoft.com/docs/cache
    */
   cache: FastNodeCacheConfig;
 
@@ -44,16 +44,16 @@ export interface FastNodeFeaturesOptions {
    *
    * Requires `experimental.database: true`.
    *
-   * @see https://fastnode.build/config/storage#database
-   * @see https://fastnode.build/docs/database
+   * @see https://fastnode.khulnasoft.com/config/storage#database
+   * @see https://fastnode.khulnasoft.com/docs/database
    */
   database: DatabaseConnectionConfigs;
 
   /**
    * Database connection overrides for development mode.
    *
-   * @see https://fastnode.build/config/storage#devdatabase
-   * @see https://fastnode.build/docs/database
+   * @see https://fastnode.khulnasoft.com/config/storage#devdatabase
+   * @see https://fastnode.khulnasoft.com/docs/database
    */
   devDatabase: DatabaseConnectionConfigs;
 
@@ -63,8 +63,8 @@ export interface FastNodeFeaturesOptions {
    * Points to the main render handler (the file should export an event
    * handler as default). Set to `false` to disable.
    *
-   * @see https://fastnode.build/config/features#renderer
-   * @see https://fastnode.build/docs/renderer
+   * @see https://fastnode.khulnasoft.com/config/features#renderer
+   * @see https://fastnode.khulnasoft.com/docs/renderer
    */
   renderer?: { handler?: string; static?: boolean; template?: string };
 
@@ -82,7 +82,7 @@ export interface FastNodeFeaturesOptions {
    *
    * Most self-hosted presets (e.g. `node-server`, `bun`) enable this by default.
    *
-   * @see https://fastnode.build/config/assets#servestatic
+   * @see https://fastnode.khulnasoft.com/config/assets#servestatic
    */
   serveStatic: boolean | "node" | "inline";
 
@@ -92,7 +92,7 @@ export interface FastNodeFeaturesOptions {
    * Skips preparing the `.output/public` directory, copying public
    * assets, and prerendering routes.
    *
-   * @see https://fastnode.build/config/assets#nopublicdir
+   * @see https://fastnode.khulnasoft.com/config/assets#nopublicdir
    */
   noPublicDir: boolean;
   tracingChannel?: undefined | TracingChannelOptions;
@@ -107,7 +107,7 @@ export interface FastNodeFeaturesOptions {
   /**
    * Built-in feature flags.
    *
-   * @see https://fastnode.build/config/features#features
+   * @see https://fastnode.khulnasoft.com/config/features#features
    */
   features: {
     /**
@@ -136,7 +136,7 @@ export interface FastNodeFeaturesOptions {
    *
    * Set to `false` to disable.
    *
-   * @see https://fastnode.build/config/features#wasm
+   * @see https://fastnode.khulnasoft.com/config/features#wasm
    * @see https://github.com/unjs/unwasm
    */
   wasm?: false | UnwasmPluginOptions;
@@ -144,8 +144,8 @@ export interface FastNodeFeaturesOptions {
   /**
    * OpenAPI specification generation and UI configuration.
    *
-   * @see https://fastnode.build/config/features#openapi
-   * @see https://fastnode.build/docs/openapi
+   * @see https://fastnode.khulnasoft.com/config/features#openapi
+   * @see https://fastnode.khulnasoft.com/docs/openapi
    */
   openAPI?: FastNodeOpenAPIConfig;
 
@@ -154,13 +154,13 @@ export interface FastNodeFeaturesOptions {
    *
    * These features are not yet stable and may change in future releases.
    *
-   * @see https://fastnode.build/config/features#experimental
+   * @see https://fastnode.khulnasoft.com/config/features#experimental
    */
   experimental: {
     /**
      * Enable experimental OpenAPI support
      *
-     * @see https://fastnode.build/docs/openapi
+     * @see https://fastnode.khulnasoft.com/docs/openapi
      */
     openAPI?: boolean;
     /**
@@ -200,13 +200,13 @@ export interface FastNodeFeaturesOptions {
     /**
      * Enable experimental Database support
      *
-     * @see https://fastnode.build/docs/database
+     * @see https://fastnode.khulnasoft.com/docs/database
      */
     database?: boolean;
     /**
      * Enable experimental Tasks support
      *
-     * @see https://fastnode.build/docs/tasks
+     * @see https://fastnode.khulnasoft.com/docs/tasks
      */
     tasks?: boolean;
 
@@ -223,8 +223,8 @@ export interface FastNodeFeaturesOptions {
   /**
    * Server-side asset directories bundled at build time.
    *
-   * @see https://fastnode.build/config/assets#serverassets
-   * @see https://fastnode.build/docs/assets#server-assets
+   * @see https://fastnode.khulnasoft.com/config/assets#serverassets
+   * @see https://fastnode.khulnasoft.com/docs/assets#server-assets
    */
   serverAssets: ServerAssetDir[];
 
@@ -233,8 +233,8 @@ export interface FastNodeFeaturesOptions {
    *
    * A `public/` directory is added by default when detected.
    *
-   * @see https://fastnode.build/config/assets#publicassets
-   * @see https://fastnode.build/docs/assets
+   * @see https://fastnode.khulnasoft.com/config/assets#publicassets
+   * @see https://fastnode.khulnasoft.com/docs/assets
    */
   publicAssets: PublicAssetDir[];
 
@@ -243,7 +243,7 @@ export interface FastNodeFeaturesOptions {
    *
    * Accepts module path strings, {@link FastNodeModule} objects, or bare setup functions.
    *
-   * @see https://fastnode.build/config/features#modules
+   * @see https://fastnode.khulnasoft.com/config/features#modules
    */
   modules?: FastNodeModuleInput[];
 
@@ -252,8 +252,8 @@ export interface FastNodeFeaturesOptions {
    *
    * Plugins in the `plugins/` directory are auto-registered.
    *
-   * @see https://fastnode.build/config/features#plugins
-   * @see https://fastnode.build/docs/plugins
+   * @see https://fastnode.khulnasoft.com/config/features#plugins
+   * @see https://fastnode.khulnasoft.com/docs/plugins
    */
   plugins: string[];
 
@@ -272,8 +272,8 @@ export interface FastNodeFeaturesOptions {
    * }
    * ```
    *
-   * @see https://fastnode.build/config/features#tasks
-   * @see https://fastnode.build/docs/tasks
+   * @see https://fastnode.khulnasoft.com/config/features#tasks
+   * @see https://fastnode.khulnasoft.com/docs/tasks
    */
   tasks: { [name: string]: { handler?: string; description?: string } };
 
@@ -288,15 +288,15 @@ export interface FastNodeFeaturesOptions {
    * }
    * ```
    *
-   * @see https://fastnode.build/config/features#scheduledtasks
-   * @see https://fastnode.build/docs/tasks
+   * @see https://fastnode.khulnasoft.com/config/features#scheduledtasks
+   * @see https://fastnode.khulnasoft.com/docs/tasks
    */
   scheduledTasks: { [cron: string]: string | string[] };
 
   /**
    * Scheduler options for `scheduledTasks`.
    *
-   * @see https://fastnode.build/config/features#scheduler
+   * @see https://fastnode.khulnasoft.com/config/features#scheduler
    */
   scheduler: {
     /**
@@ -318,7 +318,7 @@ export interface FastNodeFeaturesOptions {
    * A map from dynamic virtual import names to their contents or an async
    * function that returns them.
    *
-   * @see https://fastnode.build/config/features#virtual
+   * @see https://fastnode.khulnasoft.com/config/features#virtual
    */
   virtual: Record<string, string | (() => string | Promise<string>)>;
 
@@ -330,7 +330,7 @@ export interface FastNodeFeaturesOptions {
    * object to selectively enable/disable each encoding and to set the
    * brotli quality.
    *
-   * @see https://fastnode.build/config/assets#compresspublicassets
+   * @see https://fastnode.khulnasoft.com/config/assets#compresspublicassets
    */
   compressPublicAssets: boolean | CompressOptions;
 
@@ -342,14 +342,14 @@ export interface FastNodeFeaturesOptions {
    *
    * Set to a `Date` to use it as the modification time of all assets instead.
    *
-   * @see https://fastnode.build/config/assets#assetsmtime
+   * @see https://fastnode.khulnasoft.com/config/assets#assetsmtime
    */
   assetsMtime: boolean | Date;
 
   /**
    * Glob patterns to ignore when scanning directories.
    *
-   * @see https://fastnode.build/config/directories#ignore
+   * @see https://fastnode.khulnasoft.com/config/directories#ignore
    */
   ignore: string[];
 
@@ -360,7 +360,7 @@ export interface FastNodeFeaturesOptions {
    * FastNode reserves trailing lowercase suffixes in scanned file names. Known file extensions
    * (e.g. `.json`, `.md`, `.xml`) are always kept.
    *
-   * @see https://fastnode.build/config/directories#scansuffixes
+   * @see https://fastnode.khulnasoft.com/config/directories#scansuffixes
    */
   scanSuffixes: string[];
 }

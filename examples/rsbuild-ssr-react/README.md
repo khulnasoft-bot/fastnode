@@ -1,4 +1,4 @@
-Set up server-side rendering (SSR) with React, [Rsbuild](https://rsbuild.rs), and the experimental `fastnode/rsbuild` plugin. This setup enables streaming HTML responses, client asset injection with `?assets` imports, and client hydration.
+Set up server-side rendering (SSR) with React, [Rsbuild](https://rsbuild.rs), and the experimental `@khulnasoft/fastnode/rsbuild` plugin. This setup enables streaming HTML responses, client asset injection with `?assets` imports, and client hydration.
 
 ## Overview
 
@@ -15,7 +15,7 @@ Add the FastNode and React plugins to your Rsbuild config, and set the client en
 ```ts [rsbuild.config.ts]
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   source: {
@@ -103,7 +103,7 @@ The `hydrateRoot` function attaches React to the existing server-rendered DOM wi
 Server routes (like `routes/api/hello.ts`) are served by FastNode next to the pages:
 
 ```ts [routes/api/hello.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => ({ message: "Hello from FastNode!" }));
 ```

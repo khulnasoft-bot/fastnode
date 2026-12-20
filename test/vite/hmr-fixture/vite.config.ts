@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 /**
  * Simulates an asset-collecting plugin (e.g. vite-plugin-solid's `?assets`

@@ -1,5 +1,5 @@
 import type { EnvRunnerPlugin, PluginContext } from "env-runner";
-import type { FastNode, FastNodeBuildPlugin } from "fastnode/types";
+import type { FastNode, FastNodeBuildPlugin } from "@khulnasoft/fastnode/types";
 
 import { existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";

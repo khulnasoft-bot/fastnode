@@ -12,7 +12,7 @@ icon: i-lucide-activity
 ::code-tree{defaultValue="fastnode.config.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: true,
@@ -39,7 +39,7 @@ export default defineConfig({
     "unstorage": "^2.0.0-beta.0"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
@@ -47,12 +47,12 @@ export default defineConfig({
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [server/middleware/timing.ts]
-import { defineMiddleware } from "fastnode";
+import { defineMiddleware } from "@khulnasoft/fastnode";
 
 // A trivial middleware — each request produces its own `middleware` span.
 export default defineMiddleware((event) => {
@@ -61,8 +61,8 @@ export default defineMiddleware((event) => {
 ```
 
 ```ts [server/routes/index.ts]
-import { defineHandler } from "fastnode";
-import { useKV } from "fastnode/kv";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 // Reads and writes storage so the request emits `unstorage.*` spans (CLIENT)
 // alongside the `srvx.request`, `middleware` and route (`h3.request`) spans.
@@ -75,7 +75,7 @@ export default defineHandler(async () => {
 ```
 
 ```ts [server/routes/users/[id].ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 // A dynamic route — spans are named by the matched route template
 // (`GET /users/:id`), not the concrete path, to keep cardinality low.
@@ -95,7 +95,7 @@ FastNode can instrument its request lifecycle through Node [diagnostics channels
 ## Enabling tracing
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   // Instrument the h3, srvx, unstorage and db0 tracing channels.

@@ -1,4 +1,4 @@
-import type { FastNodeOptions, FastNodeServiceConfig } from "fastnode/types";
+import type { FastNodeOptions, FastNodeServiceConfig } from "@khulnasoft/fastnode/types";
 import { resolveModulePath } from "exsolve";
 import { isAbsolute, resolve } from "pathe";
 

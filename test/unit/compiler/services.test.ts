@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { join } from "pathe";
 import { describe, expect, it } from "vitest";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { servicesTemplate } from "../../../src/build/virtual/services.ts";
 
 const entries = {

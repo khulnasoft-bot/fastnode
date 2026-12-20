@@ -31,30 +31,30 @@ export interface FastNodeCompilerOptions {
    * `"rspack"` bundles the server with [Rspack](https://rspack.rs) (experimental).
    * Set to `"bun"` (experimental) to bundle with `Bun.build`. It requires running FastNode with Bun.
    *
-   * @see https://fastnode.build/config/build#builder
+   * @see https://fastnode.khulnasoft.com/config/build#builder
    */
   builder?: "rollup" | "rolldown" | "rspack" | "vite" | "bun" | false;
 
   /**
    * Services of the app: server entries exporting a `fetch` handler, built by the builder
-   * integration (e.g. `fastnode/vite`) and fetched with `fetchService()` from `fastnode/services`.
+   * integration (e.g. `@khulnasoft/fastnode/vite`) and fetched with `fetchService()` from `@khulnasoft/fastnode/services`.
    *
    * An `ssr` service is detected from an `entry-server` file in `app/`, `src/` or the root
    * directory, and server environments with an entry are registered automatically.
    *
-   * @see https://fastnode.build/config/build#services
+   * @see https://fastnode.khulnasoft.com/config/build#services
    */
   services: Record<string, FastNodeServiceConfig>;
 
   /**
-   * Options for the `vite` builder and the `fastnode/vite` plugin.
+   * Options for the `vite` builder and the `@khulnasoft/fastnode/vite` plugin.
    */
   vite?: {
     /**
      * The `vite` package to use, as a path or `file://` URL to its directory or entry
      * (e.g. `import.meta.resolve("vite")`).
      *
-     * By default, the `fastnode/vite` plugin uses the running `vite` and the `vite` builder
+     * By default, the `@khulnasoft/fastnode/vite` plugin uses the running `vite` and the `vite` builder
      * resolves it from the project root.
      */
     path?: string;
@@ -88,7 +88,7 @@ export interface FastNodeCompilerOptions {
    * Options for the optional dependencies FastNode installs on demand (such as `vite`, `rolldown`,
    * `unstorage` or `db0`).
    *
-   * @see https://fastnode.build/config/build#deps
+   * @see https://fastnode.khulnasoft.com/config/build#deps
    */
   deps?: FastNodeDepsOptions;
 
@@ -102,42 +102,42 @@ export interface FastNodeCompilerOptions {
    * Plugins with `enforce: "pre"` are placed before FastNode's own plugins, the others after them
    * (a hook's own `order` takes precedence).
    *
-   * @see https://fastnode.build/config/build#buildplugins
+   * @see https://fastnode.khulnasoft.com/config/build#buildplugins
    */
   buildPlugins: FastNodeBuildPluginOption[];
 
   /**
    * Additional Rollup configuration.
    *
-   * @see https://fastnode.build/config/build#rollupconfig
+   * @see https://fastnode.khulnasoft.com/config/build#rollupconfig
    */
   rollupConfig?: RollupConfig;
 
   /**
    * Additional Rolldown configuration.
    *
-   * @see https://fastnode.build/config/build#rolldownconfig
+   * @see https://fastnode.khulnasoft.com/config/build#rolldownconfig
    */
   rolldownConfig?: RolldownConfig;
 
   /**
    * Additional Rspack configuration (experimental `rspack` builder).
    *
-   * @see https://fastnode.build/config/build#rspackconfig
+   * @see https://fastnode.khulnasoft.com/config/build#rspackconfig
    */
   rspackConfig?: RspackConfig;
 
   /**
    * Additional `Bun.build` options for the `bun` builder.
    *
-   * @see https://fastnode.build/config/build#bunconfig
+   * @see https://fastnode.khulnasoft.com/config/build#bunconfig
    */
   bunConfig?: BunConfig;
 
   /**
    * Bundler entry point path.
    *
-   * @see https://fastnode.build/config/build#entry
+   * @see https://fastnode.khulnasoft.com/config/build#entry
    */
   entry: string;
 
@@ -155,7 +155,7 @@ export interface FastNodeCompilerOptions {
    * }
    * ```
    *
-   * @see https://fastnode.build/config/build#alias
+   * @see https://fastnode.khulnasoft.com/config/build#alias
    */
   alias: Record<string, string>;
 
@@ -173,7 +173,7 @@ export interface FastNodeCompilerOptions {
    * }
    * ```
    *
-   * @see https://fastnode.build/config/build#inject
+   * @see https://fastnode.khulnasoft.com/config/build#inject
    */
   inject: Record<string, string | [id: string, exportName: string] | false>;
 
@@ -182,7 +182,7 @@ export interface FastNodeCompilerOptions {
    *
    * Prefix an entry with `!` to remove a default polyfill.
    *
-   * @see https://fastnode.build/config/build#polyfills
+   * @see https://fastnode.khulnasoft.com/config/build#polyfills
    */
   polyfills: string[];
 
@@ -196,14 +196,14 @@ export interface FastNodeCompilerOptions {
    *
    * Prefix an entry with `!` to remove a default (e.g. one added by a preset).
    *
-   * @see https://fastnode.build/config/build#builtinmodules
+   * @see https://fastnode.khulnasoft.com/config/build#builtinmodules
    */
   builtinModules: string[];
 
   /**
    * Minify the production bundle.
    *
-   * @see https://fastnode.build/config/build#minify
+   * @see https://fastnode.khulnasoft.com/config/build#minify
    */
   minify: boolean;
 
@@ -213,14 +213,14 @@ export interface FastNodeCompilerOptions {
    * When `false`, each route handler becomes a separate chunk loaded
    * on-demand. Some presets enable this by default.
    *
-   * @see https://fastnode.build/config/build#inlinedynamicimports
+   * @see https://fastnode.khulnasoft.com/config/build#inlinedynamicimports
    */
   inlineDynamicImports: boolean;
 
   /**
    * Enable source map generation.
    *
-   * @see https://fastnode.build/config/build#sourcemap
+   * @see https://fastnode.khulnasoft.com/config/build#sourcemap
    */
   sourcemap: boolean;
 
@@ -234,35 +234,35 @@ export interface FastNodeCompilerOptions {
    * entries that polyfill Node.js globals and built-ins for non-Node
    * runtimes (workers, edge, Deno).
    *
-   * @see https://fastnode.build/config/build#node
+   * @see https://fastnode.khulnasoft.com/config/build#node
    */
   node: boolean;
 
   /**
    * OXC options for Rolldown builds (minification and transforms).
    *
-   * @see https://fastnode.build/config/build#oxc
+   * @see https://fastnode.khulnasoft.com/config/build#oxc
    */
   oxc?: OXCOptions;
 
   /**
    * Build-time string replacements.
    *
-   * @see https://fastnode.build/config/build#replace
+   * @see https://fastnode.khulnasoft.com/config/build#replace
    */
   replace: Record<string, string | ((id: string) => string)>;
 
   /**
    * Additional configuration for the Rollup CommonJS plugin.
    *
-   * @see https://fastnode.build/config/build#commonjs
+   * @see https://fastnode.khulnasoft.com/config/build#commonjs
    */
   commonJS?: CommonJSOptions;
 
   /**
    * Custom export conditions for module resolution.
    *
-   * @see https://fastnode.build/config/build#exportconditions
+   * @see https://fastnode.khulnasoft.com/config/build#exportconditions
    */
   exportConditions?: string[];
 
@@ -272,7 +272,7 @@ export interface FastNodeCompilerOptions {
    * Set to `true` to bundle all dependencies, or pass an array of patterns
    * matched against both the import specifier and the resolved module path.
    *
-   * @see https://fastnode.build/config/build#noexternals
+   * @see https://fastnode.khulnasoft.com/config/build#noexternals
    */
   noExternals?: boolean | (string | RegExp)[];
 
@@ -281,14 +281,14 @@ export interface FastNodeCompilerOptions {
    *
    * Supports `!pkg` to exclude and `pkg*` for full package trace.
    *
-   * @see https://fastnode.build/config/build#tracedeps
+   * @see https://fastnode.khulnasoft.com/config/build#tracedeps
    */
   traceDeps?: (string | RegExp)[];
 
   /**
    * Advanced options for dependency tracing via nf3.
    *
-   * @see https://fastnode.build/config/build#traceopts
+   * @see https://fastnode.khulnasoft.com/config/build#traceopts
    * @see https://github.com/unjs/nf3
    */
   traceOpts?: Pick<ExternalsTraceOptions, "nft" | "traceAlias" | "chmod" | "transform" | "hooks">;

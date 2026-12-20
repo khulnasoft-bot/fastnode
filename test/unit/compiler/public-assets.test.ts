@@ -6,7 +6,7 @@ import { etag as createEtag } from "etag";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join, normalize, resolve } from "pathe";
 import { afterEach, describe, expect, it } from "vitest";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 import publicAssets from "../../../src/build/virtual/public-assets.ts";
 import { loadPublicAssets } from "../_public-assets.ts";

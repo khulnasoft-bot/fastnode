@@ -2,8 +2,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { join } from "pathe";
-import { copyPublicAssets, createFastNode, prepare, prerender } from "fastnode/builder";
-import type { FastNodeConfig, PrerenderRoute } from "fastnode/types";
+import { copyPublicAssets, createFastNode, prepare, prerender } from "@khulnasoft/fastnode/builder";
+import type { FastNodeConfig, PrerenderRoute } from "@khulnasoft/fastnode/types";
 import { describe, expect, it } from "vitest";
 
 const fixtureDir = fileURLToPath(new URL("./status-fixture", import.meta.url));

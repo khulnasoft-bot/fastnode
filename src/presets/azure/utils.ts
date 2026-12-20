@@ -1,6 +1,6 @@
 import fsp from "node:fs/promises";
 import { writeFile } from "../_utils/fs.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { join, resolve } from "pathe";
 
 export async function writeSWARoutes(fastnode: FastNode) {

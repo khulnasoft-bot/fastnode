@@ -253,7 +253,7 @@ Wrap a handler or any async function and FastNode caches its result on the same 
 
 #visual
   ```ts [routes/stars.ts]
-  import { defineCachedHandler } from "fastnode/cache";
+  import { defineCachedHandler } from "@khulnasoft/fastnode/cache";
 
   export default defineCachedHandler(
     async () => {
@@ -314,7 +314,7 @@ features:
 ---
 ::
 
-::call-to-action{command="fastnode@latest create"}
+::call-to-action{command="@khulnasoft/fastnode@latest create"}
 #title
 Start with one command
 

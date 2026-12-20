@@ -13,7 +13,7 @@ icon: i-lucide-code
 ::code-tree{defaultValue="renderer.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",
@@ -29,14 +29,14 @@ export default defineConfig({
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
 ```
 
 ```ts [renderer.ts]
-import { fetch } from "fastnode";
+import { fetch } from "@khulnasoft/fastnode";
 
 export default async function renderer({ url }: { req: Request; url: URL }) {
   const apiRes = await fetch("/api/hello").then((res) => res.text());
@@ -59,19 +59,19 @@ export default async function renderer({ url }: { req: Request; url: URL }) {
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
 
 ```ts [api/hello.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "FastNode is amazing!");
 ```
@@ -87,7 +87,7 @@ Create a custom renderer that generates HTML responses with data from API routes
 ## Renderer
 
 ```ts [renderer.ts]
-import { fetch } from "fastnode";
+import { fetch } from "@khulnasoft/fastnode";
 
 export default async function renderer({ url }: { req: Request; url: URL }) {
   const apiRes = await fetch("/api/hello").then((res) => res.text());
@@ -110,12 +110,12 @@ export default async function renderer({ url }: { req: Request; url: URL }) {
 
 Configure the renderer with `renderer: { handler: "./renderer" }` in `fastnode.config.ts`, and FastNode uses it for all non-API routes. The renderer function receives the request URL and returns a `Response`. (Alternatively, if an `index.html` exists in your project root, FastNode auto-detects it as a renderer template.)
 
-Use `fetch` from `fastnode` to call API routes without network overhead—these requests stay in-process.
+Use `fetch` from `@khulnasoft/fastnode` to call API routes without network overhead—these requests stay in-process.
 
 ## API Route
 
 ```ts [api/hello.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "FastNode is amazing!");
 ```

@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import consola from "consola";

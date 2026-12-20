@@ -32,7 +32,7 @@ export interface FastNodeCacheDefaults
 /**
  * Cache configuration.
  *
- * @see https://fastnode.build/config/storage#cache
+ * @see https://fastnode.khulnasoft.com/config/storage#cache
  */
 export interface FastNodeCacheConfig {
   /**
@@ -40,7 +40,7 @@ export interface FastNodeCacheConfig {
    *
    * - `"memory"`: in-process LRU memory storage (not persisted across restarts).
    * - `"fs"`: filesystem storage (Node.js compatible runtimes only).
-   * - `"kv"`: the FastNode [KV storage layer](https://fastnode.build/docs/storage) (`useKV()`).
+   * - `"kv"`: the FastNode [KV storage layer](https://fastnode.khulnasoft.com/docs/storage) (`useKV()`).
    *
    * Defaults to `"kv"` when a `cache` (or `cache:*` / `cache/*`) KV mount point is
    * configured, and to `"memory"` otherwise.

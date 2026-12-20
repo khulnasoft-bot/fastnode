@@ -35,7 +35,7 @@ function createParent() {
 }
 
 describe.each([
-  ["fastnode/app", internal],
+  ["@khulnasoft/fastnode/app", internal],
   ["fastnode", entry],
 ])("runtime fetch (%s)", (_name, { fetch, serverFetch }) => {
   internal.useFastNodeApp();

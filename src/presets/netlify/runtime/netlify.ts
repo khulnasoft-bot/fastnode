@@ -1,5 +1,5 @@
 import "#fastnode/virtual/polyfills";
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 import type { Context } from "@netlify/functions";
 import type { ServerRequest } from "srvx";
 

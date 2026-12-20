@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { joinURL } from "ufo";
 import { describe, expect, it } from "vitest";
 import { FastNodeDevApp } from "../../../src/dev/app.ts";

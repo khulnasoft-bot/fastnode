@@ -1,5 +1,5 @@
 import { runtimeDir } from "#fastnode/meta";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { join } from "pathe";
 
 export async function resolveOpenAPIOptions(options: FastNodeOptions) {

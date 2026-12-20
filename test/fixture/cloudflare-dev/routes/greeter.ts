@@ -1,4 +1,4 @@
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import { shared } from "../shared.ts";
 
 export default defineHandler(async (event) => {

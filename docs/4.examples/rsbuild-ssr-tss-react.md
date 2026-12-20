@@ -21,10 +21,10 @@ icon: i-simple-icons-tanstack
     "preview": "rsbuild preview"
   },
   "dependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-router-devtools": "^1.167.5",
     "@tanstack/react-start": "^1.170.1",
-    "fastnode": "latest",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -41,7 +41,7 @@ icon: i-simple-icons-tanstack
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { tanstackStart } from "@tanstack/react-start/plugin/rsbuild";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   plugins: [
@@ -55,7 +55,7 @@ export default defineConfig({
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "baseUrl": ".",
     "jsx": "react-jsx",
@@ -360,7 +360,7 @@ export const Route = createFileRoute("/api/test")({
 
 <!-- automd:file src="../../examples/rsbuild-ssr-tss-react/README.md" -->
 
-Set up [TanStack Start](https://tanstack.com/start) on [Rsbuild](https://rsbuild.rs) with FastNode, using the experimental `fastnode/rsbuild` plugin: server-side rendering, file-based routing, server functions and API routes.
+Set up [TanStack Start](https://tanstack.com/start) on [Rsbuild](https://rsbuild.rs) with FastNode, using the experimental `@khulnasoft/fastnode/rsbuild` plugin: server-side rendering, file-based routing, server functions and API routes.
 
 ## Overview
 
@@ -375,7 +375,7 @@ Set up [TanStack Start](https://tanstack.com/start) on [Rsbuild](https://rsbuild
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { tanstackStart } from "@tanstack/react-start/plugin/rsbuild";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   plugins: [

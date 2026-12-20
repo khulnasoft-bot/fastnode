@@ -13,7 +13,7 @@ import {
 import { useFastNodeApp } from "./app.ts";
 
 import type { EventHandler, H3Event } from "h3";
-import type { CachedFunctionOptions, CachedHandlerOptions } from "fastnode/types";
+import type { CachedFunctionOptions, CachedHandlerOptions } from "@khulnasoft/fastnode/types";
 
 let _cacheStorage: StorageInterface | undefined;
 
@@ -32,7 +32,7 @@ export function defineCachedFunction<T, ArgsT extends unknown[] = any[]>(
 ): CachedFunction<T, ArgsT> {
   return _defineCachedFunction(fn, {
     storage: cacheStorage,
-    group: "fastnode/functions",
+    group: "@khulnasoft/fastnode/functions",
     onError: defaultOnError,
     ...cacheFunctionDefaults,
     ...definedOptions(opts),
@@ -46,7 +46,7 @@ export function defineCachedHandler(
   const ocacheHandler = withCacheIsolation(
     _defineCachedHandler(handler as any, {
       storage: cacheStorage,
-      group: "fastnode/handlers",
+      group: "@khulnasoft/fastnode/handlers",
       onError: defaultOnError,
       toResponse: (value, event) => toResponse(value, event as H3Event),
       createResponse: (body, init) => new FastResponse(body as BodyInit, init),

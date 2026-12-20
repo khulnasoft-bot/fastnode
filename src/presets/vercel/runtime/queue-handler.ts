@@ -1,6 +1,6 @@
 import { handleCallback, send } from "@vercel/queue";
-import { defineHandler } from "fastnode";
-import { useFastNodeApp, useFastNodeHooks } from "fastnode/app";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useFastNodeApp, useFastNodeHooks } from "@khulnasoft/fastnode/app";
 
 export default defineHandler((event) => {
   return handleCallback(async (message, metadata) => {

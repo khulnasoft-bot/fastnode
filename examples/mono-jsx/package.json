@@ -5,7 +5,7 @@
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "mono-jsx": "latest",
     "rolldown": "latest"
   }

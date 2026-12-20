@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import { matchFilter, sortedHooks, SUPPORTED_HOOKS, unsupportedHooks } from "./_hooks.ts";
 import type { Hook, HookName } from "./_hooks.ts";

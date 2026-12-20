@@ -1,5 +1,5 @@
 import type { Compiler } from "@rspack/core";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { DevWatch } from "../rspack/dev.ts";
 import type { RollupPluginsHost } from "../rspack/_plugin.ts";
 import type { RsbuildService } from "./_services.ts";

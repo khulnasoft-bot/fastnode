@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { GetManualChunk } from "rollup";
 import { isAbsolute, normalize } from "pathe";
 
@@ -10,7 +10,8 @@ const RSPACK_PLACEHOLDER_RE = /\[(id|name|runtime|(?:full|chunk|content)?hash)\]
 
 const COMMONJS_HELPERS_ID = "\0commonjsHelpers.js";
 
-export const NODE_MODULES_RE = /node_modules[/\\](?!(?:fastnode|fastnode-nightly)[/\\])[^.]/;
+export const NODE_MODULES_RE =
+  /node_modules[/\\](?!(?:@khulnasoft[/\\])?(?:fastnode|fastnode-nightly)[/\\])[^.]/;
 
 export function libChunkName(id: string) {
   const pkgName = pathToPkgName(id);

@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeDynamicConfig } from "fastnode/types";
+import type { FastNode, FastNodeDynamicConfig } from "@khulnasoft/fastnode/types";
 import { addClientAssetsRouteRule, resolvePublicAssetsRouteRules } from "./resolvers/assets.ts";
 import { normalizeRouteRules } from "./resolvers/route-rules.ts";
 import { normalizeRuntimeConfig } from "./resolvers/runtime-config.ts";

@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { defineCommand } from "citty";
 
-const docsOrigin = "https://fastnode.build";
+const docsOrigin = "https://fastnode.khulnasoft.com";
 
 export default defineCommand({
   meta: {

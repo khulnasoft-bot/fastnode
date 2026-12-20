@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { joinURL } from "ufo";
 import type { ViteDevServer } from "vite";
-import type { FastNodeVitePluginAPI } from "fastnode/vite";
+import type { FastNodeVitePluginAPI } from "@khulnasoft/fastnode/vite";
 import { beforeAll, afterAll, describe, expect, test } from "vitest";
 
 const { createServer } = (await import(

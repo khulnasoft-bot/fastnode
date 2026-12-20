@@ -1,6 +1,6 @@
-import { defineHandler, getQuery } from "fastnode/h3";
+import { defineHandler, getQuery } from "@khulnasoft/fastnode/h3";
 
-import { useKV } from "fastnode/kv";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 export default defineHandler(async (event) => {
   const query = getQuery(event);

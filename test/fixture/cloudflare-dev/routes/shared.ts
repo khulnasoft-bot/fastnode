@@ -1,4 +1,4 @@
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import type { DurableObjectNamespace } from "@cloudflare/workers-types";
 import { shared } from "../shared.ts";
 

@@ -1,6 +1,6 @@
 import "#fastnode/virtual/polyfills";
 import { HTTPError } from "h3";
-import { useFastNodeApp, useFastNodeHooks } from "fastnode/app";
+import { useFastNodeApp, useFastNodeHooks } from "@khulnasoft/fastnode/app";
 
 const fastNodeApp = useFastNodeApp();
 const fastNodeHooks = useFastNodeHooks();

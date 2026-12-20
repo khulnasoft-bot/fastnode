@@ -14,7 +14,7 @@ export interface FastNodeRoutingOptions {
    * Can also be set via the `FASTNODE_APP_BASE_URL` environment variable.
    *
    * @default "/"
-   * @see https://fastnode.build/config/routing#baseurl
+   * @see https://fastnode.khulnasoft.com/config/routing#baseurl
    */
   baseURL: string;
 
@@ -22,7 +22,7 @@ export interface FastNodeRoutingOptions {
    * Base URL prefix for API routes.
    *
    * @default "/api"
-   * @see https://fastnode.build/config/routing#apibaseurl
+   * @see https://fastnode.khulnasoft.com/config/routing#apibaseurl
    */
   apiBaseURL: string;
 
@@ -31,7 +31,7 @@ export interface FastNodeRoutingOptions {
    *
    * Set to `false` to disable the default server entry.
    *
-   * @see https://fastnode.build/docs/server-entry
+   * @see https://fastnode.khulnasoft.com/docs/server-entry
    */
   serverEntry: false | { handler: string; format?: EventHandlerFormat };
 
@@ -41,8 +41,8 @@ export interface FastNodeRoutingOptions {
    * Handlers in `routes/`, `api/`, and `middleware/` directories are
    * auto-registered when {@link FastNodeOptions.serverDir | serverDir} is set.
    *
-   * @see https://fastnode.build/config/routing#handlers
-   * @see https://fastnode.build/docs/routing
+   * @see https://fastnode.khulnasoft.com/config/routing#handlers
+   * @see https://fastnode.khulnasoft.com/docs/routing
    */
   handlers: FastNodeEventHandler[];
 
@@ -51,7 +51,7 @@ export interface FastNodeRoutingOptions {
    *
    * Not included in production builds.
    *
-   * @see https://fastnode.build/config/routing#devhandlers
+   * @see https://fastnode.khulnasoft.com/config/routing#devhandlers
    */
   devHandlers: FastNodeDevEventHandler[];
 
@@ -62,8 +62,8 @@ export interface FastNodeRoutingOptions {
    * Rules are matched using rou3 patterns and deep-merged when multiple
    * patterns match.
    *
-   * @see https://fastnode.build/config/routing#routerules
-   * @see https://fastnode.build/docs/routing#route-rules
+   * @see https://fastnode.khulnasoft.com/config/routing#routerules
+   * @see https://fastnode.khulnasoft.com/docs/routing#route-rules
    */
   routeRules: { [path: string]: NormalizedRouteRules };
 
@@ -72,7 +72,7 @@ export interface FastNodeRoutingOptions {
    *
    * A map from route pattern to handler path or handler options.
    *
-   * @see https://fastnode.build/config/routing#routes
+   * @see https://fastnode.khulnasoft.com/config/routing#routes
    */
   routes: Record<string, string | Omit<FastNodeEventHandler, "route" | "middleware">>;
 
@@ -82,14 +82,14 @@ export interface FastNodeRoutingOptions {
    * Custom handlers run before the built-in error handler, which is
    * always added as a fallback.
    *
-   * @see https://fastnode.build/config/routing#errorhandler
+   * @see https://fastnode.khulnasoft.com/config/routing#errorhandler
    */
   errorHandler: string | string[];
 
   /**
    * Custom error handler function for development mode.
    *
-   * @see https://fastnode.build/config/advanced#deverrorhandler
+   * @see https://fastnode.khulnasoft.com/config/advanced#deverrorhandler
    */
   devErrorHandler: FastNodeErrorHandler;
 
@@ -99,7 +99,7 @@ export interface FastNodeRoutingOptions {
    * Routes specified here are fetched during the build and copied to
    * `.output/public` as static assets.
    *
-   * @see https://fastnode.build/config/routing#prerender
+   * @see https://fastnode.khulnasoft.com/config/routing#prerender
    */
   prerender: {
     /**

@@ -3,18 +3,18 @@ When you need one route to call another, use FastNode's `fetch` function instead
 ## Main Route
 
 ```ts [routes/index.ts]
-import { defineHandler } from "fastnode";
-import { fetch } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { fetch } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => fetch("/hello"));
 ```
 
-The index route imports `fetch` from `fastnode` (not the global fetch) and calls the `/hello` route. This request is handled internally without going through the network stack.
+The index route imports `fetch` from `@khulnasoft/fastnode` (not the global fetch) and calls the `/hello` route. This request is handled internally without going through the network stack.
 
 ## Internal API Route
 
 ```ts [routes/hello.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "Hello!");
 ```

@@ -1,5 +1,5 @@
-import { definePlugin } from "fastnode";
-import type { FastNodeApp, FastNodeAppPlugin } from "fastnode/types";
+import { definePlugin } from "@khulnasoft/fastnode";
+import type { FastNodeApp, FastNodeAppPlugin } from "@khulnasoft/fastnode/types";
 import type { IAnyValue, IKeyValue, SpanInfo } from "./types.ts";
 import { Span } from "./span.ts";
 import { subscribeTracedChannels } from "./subscribe.ts";

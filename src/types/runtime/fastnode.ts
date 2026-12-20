@@ -5,7 +5,7 @@ import type { ServerRequest } from "srvx";
 /**
  * The runtime FastNode application instance accessible via `useFastNodeApp()`.
  *
- * @see https://fastnode.build/docs/plugins
+ * @see https://fastnode.khulnasoft.com/docs/plugins
  */
 export interface FastNodeApp {
   fetch: (req: Request) => Response | Promise<Response>;
@@ -30,7 +30,7 @@ export interface FastNodeApp {
  * A plugin can be async: the plugins after it run once it resolves, and
  * requests are held until all plugins have finished.
  *
- * @see https://fastnode.build/docs/plugins
+ * @see https://fastnode.khulnasoft.com/docs/plugins
  */
 export interface FastNodeAppPlugin {
   (
@@ -68,8 +68,8 @@ export type CaptureError = (error: Error, context: CapturedErrorContext) => void
 /**
  * Runtime hooks available in FastNode plugins.
  *
- * @see https://fastnode.build/docs/plugins
- * @see https://fastnode.build/docs/lifecycle
+ * @see https://fastnode.khulnasoft.com/docs/plugins
+ * @see https://fastnode.khulnasoft.com/docs/lifecycle
  */
 export interface FastNodeRuntimeHooks {
   close: () => void;

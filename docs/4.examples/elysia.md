@@ -13,7 +13,7 @@ icon: i-skill-icons-elysia-dark
 ::code-tree{defaultValue="server.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({});
 ```
@@ -26,8 +26,8 @@ export default defineConfig({});
     "dev": "fastnode dev"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "elysia": "^1.4.32",
-    "fastnode": "latest",
     "rolldown": "latest"
   }
 }
@@ -45,13 +45,13 @@ export default app.compile();
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```

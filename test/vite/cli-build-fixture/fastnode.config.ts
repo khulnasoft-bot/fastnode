@@ -1,5 +1,5 @@
 import { appendFileSync } from "node:fs";
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   builder: "vite",

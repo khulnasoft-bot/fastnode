@@ -1,5 +1,5 @@
 import { getRolldownConfig } from "./config.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { importRolldown } from "./_import.ts";
 import { watchDev } from "./dev.ts";
 import { buildProduction } from "./prod.ts";

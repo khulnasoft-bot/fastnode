@@ -3,8 +3,8 @@ Plugins let you hook into FastNode's runtime lifecycle. This example shows a plu
 ## Defining a Plugin
 
 ```ts [server/plugins/test.ts]
-import { definePlugin } from "fastnode";
-import { useFastNodeHooks } from "fastnode/app";
+import { definePlugin } from "@khulnasoft/fastnode";
+import { useFastNodeHooks } from "@khulnasoft/fastnode/app";
 
 export default definePlugin(() => {
   const hooks = useFastNodeHooks();
@@ -19,7 +19,7 @@ The plugin uses `useFastNodeHooks()` to access the hooks system, then registers 
 ## Main Handler
 
 ```ts [server.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => "<h1>Hello FastNode!</h1>");
 ```

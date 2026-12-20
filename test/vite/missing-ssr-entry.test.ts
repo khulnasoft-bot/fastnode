@@ -3,7 +3,7 @@ import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join } from "pathe";
 import { describe, expect, test } from "vitest";
-import { createFastNode, build, prepare } from "fastnode/builder";
+import { createFastNode, build, prepare } from "@khulnasoft/fastnode/builder";
 
 const fixtureDir = fileURLToPath(new URL("./missing-ssr-entry-fixture", import.meta.url));
 const tmpDir = fileURLToPath(new URL("./.tmp/missing-ssr-entry", import.meta.url));

@@ -1,4 +1,8 @@
-import type { FastNodeApp, FastNodeRuntimeHooks, ResolvedRouteRules } from "fastnode/types";
+import type {
+  FastNodeApp,
+  FastNodeRuntimeHooks,
+  ResolvedRouteRules,
+} from "@khulnasoft/fastnode/types";
 import type { ServerRequest } from "srvx";
 import type { ComposedMiddleware, H3Route, Middleware, WebSocketHooks } from "h3";
 import type { MatchedRoute } from "rou3";

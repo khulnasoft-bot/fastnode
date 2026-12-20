@@ -1,4 +1,4 @@
-import type { FastNodeRuntimeConfig } from "fastnode/types";
+import type { FastNodeRuntimeConfig } from "@khulnasoft/fastnode/types";
 import { snakeCase } from "scule";
 import { runtimeConfig } from "#fastnode/virtual/runtime-config";
 

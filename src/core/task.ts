@@ -6,7 +6,12 @@ import { withBase, withQuery } from "ufo";
 
 import type { QueryObject } from "ufo";
 import type { RequestOptions } from "node:http";
-import type { FastNodeBuildInfo, TaskEvent, TaskMeta, TaskRunnerOptions } from "fastnode/types";
+import type {
+  FastNodeBuildInfo,
+  TaskEvent,
+  TaskMeta,
+  TaskRunnerOptions,
+} from "@khulnasoft/fastnode/types";
 
 /** @experimental */
 export async function runTask(

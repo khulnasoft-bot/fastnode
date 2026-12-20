@@ -13,7 +13,7 @@ icon: i-lucide-database
 ::code-tree{defaultValue="server.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   experimental: {
@@ -37,15 +37,15 @@ export default defineConfig({
     "db0": "^0.4.2"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
 ```
 
 ```ts [server.ts]
-import { defineHandler } from "fastnode";
-import { useDatabase } from "fastnode/database";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useDatabase } from "@khulnasoft/fastnode/database";
 
 export default defineHandler(async () => {
   const db = useDatabase();
@@ -69,20 +69,20 @@ export default defineHandler(async () => {
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
 
 ```ts [tasks/db/migrate.ts]
-import { defineTask } from "fastnode/task";
-import { useDatabase } from "fastnode/database";
+import { defineTask } from "@khulnasoft/fastnode/task";
+import { useDatabase } from "@khulnasoft/fastnode/database";
 
 export default defineTask({
   meta: {
@@ -115,8 +115,8 @@ FastNode provides a built-in database layer that uses SQL template literals for 
 ## Querying the Database
 
 ```ts [server.ts]
-import { defineHandler } from "fastnode";
-import { useDatabase } from "fastnode/database";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useDatabase } from "@khulnasoft/fastnode/database";
 
 export default defineHandler(async () => {
   const db = useDatabase();
@@ -145,8 +145,8 @@ Retrieve the database instance using `useDatabase()`. The database can be querie
 FastNode tasks let you run operations outside of request handlers. For database migrations, create a task file in `tasks/` and run it via the CLI. This keeps schema changes separate from your application code.
 
 ```ts [tasks/db/migrate.ts]
-import { defineTask } from "fastnode/task";
-import { useDatabase } from "fastnode/database";
+import { defineTask } from "@khulnasoft/fastnode/task";
+import { useDatabase } from "@khulnasoft/fastnode/database";
 
 export default defineTask({
   meta: {

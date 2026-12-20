@@ -1,6 +1,6 @@
 import { resolveCompatibilityDatesFromEnv, formatCompatibilityDate } from "compatx";
 import type { CompatibilityDateSpec, PlatformName } from "compatx";
-import type { FastNodePreset, FastNodePresetMeta } from "fastnode/types";
+import type { FastNodePreset, FastNodePresetMeta } from "@khulnasoft/fastnode/types";
 import { kebabCase } from "scule";
 import { provider, runtime } from "std-env";
 import type { ProviderName } from "std-env";

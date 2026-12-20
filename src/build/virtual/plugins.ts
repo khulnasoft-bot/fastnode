@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { hash } from "../../utils/hash.ts";
 
 export default function plugins(fastnode: FastNode) {

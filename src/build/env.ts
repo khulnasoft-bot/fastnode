@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { readFileSync } from "node:fs";
 import { resolveModulePath } from "exsolve";
 import { join } from "pathe";
@@ -128,15 +128,15 @@ function resolveEnvPaths(env: BuildEnv, rootDir: string) {
   }
 }
 
-// `fastnode/*` imports use the running FastNode package, also when the project resolves another one
+// `@khulnasoft/fastnode/*` imports use the running FastNode package, also when the project resolves another one
 // (e.g. `fastnode-nightly` installed as `fastnode`) or none (e.g. built by a global CLI)
 function selfEnv(): PresetEnv {
-  const { exports } = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
+  const pkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
   return {
     alias: Object.fromEntries(
-      Object.entries(exports as Record<string, string>)
+      Object.entries(pkg.exports as Record<string, string>)
         .filter(([, path]) => /\.(?:mjs|json)$/.test(path))
-        .map(([id, path]) => [id.replace(/^\./, "fastnode"), join(pkgDir, path)])
+        .map(([id, path]) => [pkg.name + id.slice(1), join(pkgDir, path)])
     ),
   };
 }

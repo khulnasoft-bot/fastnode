@@ -1,4 +1,4 @@
-import type { FastNode, RollupConfig } from "fastnode/types";
+import type { FastNode, RollupConfig } from "@khulnasoft/fastnode/types";
 import { formatCompatibilityDate } from "compatx";
 import { scanHandlers } from "../../scanner/handlers.ts";
 import { generateFSTree } from "../../utils/fs-tree.ts";
@@ -50,8 +50,10 @@ export async function buildProduction(fastnode: FastNode, rollupConfig: RollupCo
   await fastnode.hooks.callHook("compiled", fastnode);
 
   // Show deploy and preview hints
-  fastnode.logger.success("You can preview this build using `npx fastnode preview`");
+  fastnode.logger.success("You can preview this build using `npx @khulnasoft/fastnode preview`");
   if (fastnode.options.commands.deploy) {
-    fastnode.logger.success("You can deploy this build using `npx fastnode deploy --prebuilt`");
+    fastnode.logger.success(
+      "You can deploy this build using `npx @khulnasoft/fastnode deploy --prebuilt`"
+    );
   }
 }

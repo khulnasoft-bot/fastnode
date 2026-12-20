@@ -31,12 +31,12 @@ icon: i-logos-react
     "react-router": "^8.5.4"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@react-router/dev": "^8.5.4",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "fastnode": "latest",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "latest"
@@ -57,7 +57,7 @@ export default {
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "include": ["**/*", "**/.server/**/*", "**/.client/**/*", ".react-router/types/**/*"],
   "compilerOptions": {
     "types": ["node", "vite/client"],
@@ -74,7 +74,7 @@ export default {
 import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 import reactRouterConfig from "./react-router.config";
 
@@ -249,7 +249,7 @@ export default function Home() {
       <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
         <a
           className="text-sm font-medium text-gray-700 underline decoration-gray-300 underline-offset-4 transition-colors hover:text-gray-950 hover:decoration-gray-500 dark:text-gray-300 dark:decoration-gray-700 dark:hover:text-white dark:hover:decoration-gray-500"
-          href="https://fastnode.build"
+          href="https://fastnode.khulnasoft.com"
           target="_blank"
           rel="noreferrer"
         >
@@ -311,7 +311,7 @@ const features = [
 ```
 
 ```ts [server/routes/health.get.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => {
   return { status: "OK" };
@@ -342,7 +342,7 @@ Add the React Router, Tailwind CSS, and FastNode plugins to your Vite config:
 import { reactRouter } from "@react-router/dev/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 import reactRouterConfig from "./react-router.config";
 
@@ -407,7 +407,7 @@ FastNode invokes the exported Web `fetch` handler through the Vite `ssr` service
 Add API and other server routes under `server/routes/`:
 
 ```ts [server/routes/health.get.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => {
   return { status: "OK" };

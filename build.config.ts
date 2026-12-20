@@ -45,8 +45,8 @@ const allModulesIn = (moduleIds: string[], prefixes: string[]) =>
 
 // External specifiers grouped by why they stay external (applied in `rolldownConfig`)
 const selfExternals = [
-  "fastnode",
-  ...Object.keys(pkg.exports || {}).map((key) => key.replace(/^./, "fastnode")),
+  pkg.name,
+  ...Object.keys(pkg.exports || {}).map((key) => pkg.name + key.slice(1)),
 ];
 // Regular runtime dependencies declared in package.json `dependencies`
 const dependencyExternals = Object.keys(pkg.dependencies || {});
@@ -111,7 +111,7 @@ export default defineBuildConfig({
       },
     },
     {
-      // Public export stubs (`fastnode/h3`, `fastnode/vite/types`, ...)
+      // Public export stubs (`@khulnasoft/fastnode/h3`, `@khulnasoft/fastnode/vite/types`, ...)
       type: "transform",
       input: "src/exports/",
       outDir: "dist/exports",
@@ -260,17 +260,17 @@ export default defineBuildConfig({
       // Vite types
       await writeFile(
         "dist/vite.d.mts",
-        `import "vite/client";\nimport "fastnode/vite/types";\n${await readFile("dist/vite.d.mts", "utf8")}`
+        `import "vite/client";\nimport "@khulnasoft/fastnode/vite/types";\n${await readFile("dist/vite.d.mts", "utf8")}`
       );
 
       // Rsbuild types
       await writeFile(
         "dist/rsbuild.d.mts",
-        `import "fastnode/rsbuild/types";\n${await readFile("dist/rsbuild.d.mts", "utf8")}`
+        `import "@khulnasoft/fastnode/rsbuild/types";\n${await readFile("dist/rsbuild.d.mts", "utf8")}`
       );
 
       // Self imports of build code types (also `declare module` augmentations), relative so that they
-      // do not depend on the package name (runtime types import `fastnode/*` like the runtime code)
+      // do not depend on the package name (runtime types import `@khulnasoft/fastnode/*` like the runtime code)
       for (const file of await glob("dist/**/*.d.mts", {
         ignore: ["dist/runtime/**", "dist/presets/*/runtime/**"],
       })) {

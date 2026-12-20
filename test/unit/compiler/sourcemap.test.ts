@@ -2,7 +2,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
 import { describe, expect, it } from "vitest";
-import type { FastNodeConfig } from "fastnode/types";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { createFastNode } from "../../../src/core/fastnode.ts";
 import { sourcemap } from "../../../src/build/plugins/sourcemap.ts";
 import { getRolldownConfig } from "../../../src/build/rolldown/config.ts";

@@ -1,5 +1,5 @@
 import { colors } from "consola/utils";
-import type { PrerenderRoute } from "fastnode/types";
+import type { PrerenderRoute } from "@khulnasoft/fastnode/types";
 import { routeToRegExp } from "rou3";
 import { parseURL, withoutBase } from "ufo";
 import { parse as parseHTML, walk } from "ultrahtml";

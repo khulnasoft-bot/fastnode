@@ -1,4 +1,4 @@
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
@@ -157,7 +157,7 @@ describe("resolveBuilder", () => {
       await mkdir(viteRootDir, { recursive: true });
       await writeFile(
         join(viteRootDir, "vite.config.ts"),
-        `import { fastnode } from "fastnode/vite";\nexport default { plugins: [fastnode()] };\n`
+        `import { fastnode } from "@khulnasoft/fastnode/vite";\nexport default { plugins: [fastnode()] };\n`
       );
     });
 

@@ -137,7 +137,7 @@ export async function buildEnvironments(ctx: FastNodePluginContext, builder: Vit
   fastnode.logger.success(`You can preview this build using \`${previewCommand}\``);
   if (fastnode.options.commands.deploy) {
     const deployCommand =
-      fastnode.options.framework.deployCommand || "npx fastnode deploy --prebuilt";
+      fastnode.options.framework.deployCommand || "npx @khulnasoft/fastnode deploy --prebuilt";
     fastnode.logger.success(`You can deploy this build using \`${deployCommand}\``);
   }
 }

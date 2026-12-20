@@ -8,7 +8,7 @@
     "dev": "fastnode dev"
   },
   "devDependencies": {
-    "fastnode": "workspace:*",
+    "@khulnasoft/fastnode": "workspace:*",
     "mono-jsx": "latest"
   }
 }

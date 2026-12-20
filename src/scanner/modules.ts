@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { scanFiles } from "./_shared.ts";
 
 // Modules are only auto-registered from `modules/*` and `modules/*/index` (any supported

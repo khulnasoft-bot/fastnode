@@ -1,4 +1,4 @@
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import { defineConfig } from "vite";
 
 // SSR entry configured with `rolldownOptions` (instead of auto-detected)

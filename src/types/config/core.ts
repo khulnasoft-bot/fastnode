@@ -30,14 +30,14 @@ export interface FastNodeCoreOptions {
    * in `YYYY-MM-DD` format.
    *
    * @default "latest"
-   * @see https://fastnode.build/config/general#compatibilitydate
+   * @see https://fastnode.khulnasoft.com/config/general#compatibilitydate
    */
   compatibilityDate: CompatibilityDates;
 
   /**
    * Enables debugging fastnode (build time) hooks in the console.
    *
-   * @see https://fastnode.build/config/general#debug
+   * @see https://fastnode.khulnasoft.com/config/general#debug
    */
   debug: boolean;
 
@@ -49,7 +49,7 @@ export interface FastNodeCoreOptions {
    * environments when not set. Use the `FASTNODE_PRESET` environment
    * variable as an alternative.
    *
-   * @see https://fastnode.build/config/general#preset
+   * @see https://fastnode.khulnasoft.com/config/general#preset
    */
   preset: PresetName;
 
@@ -61,7 +61,7 @@ export interface FastNodeCoreOptions {
    *
    * Note: This does not enable prerendering on its own — configure `prerender` options separately.
    *
-   * @see https://fastnode.build/config/general#static
+   * @see https://fastnode.khulnasoft.com/config/general#static
    */
   static: boolean;
 
@@ -70,7 +70,7 @@ export interface FastNodeCoreOptions {
    *
    * Defaults to `3`, or `1` when a testing environment is detected.
    *
-   * @see https://fastnode.build/config/general#loglevel
+   * @see https://fastnode.khulnasoft.com/config/general#loglevel
    * @see https://github.com/unjs/consola
    */
   logLevel: LogLevel;
@@ -91,7 +91,7 @@ export interface FastNodeCoreOptions {
    * }
    * ```
    *
-   * @see https://fastnode.build/config/general#runtimeconfig
+   * @see https://fastnode.khulnasoft.com/config/general#runtimeconfig
    */
   runtimeConfig: FastNodeRuntimeConfig;
 
@@ -100,14 +100,14 @@ export interface FastNodeCoreOptions {
    *
    * Auto-detected from the workspace (e.g. pnpm workspace) when not set.
    *
-   * @see https://fastnode.build/config/directories#workspacedir
+   * @see https://fastnode.khulnasoft.com/config/directories#workspacedir
    */
   workspaceDir: string;
 
   /**
    * Project main root directory.
    *
-   * @see https://fastnode.build/config/directories#rootdir
+   * @see https://fastnode.khulnasoft.com/config/directories#rootdir
    */
   rootDir: string;
 
@@ -119,7 +119,7 @@ export interface FastNodeCoreOptions {
    * the root directory, or `"./server"` to use a `server/` subdirectory.
    *
    * @default false
-   * @see https://fastnode.build/config/directories#serverdir
+   * @see https://fastnode.khulnasoft.com/config/directories#serverdir
    */
   serverDir: string | false;
 
@@ -127,7 +127,7 @@ export interface FastNodeCoreOptions {
    * Additional directories to scan and auto-register files such as API
    * route handlers.
    *
-   * @see https://fastnode.build/config/directories#scandirs
+   * @see https://fastnode.khulnasoft.com/config/directories#scandirs
    */
   scanDirs: string[];
 
@@ -135,7 +135,7 @@ export interface FastNodeCoreOptions {
    * Directory name to scan for API route handlers.
    *
    * @default "api"
-   * @see https://fastnode.build/config/directories#apidir
+   * @see https://fastnode.khulnasoft.com/config/directories#apidir
    */
   apiDir: string;
 
@@ -143,7 +143,7 @@ export interface FastNodeCoreOptions {
    * Directory name to scan for route handlers.
    *
    * @default "routes"
-   * @see https://fastnode.build/config/directories#routesdir
+   * @see https://fastnode.khulnasoft.com/config/directories#routesdir
    */
   routesDir: string;
 
@@ -151,14 +151,14 @@ export interface FastNodeCoreOptions {
    * FastNode's temporary working directory for build-related files.
    *
    * @default "node_modules/.fastnode"
-   * @see https://fastnode.build/config/directories#builddir
+   * @see https://fastnode.khulnasoft.com/config/directories#builddir
    */
   buildDir: string;
 
   /**
    * Output directories for the production bundle.
    *
-   * @see https://fastnode.build/config/directories#output
+   * @see https://fastnode.khulnasoft.com/config/directories#output
    */
   output: {
     /** Production output root directory. */

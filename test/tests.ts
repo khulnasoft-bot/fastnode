@@ -13,8 +13,8 @@ import {
   createFastNode,
   prepare,
   prerender,
-} from "fastnode/builder";
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+} from "@khulnasoft/fastnode/builder";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { join, resolve } from "pathe";
 import { afterAll, beforeAll, describe, it } from "vitest";
 import { cloneFixtureDir, workerTmpDir } from "./_fixture.ts";

@@ -1,4 +1,4 @@
-import type { BunConfig, FastNode } from "fastnode/types";
+import type { BunConfig, FastNode } from "@khulnasoft/fastnode/types";
 import type { RollupOutput } from "rollup";
 import { writeOutput } from "./_output.ts";
 import { isFile } from "./_hooks.ts";

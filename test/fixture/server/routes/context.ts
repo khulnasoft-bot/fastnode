@@ -1,5 +1,5 @@
-import { defineEventHandler } from "fastnode/h3";
-import { useRequest } from "fastnode/context";
+import { defineEventHandler } from "@khulnasoft/fastnode/h3";
+import { useRequest } from "@khulnasoft/fastnode/context";
 
 export default defineEventHandler(async () => {
   await Promise.resolve(setTimeout(() => {}, 10));

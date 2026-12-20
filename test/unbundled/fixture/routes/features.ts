@@ -1,5 +1,5 @@
-import { defineHandler, defineLazyEventHandler } from "fastnode/h3";
-import { useRequest } from "fastnode/context";
+import { defineHandler, defineLazyEventHandler } from "@khulnasoft/fastnode/h3";
+import { useRequest } from "@khulnasoft/fastnode/context";
 import { Color } from "~lib/color";
 import note from "../assets/note.txt" with { type: "text" };
 // @ts-ignore

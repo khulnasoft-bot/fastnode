@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import type { FastNode, FastNodeOptions } from "fastnode/types";
+import type { FastNode, FastNodeOptions } from "@khulnasoft/fastnode/types";
 
 import { writeHeaders, writeRedirects } from "../../../src/presets/netlify/utils.ts";
 import {
@@ -193,7 +193,8 @@ describe("netlify _redirects and _headers", () => {
       routeRules: { "/**": { cors: {} } },
       publicAssets: [{ dir: "public", baseURL: "/build" }],
     });
-    const userHeaders = "/build/*\n  access-control-allow-origin: https://fastnode.build\n";
+    const userHeaders =
+      "/build/*\n  access-control-allow-origin: https://fastnode.khulnasoft.com\n";
     await writeFile(join(dir, "public/_headers"), userHeaders);
     await writeHeaders(fastnode);
     expect(await readFile(join(dir, "public/_headers"), "utf8")).toBe(
@@ -292,13 +293,13 @@ describe("netlify _redirects and _headers", () => {
       static: true,
       routeRules: {
         "/old/**": { redirect: { to: "/new/**", status: 307 } },
-        "/moved": { redirect: { to: "https://fastnode.build", status: 301 } },
+        "/moved": { redirect: { to: "https://fastnode.khulnasoft.com", status: 301 } },
       },
     });
     await writeFile(join(dir, "public/404.html"), "");
     await writeRedirects(fastnode);
     expect(await readFile(join(dir, "public/_redirects"), "utf8")).toBe(
-      "/moved\thttps://fastnode.build\t301!\n/old/*\t/new/:splat\t302!\n/* /404.html 404"
+      "/moved\thttps://fastnode.khulnasoft.com\t301!\n/old/*\t/new/:splat\t302!\n/* /404.html 404"
     );
   });
 
@@ -354,15 +355,15 @@ describe("cloudflare pages _redirects and _headers", () => {
       baseURL: "/base/",
       routeRules: {
         "/old/**:path": { redirect: { to: "/new/**", status: 301 } },
-        "/ext/**": { redirect: { to: "https://fastnode.build/**", status: 302 } },
-        "/cdn/**": { redirect: { to: "//cdn.fastnode.build/**", status: 302 } },
+        "/ext/**": { redirect: { to: "https://fastnode.khulnasoft.com/**", status: 302 } },
+        "/cdn/**": { redirect: { to: "//cdn.fastnode.khulnasoft.com/**", status: 302 } },
         "/hdr/**:path": { headers: { "x-hdr": "1" } },
       },
     });
     await writeCFPagesRedirects(fastnode);
     await writeCFHeaders(fastnode, "output");
     expect(await readFile(join(dir, "_redirects"), "utf8")).toBe(
-      "/base/cdn/*\t//cdn.fastnode.build/:splat\t302\n/base/ext/*\thttps://fastnode.build/:splat\t302\n/base/old/*\t/new/:splat\t301\n"
+      "/base/cdn/*\t//cdn.fastnode.khulnasoft.com/:splat\t302\n/base/ext/*\thttps://fastnode.khulnasoft.com/:splat\t302\n/base/old/*\t/new/:splat\t301\n"
     );
     expect(await readFile(join(dir, "_headers"), "utf8")).toBe("/base/hdr/*\n  x-hdr: 1");
   });
@@ -394,7 +395,7 @@ describe("cloudflare pages _redirects and _headers", () => {
       routeRules: { "/**": { cors: {} } },
       publicAssets: [{ dir: "public", baseURL: "/build" }],
     });
-    const userHeaders = "/build/*\n  access-control-allow-origin: https://fastnode.build";
+    const userHeaders = "/build/*\n  access-control-allow-origin: https://fastnode.khulnasoft.com";
     await writeFile(join(dir, "_headers"), userHeaders);
     await writeCFHeaders(fastnode, "output");
     expect(await readFile(join(dir, "_headers"), "utf8")).toBe(
@@ -653,7 +654,7 @@ describe("edgeone config.json", () => {
       routeRules: {
         "/r/**": { redirect: { to: "/all/**", status: 302 } },
         "/r/special": { redirect: { to: "/special", status: 301 } },
-        "/ext/**": { redirect: { to: "https://fastnode.build/**", status: 302 } },
+        "/ext/**": { redirect: { to: "https://fastnode.khulnasoft.com/**", status: 302 } },
       },
     });
     expect(firstMatch(routes, "/r/special")?.headers?.Location).toBe("/special");
@@ -663,7 +664,7 @@ describe("edgeone config.json", () => {
     );
     const external = firstMatch(routes, "/ext/a")!;
     expect("/ext/a".replace(new RegExp(external.src!), external.headers!.Location)).toBe(
-      "https://fastnode.build/a"
+      "https://fastnode.khulnasoft.com/a"
     );
   });
 
@@ -673,8 +674,8 @@ describe("edgeone config.json", () => {
       routeRules: {
         "/r/**": { redirect: { to: "/all/**", status: 302 } },
         "/r/special": { redirect: { to: "/special", status: 301 } },
-        "/ext/**": { redirect: { to: "https://fastnode.build/**", status: 302 } },
-        "/cdn/**": { redirect: { to: "//cdn.fastnode.build/**", status: 302 } },
+        "/ext/**": { redirect: { to: "https://fastnode.khulnasoft.com/**", status: 302 } },
+        "/cdn/**": { redirect: { to: "//cdn.fastnode.khulnasoft.com/**", status: 302 } },
       },
     });
     const resolve = (path: string) => {
@@ -683,8 +684,8 @@ describe("edgeone config.json", () => {
     };
     expect(firstMatch(routes, "/base/r/special")?.headers?.Location).toBe("/special");
     expect(resolve("/base/r/a/b")).toBe("/all/a/b");
-    expect(resolve("/base/ext/a")).toBe("https://fastnode.build/a");
-    expect(resolve("/base/cdn/a")).toBe("//cdn.fastnode.build/a");
+    expect(resolve("/base/ext/a")).toBe("https://fastnode.khulnasoft.com/a");
+    expect(resolve("/base/cdn/a")).toBe("//cdn.fastnode.khulnasoft.com/a");
   });
 
   it("scopes method-scoped rules to their methods", async () => {

@@ -5,7 +5,7 @@ import { dirname, join } from "pathe";
 import { rolldown, type OutputChunk } from "rolldown";
 import { rollup } from "rollup";
 import { describe, expect, it } from "vitest";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import {
   NODE_MODULES_RE,
   libChunkName,

@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { getBunConfig } from "./config.ts";
 import { assertBunRuntime } from "./_runtime.ts";
 import { watchDev } from "./dev.ts";

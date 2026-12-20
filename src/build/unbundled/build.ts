@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { watchDev } from "./dev.ts";
 
 export async function unbundledBuild(fastnode: FastNode) {

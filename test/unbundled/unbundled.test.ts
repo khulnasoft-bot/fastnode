@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Server } from "srvx";
 import {
   build,
@@ -8,7 +8,7 @@ import {
   prepare,
   prerender,
   startPreview,
-} from "fastnode/builder";
+} from "@khulnasoft/fastnode/builder";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";

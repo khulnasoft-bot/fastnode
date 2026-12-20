@@ -1,5 +1,5 @@
 import "./_runtime_warn.ts";
-import type { FastNodeApp } from "fastnode/types";
+import type { FastNodeApp } from "@khulnasoft/fastnode/types";
 import type { ServerRequest } from "srvx";
 import { H3Core } from "h3";
 import errorHandler from "#fastnode/virtual/error-handler";

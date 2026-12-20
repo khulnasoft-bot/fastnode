@@ -3,7 +3,7 @@ name: FastNode
 shortDescription: builds full-stack servers that deploy anywhere
 description: Add server API routes to any Vite apps and deploy with zero configuration on your favorite hosting platform.
 github: khulnasoft-bot/fastnode
-url: https://fastnode.build
+url: https://fastnode.khulnasoft.com
 themeColor: "pink"
 automd: true
 branch: main
@@ -12,8 +12,8 @@ versions:
     active: true
 socials:
   x: "https://x.com/khulnasoft-botdev"
-  bluesky: "https://bsky.app/profile/fastnode.build"
-  discord: https://discord.fastnode.build
+  bluesky: "https://bsky.app/profile/fastnode.khulnasoft.com"
+  discord: https://discord.fastnode.khulnasoft.com
 sponsors:
   api: https://sponsors.pi0.io/sponsors.json
 redirects:

@@ -5,8 +5,8 @@
     "dev": "fastnode dev"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "fastify": "^5.12.8",
-    "fastnode": "latest",
     "rolldown": "latest"
   }
 }

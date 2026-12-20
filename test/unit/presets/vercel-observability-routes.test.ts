@@ -4,7 +4,7 @@ import type {
   FastNodeEventHandler,
   NormalizedRouteRules,
   PrerenderRoute,
-} from "fastnode/types";
+} from "@khulnasoft/fastnode/types";
 
 import { getObservabilityRoutes } from "../../../src/presets/vercel/utils.ts";
 

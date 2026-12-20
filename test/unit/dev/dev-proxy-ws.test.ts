@@ -1,6 +1,6 @@
 import { createServer, request, type Server } from "node:http";
 import type { AddressInfo, Socket } from "node:net";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { FastNodeDevApp } from "../../../src/dev/app.ts";
 

@@ -35,7 +35,7 @@ When you deploy with Firebase App Hosting, the App Hosting preset is enabled aut
 You can customize the generated [App Hosting output bundle](https://github.com/firebase/apphosting-adapters#app-hosting-output-bundle) run configuration using the `firebase.appHosting` option in your FastNode config:
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   firebase: {

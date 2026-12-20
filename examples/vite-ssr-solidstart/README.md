@@ -13,7 +13,7 @@ Add the SolidStart and FastNode plugins to your Vite config.
 ```js [vite.config.ts]
 import { defineConfig } from "vite";
 import { solidStart } from "@solidjs/start/config";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [solidStart(), fastnode()],

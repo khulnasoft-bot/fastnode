@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import { pkgDir } from "#fastnode/meta";
 import { depPackageName } from "../../utils/_dep-path.ts";
@@ -44,7 +44,7 @@ export function missingRuntimeDepError(fastnode: FastNode, id: string): Error {
  * Resolves optional runtime dependencies (`unstorage`, `db0`) imported by the FastNode runtime.
  *
  * They are not dependencies of FastNode: they are resolved from the project and only installed
- * once a build actually imports them (e.g. `fastnode/kv` or `fastnode/database` is used).
+ * once a build actually imports them (e.g. `@khulnasoft/fastnode/kv` or `@khulnasoft/fastnode/database` is used).
  */
 export function runtimeDeps(fastnode: FastNode): Plugin {
   return {

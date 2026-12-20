@@ -4,7 +4,7 @@ import { resolve } from "pathe";
 import { writeFile } from "../_utils/fs.ts";
 import { deps } from "../../utils/_deps.ts";
 import { ensureDep } from "../../utils/dep.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 export async function setupAzureFunctions(fastnode: FastNode) {
   const azure = (fastnode.options.azure ??= {});

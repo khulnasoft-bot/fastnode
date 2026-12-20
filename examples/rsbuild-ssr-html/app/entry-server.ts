@@ -1,4 +1,4 @@
-import { fetch } from "fastnode";
+import { fetch } from "@khulnasoft/fastnode";
 
 export default {
   async fetch(req: Request) {

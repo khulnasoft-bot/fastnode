@@ -14,7 +14,7 @@ export type { ServerRequest, ServerRequestContext, ServerRuntimeContext } from "
  * (`middleware`, `plugins`, `error`) are not, as they would not apply to serverless presets or
  * `fastNodeApp.fetch`.
  *
- * @see https://fastnode.build/docs/server-entry
+ * @see https://fastnode.khulnasoft.com/docs/server-entry
  */
 export interface FastNodeServerEntry extends Pick<
   ServerOptions,

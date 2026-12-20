@@ -1,5 +1,5 @@
 import { HTTPError, defineHandler } from "h3";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { isLocalDevRequest } from "./_request.ts";
 
 export function createVFSHandler(fastnode: FastNode) {

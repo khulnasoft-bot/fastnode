@@ -2,7 +2,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { FastNodeConfig } from "fastnode/types";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { createFastNode } from "../../../src/core/fastnode.ts";
 import { getRollupConfig } from "../../../src/build/rollup/config.ts";
 import { getBundlerConfig } from "../../../src/build/vite/bundler.ts";

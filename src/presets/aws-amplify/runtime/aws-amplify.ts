@@ -1,5 +1,5 @@
 import "#fastnode/virtual/polyfills";
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 
 import { Server } from "node:http";
 import type { NodeHttp1Handler } from "srvx";

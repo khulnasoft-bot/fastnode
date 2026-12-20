@@ -1,4 +1,4 @@
-import type { FastNode, OXCOptions } from "fastnode/types";
+import type { FastNode, OXCOptions } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import { importOXC } from "../../utils/oxc.ts";
 import { RESOLVED_RE as rawModulesRE } from "./raw.ts";

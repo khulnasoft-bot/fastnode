@@ -1,5 +1,5 @@
 import type { EnvRunner } from "env-runner";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { loadRunner } from "env-runner";
 import { pkgDir } from "#fastnode/meta";
 import { fileURLToPath } from "node:url";

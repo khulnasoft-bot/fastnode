@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { H3Event } from "h3";
 import { HTTPError } from "h3";
 import { presetsDir } from "#fastnode/meta";

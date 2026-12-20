@@ -3,7 +3,7 @@ FastNode can instrument its request lifecycle through Node [diagnostics channels
 ## Enabling tracing
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   // Instrument the h3, srvx, unstorage and db0 tracing channels.

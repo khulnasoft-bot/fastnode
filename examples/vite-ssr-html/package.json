@@ -6,8 +6,8 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@tailwindcss/vite": "^4.3.5",
-    "fastnode": "latest",
     "tailwindcss": "^4.3.5",
     "vite": "latest"
   }

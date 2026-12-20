@@ -1,4 +1,4 @@
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import { defineConfig } from "vitest/config";
 
 // Inline projects resolve from the raw `test` config, before FastNode's defaults apply

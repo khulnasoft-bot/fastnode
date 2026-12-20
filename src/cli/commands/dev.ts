@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { defineCommand } from "citty";
 import { consola } from "consola";
 import { build, createFastNode, prepare } from "../../builder.ts";

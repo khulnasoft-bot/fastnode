@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "pathe";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import type { FastNodeConfig } from "fastnode/types";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 import * as rspack from "@rspack/core";
 import { build, createFastNode, prepare } from "../../../src/builder.ts";
 import { getRspackConfig } from "../../../src/build/rspack/config.ts";

@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import zlib from "node:zlib";
 import { beforeAll, describe, expect, it } from "vitest";
-import { build, createFastNode, prepare } from "fastnode/builder";
+import { build, createFastNode, prepare } from "@khulnasoft/fastnode/builder";
 
 // #4428: modules need a point to emit files into the public output dir that is late
 // enough to be after `copyPublicAssets()` and prerendering, but still early enough for

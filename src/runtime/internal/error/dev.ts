@@ -3,7 +3,7 @@ import { getRequestURL } from "h3";
 import { createErrorHeaders, defineErrorHandler } from "./utils.ts";
 import type { InternalHandlerResponse } from "./utils.ts";
 import { FastResponse } from "srvx";
-import type { FastNodeErrorHandler } from "fastnode/types";
+import type { FastNodeErrorHandler } from "@khulnasoft/fastnode/types";
 import { loadStackTrace } from "./_stack.ts";
 import { renderErrorANSI, renderErrorHTML } from "./_utils.ts";
 

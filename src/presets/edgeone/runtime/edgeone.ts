@@ -1,6 +1,6 @@
 import "#fastnode/virtual/polyfills";
 import { NodeRequest } from "srvx/node";
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 import type { IncomingMessage } from "node:http";
 
 const fastNodeApp = useFastNodeApp();

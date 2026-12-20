@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { isAbsolute } from "pathe";
 import type { Expression, Literal } from "estree";
-import type { FastNode, FastNodeEventHandler } from "fastnode/types";
+import type { FastNode, FastNodeEventHandler } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import type { Plugin as VitePlugin } from "vite";
 import { viteDepPaths } from "../vite/_import.ts";
@@ -15,7 +15,7 @@ export async function routeMeta(fastnode: FastNode) {
   let oxc = await importOXC({ dir: fastnode.options.rootDir, paths: viteDepPaths(fastnode) });
   return {
     name: "fastnode:route-meta",
-    // With `fastnode/vite`, the running `vite` is only known once its config is resolved
+    // With `@khulnasoft/fastnode/vite`, the running `vite` is only known once its config is resolved
     // (Vite only runs `buildStart` of the `client` environment in dev by default)
     perEnvironmentStartEndDuringDev: true,
     async buildStart() {

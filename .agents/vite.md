@@ -229,7 +229,7 @@ current evaluations.
 - Top-level `services` option (`vite.services` is an alias), resolved in `src/config/resolvers/services.ts`
 - `src/build/services.ts`: `entry-server` detection, server entry conflict check, default `ssr` renderer (`internal/routes/ssr-renderer.ts`)
 - `#fastnode/virtual/services` (`src/build/virtual/services.ts`) loads each service as reported by `fastnode._serviceLoader`; the Vite plugin sets it (`viteServiceLoader()`): `globalThis.__fastnode_vite_envs__[name]` in dev, the built output in production, the source entry with Vitest
-- Runtime API: `fetchService(name, input, init)` from `fastnode/services`; `fetchViteEnv()` (`fastnode/vite/runtime`) is an alias
+- Runtime API: `fetchService(name, input, init)` from `@khulnasoft/fastnode/services`; `fetchViteEnv()` (`@khulnasoft/fastnode/vite/runtime`) is an alias
 
 ## Dev vs Production
 
@@ -244,7 +244,7 @@ current evaluations.
 
 ## Vite Options
 
-`vite` FastNode config options (from inline plugin options, `fastnode` in Vite config or `fastnode.config.ts`;
+`vite` FastNode config options (from inline plugin options, `@khulnasoft/fastnode` in Vite config or `fastnode.config.ts`;
 read from `fastnode.options.vite`):
 - `assetsImport` (default: true) — `?assets` imports (ported from `@hiogawa/vite-plugin-fullstack`):
   `_assets.ts` (plugin), `_assets-dev.ts` (dev css collection, vite client css `<link>` HMR patches),
@@ -263,11 +263,11 @@ set by path since Vitest resolves named environments as packages). In this mode 
 starts (`devServer.runner` is set to `node-worker` before `build:before`, so runner-specific
 preset hooks such as the Cloudflare tracing bridge are skipped; tests run in Node.js): `fastnode`
 and service environments use Vite's default dev environment, and
-`configureServer`, `hotUpdate` and the service `fastnode/*` proxy are skipped. Service entries (e.g.
+`configureServer`, `hotUpdate` and the service `@khulnasoft/fastnode/*` proxy are skipped. Service entries (e.g.
 the SSR entry, still auto-detected despite Vitest's own `ssr` environment) are imported from the
 `fastnode` environment by `#fastnode/virtual/services` (`viteServiceLoader()`), as in production. The `vitest-setup.mjs` setup file
 creates the app lazily in `beforeAll` (after the test file's `vi.mock` calls) so `serverFetch` from
-`fastnode` works; it is an empty module in other environments. vm pools keep Vitest's default environment. Inline `test.projects` resolve from the raw `test`
+`@khulnasoft/fastnode` works; it is an empty module in other environments. vm pools keep Vitest's default environment. Inline `test.projects` resolve from the raw `test`
 config (captured before plugin `config` hooks), so `configureVitest` adds the setup file to each
 project; their environment must be set to `fastnode` explicitly.
 
@@ -282,7 +282,7 @@ restart itself (it ignores `configFileDependencies`).
 
 ## Key Connections
 
-- `src/vite.ts` — public export (`fastnode` plugin)
+- `src/vite.ts` — public export (`@khulnasoft/fastnode` plugin)
 - `src/build/build.ts` — dispatcher calls `viteBuild()`
 - `src/build/config.ts` — base build config
 - `src/build/plugins.ts` — base build plugins (virtual modules, WASM, externals, etc.)

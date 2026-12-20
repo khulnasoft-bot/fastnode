@@ -1,6 +1,6 @@
 import { promises as fsp } from "node:fs";
 import { defineFastNodePreset } from "../_utils/preset.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { join } from "pathe";
 import { unenvDeno } from "../deno/unenv/preset.ts";
 import { extendEnv } from "../../build/env.ts";
@@ -29,7 +29,7 @@ const netlify = defineFastNodePreset(
     prerender: {
       // Prevents an unnecessary redirect from /page/ to /page when accessing prerendered content.
       // Reference: https://answers.netlify.com/t/support-guide-how-can-i-alter-trailing-slash-behaviour-in-my-urls-will-enabling-pretty-urls-help/31191
-      // Reference: https://fastnode.build/config/routing#prerender
+      // Reference: https://fastnode.khulnasoft.com/config/routing#prerender
       autoSubfolderIndex: false,
     },
     rollupConfig: {
@@ -72,7 +72,7 @@ const netlifyEdge = defineFastNodePreset(
     prerender: {
       // Prevents an unnecessary redirect from /page/ to /page when accessing prerendered content.
       // Reference: https://answers.netlify.com/t/support-guide-how-can-i-alter-trailing-slash-behaviour-in-my-urls-will-enabling-pretty-urls-help/31191
-      // Reference: https://fastnode.build/config/routing#prerender
+      // Reference: https://fastnode.khulnasoft.com/config/routing#prerender
       autoSubfolderIndex: false,
     },
     rollupConfig: {
@@ -116,7 +116,7 @@ const netlifyStatic = defineFastNodePreset(
     prerender: {
       // Prevents an unnecessary redirect from /page/ to /page when accessing prerendered content.
       // Reference: https://answers.netlify.com/t/support-guide-how-can-i-alter-trailing-slash-behaviour-in-my-urls-will-enabling-pretty-urls-help/31191
-      // Reference: https://fastnode.build/config/routing#prerender
+      // Reference: https://fastnode.khulnasoft.com/config/routing#prerender
       autoSubfolderIndex: false,
     },
     commands: {

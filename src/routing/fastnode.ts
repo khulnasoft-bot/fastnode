@@ -1,4 +1,8 @@
-import type { FastNode, FastNodeEventHandler, NormalizedRouteRules } from "fastnode/types";
+import type {
+  FastNode,
+  FastNodeEventHandler,
+  NormalizedRouteRules,
+} from "@khulnasoft/fastnode/types";
 
 import { join } from "pathe";
 import { runtimeDir } from "#fastnode/meta";

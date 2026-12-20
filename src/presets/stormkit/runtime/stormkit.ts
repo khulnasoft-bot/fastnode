@@ -1,5 +1,5 @@
 import "#fastnode/virtual/polyfills";
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 
 import type { Handler } from "aws-lambda";
 import type { ServerRequest } from "srvx";

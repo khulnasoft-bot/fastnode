@@ -1,4 +1,4 @@
-import { fetchViteEnv } from "fastnode/vite/runtime";
+import { fetchViteEnv } from "@khulnasoft/fastnode/vite/runtime";
 import "./server.css";
 import clientAssets from "./entry-client.ts?assets=client";
 import serverAssets from "./entry-server.ts?assets=ssr";

@@ -5,7 +5,7 @@ import type { ViteDevServer } from "vite";
 import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from "vitest";
 import { consola } from "consola";
 import { fastnode } from "../../src/vite.ts";
-import type { FastNodeConfig } from "fastnode/types";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 
 const oxcPaths = vi.hoisted(() => [] as (Record<string, string> | undefined)[]);
 vi.mock("../../src/utils/oxc.ts", async (importOriginal) => {

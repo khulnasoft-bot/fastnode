@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { existsSync } from "node:fs";
 import { resolve } from "pathe";
 import { compressPublicAssets } from "../utils/compress.ts";
@@ -85,7 +85,7 @@ function watchPublicDirs(fastnode: FastNode) {
   fastnode.hooks.hook("close", () => watcher.close());
 }
 
-// Services are built by a builder integration (e.g. `fastnode/vite`), which sets `_serviceLoader`
+// Services are built by a builder integration (e.g. `@khulnasoft/fastnode/vite`), which sets `_serviceLoader`
 function warnUnbuiltServices(fastnode: FastNode) {
   const names = Object.keys({ ...fastnode.options.vite?.services, ...fastnode.options.services });
   const { builder } = fastnode.options;

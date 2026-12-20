@@ -7,16 +7,16 @@ export const RUNTIME_MODULES_ID = "#fastnode/virtual/rsbuild-runtime-modules";
 /** Runtime modules shared with services (one instance, from the FastNode server). */
 export const FASTNODE_RUNTIME_IDS = [
   ASSETS_ID,
-  "fastnode",
-  "fastnode/app",
-  "fastnode/cache",
-  "fastnode/context",
-  "fastnode/database",
-  "fastnode/kv",
-  "fastnode/runtime-config",
-  "fastnode/services",
-  "fastnode/storage",
-  "fastnode/task",
+  "@khulnasoft/fastnode",
+  "@khulnasoft/fastnode/app",
+  "@khulnasoft/fastnode/cache",
+  "@khulnasoft/fastnode/context",
+  "@khulnasoft/fastnode/database",
+  "@khulnasoft/fastnode/kv",
+  "@khulnasoft/fastnode/runtime-config",
+  "@khulnasoft/fastnode/services",
+  "@khulnasoft/fastnode/storage",
+  "@khulnasoft/fastnode/task",
 ];
 
 /**

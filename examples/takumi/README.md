@@ -5,7 +5,7 @@ Generate dynamic [Open Graph](https://ogp.me/) images from a FastNode route usin
 Build the node tree with Takumi [helpers](https://takumi.kane.tw/docs/helpers) — no JSX setup needed. FastNode handlers can return a `Response`, so return an `ImageResponse` directly. The handler awaits `response.ready` and adds a `Server-Timing` header so callers can see how long the render took:
 
 ```ts [routes/og.png.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import { container, text } from "takumi-js/helpers";
 import ImageResponse from "takumi-js/response";
 

@@ -33,7 +33,7 @@ console.log("ready:" + server.resolvedUrls.local[0]);
     writeFileSync(
       scripts.fastnode,
       /* js */ `
-import { build, createDevServer, createFastNode, prepare } from ${JSON.stringify(import.meta.resolve("fastnode/builder"))};
+import { build, createDevServer, createFastNode, prepare } from ${JSON.stringify(import.meta.resolve("@khulnasoft/fastnode/builder"))};
 const fastnode = await createFastNode({
   rootDir: ${JSON.stringify(rootDir)},
   buildDir: ${JSON.stringify(join(tmpDir, ".fastnode"))},

@@ -6,7 +6,7 @@
     "dev": "vite dev"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "vite": "latest"
   }
 }

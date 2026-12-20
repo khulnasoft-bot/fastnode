@@ -2,7 +2,7 @@ import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "pathe";
 import { describe, expect, it, vi } from "vitest";
-import type { FastNode, FastNodeOptions } from "fastnode/types";
+import type { FastNode, FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { resolveCacheOptions } from "../../../src/config/resolvers/cache.ts";
 import cache from "../../../src/build/virtual/cache.ts";
 import { createFSCacheStorage } from "../../../src/runtime/internal/cache-fs.ts";

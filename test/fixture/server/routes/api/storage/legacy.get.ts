@@ -1,5 +1,5 @@
-import { defineHandler } from "fastnode/h3";
-import { useStorage } from "fastnode/storage";
+import { defineHandler } from "@khulnasoft/fastnode/h3";
+import { useStorage } from "@khulnasoft/fastnode/storage";
 
 export default defineHandler(async (event) => {
   const base = event.url.searchParams.get("base") || "";

@@ -1,5 +1,5 @@
 import { defineConfig } from "@rsbuild/core";
-import { fastnode } from "fastnode/rsbuild";
+import { fastnode } from "@khulnasoft/fastnode/rsbuild";
 
 export default defineConfig({
   source: {

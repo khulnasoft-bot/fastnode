@@ -22,7 +22,7 @@ export const projectTemplates: ProjectTemplate[] = [
         "`index.html` + `app/` are the frontend; `index.html` is also served for any unmatched route. Scripts: `dev` (`vite dev`; `fastnode dev` does not run Vite), `build` (outputs `.output/`), `preview`."
       ),
       "vite.config.ts": `import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [fastnode()],
@@ -74,7 +74,7 @@ button.addEventListener("click", async () => {
       "AGENTS.md": agentsMD(
         'Scripts: `dev`, `build` (bundles into `.output/` with Rspack, experimental `builder: "rspack"`; run with `node .output/server/index.mjs`), `preview`.'
       ),
-      "fastnode.config.ts": `import { defineConfig } from "fastnode";
+      "fastnode.config.ts": `import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./server",
@@ -94,7 +94,7 @@ export default defineConfig({
       "AGENTS.md": agentsMD(
         "Scripts: `dev` and `start` run the `server/` sources directly without a build (experimental `builder: false`; `fastnode build` is not supported)."
       ),
-      "fastnode.config.ts": `import { defineConfig } from "fastnode";
+      "fastnode.config.ts": `import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./server",
@@ -107,20 +107,20 @@ export default defineConfig({
 ];
 
 export const sharedFiles: Record<string, string> = {
-  "fastnode.config.ts": `import { defineConfig } from "fastnode";
+  "fastnode.config.ts": `import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./server",
 });
 `,
-  "server/api/hello.ts": `import { defineHandler } from "fastnode";
+  "server/api/hello.ts": `import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => {
   return { message: "Hello from FastNode!" };
 });
 `,
   "tsconfig.json": `{
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 `,
   ".gitignore": `node_modules
@@ -150,13 +150,13 @@ function landingHTML(): string {
 }
 
 function agentsMD(templateNotes: string): string {
-  return `This is a [FastNode](https://fastnode.build) v3 server project (built on H3 v2). FastNode v3 differs a lot from v2 and your knowledge is likely outdated: read https://fastnode.build/llms.txt (index of Markdown docs), especially \`docs/utils.md\` (imports) and \`docs/migration.md\` (v2 differences).
+  return `This is a [FastNode](https://fastnode.khulnasoft.com) v3 server project (built on H3 v2). FastNode v3 differs a lot from v2 and your knowledge is likely outdated: read https://fastnode.khulnasoft.com/llms.txt (index of Markdown docs), especially \`docs/utils.md\` (imports) and \`docs/migration.md\` (v2 differences).
 
 - \`server/\` is the server directory (\`serverDir\`); create subdirectories as needed: \`api/\` (routes under \`/api\`), \`routes/\`, \`middleware/\`, \`plugins/\` and \`assets/\` (server assets). File paths map to URLs: \`server/api/users/[id].get.ts\` is \`GET /api/users/:id\`.
 - \`public/\` (project root) holds static files.
-- No auto-imports: import \`defineHandler\`, \`HTTPError\`, ... from \`"fastnode"\`, H3 utilities (\`getQuery\`, \`readBody\`, ...) from \`"fastnode/h3"\`, and your own helpers (e.g. \`server/utils/\`) with relative imports.
+- No auto-imports: import \`defineHandler\`, \`HTTPError\`, ... from \`"@khulnasoft/fastnode"\`, H3 utilities (\`getQuery\`, \`readBody\`, ...) from \`"@khulnasoft/fastnode/h3"\`, and your own helpers (e.g. \`server/utils/\`) with relative imports.
 - Handlers receive an H3 v2 event (\`event.req\` is a web \`Request\`, \`event.url\` a \`URL\`) and return JSON, a string or a \`Response\`.
 - ${templateNotes}
-- Testing: \`npx fastnode fetch /api/hello\` sends one request to the server sources (or to the running dev server) and prints the response, no build needed (curl-like options: \`-X\`, \`-H\`, \`--json\`, \`-i\`). \`npx fastnode serve\` starts the server from the sources.
+- Testing: \`npx @khulnasoft/fastnode fetch /api/hello\` sends one request to the server sources (or to the running dev server) and prints the response, no build needed (curl-like options: \`-X\`, \`-H\`, \`--json\`, \`-i\`). \`npx @khulnasoft/fastnode serve\` starts the server from the sources.
 `;
 }

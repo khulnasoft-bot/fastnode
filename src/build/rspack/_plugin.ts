@@ -5,7 +5,7 @@ import type {
   LoaderContext,
   RspackPluginInstance,
 } from "@rspack/core";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import { join } from "pathe";
 import { runtimeDir } from "#fastnode/meta";

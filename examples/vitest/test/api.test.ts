@@ -1,6 +1,6 @@
 import { beforeEach, expect, test } from "vitest";
-import { serverFetch } from "fastnode";
-import { useKV } from "fastnode/kv";
+import { serverFetch } from "@khulnasoft/fastnode";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 beforeEach(async () => {
   await useKV().removeItem("visits");

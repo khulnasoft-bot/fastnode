@@ -15,7 +15,7 @@ Integration with this provider is possible with [zero configuration](/deploy#zer
 The following shows an example `fastnode.config.ts` file for deploying a FastNode app to Cloudflare Workers.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
     preset: "cloudflare_module"
@@ -100,7 +100,7 @@ Declare the binding and Durable Object export in your Wrangler configuration:
 Access the binding from a FastNode handler:
 
 ```ts [routes/counter.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 export default defineHandler((event) => {
   const { COUNTER } = event.req.runtime!.cloudflare!.env;
@@ -155,7 +155,7 @@ Declare them in your Wrangler configuration, with a `workflows` binding or an `e
 When using [FastNode tasks](/docs/tasks) with `scheduledTasks`, FastNode automatically generates [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) in the wrangler config at build time.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   preset: "cloudflare_module",
@@ -210,7 +210,7 @@ The `cloudflare_durable` preset is deprecated and builds the same output as `clo
 When the experimental [`tracingChannel`](/config/advanced#tracingchannel) option is enabled, the Cloudflare presets report FastNode's tracing-channel events (h3 routes and middleware, srvx, unstorage operations, db0 queries, …) as [custom spans](https://developers.cloudflare.com/workers/observability/traces/custom-spans/), alongside Cloudflare's automatic instrumentation (fetch calls, KV reads, D1 queries, …), with no OpenTelemetry SDK required.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   preset: "cloudflare_module",
@@ -247,7 +247,7 @@ Cloudflare [Workers](#cloudflare-workers) is the new recommended preset for depl
 The following shows an example `fastnode.config.ts` file for deploying a FastNode app to Cloudflare Pages.
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
     preset: "cloudflare_pages"
@@ -298,8 +298,8 @@ Make sure to only access environment variables **within the event lifecycle** an
 **Example:** If you have set the `SECRET` and `FASTNODE_HELLO_THERE` environment variables, you can access them in the following ways:
 
 ```ts
-import { defineHandler } from "fastnode";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 
 console.log(process.env.SECRET) // note that this is in the global scope! so it doesn't actually work and the variable is undefined!
 
@@ -402,7 +402,7 @@ FastNode provides high-level APIs for primitives such as [KV Storage](/docs/stor
 You can access bindings from the request event via `event.req.runtime.cloudflare.env`. For example, this is how you can access a D1 binding:
 
 ```ts
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 
 defineHandler(async (event) => {
   const { env } = event.req.runtime.cloudflare
@@ -417,7 +417,7 @@ FastNode calls the [server entry](/docs/server-entry)'s `fetch` with the request
 
 ```ts [server.ts]
 import { Hono } from "hono";
-import type { ServerRequest } from "fastnode/types";
+import type { ServerRequest } from "@khulnasoft/fastnode/types";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -458,7 +458,7 @@ Include the generated file in your `tsconfig.json`. It also provides the runtime
 Bindings imported from `cloudflare:workers` are typed automatically:
 
 ```ts
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import { env } from "cloudflare:workers";
 
 export default defineHandler(async () => {
@@ -540,7 +540,7 @@ id = "xxx"
 Alternatively, you can define bindings inline in your `fastnode.config.ts` using the `cloudflare.wrangler` option (it accepts the same shape as `wrangler.json`):
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   preset: "cloudflare_module",
@@ -573,7 +573,7 @@ A few things differ from `wrangler dev`:
 If you have multiple Wrangler environments, you can specify which one to use during local dev emulation with the `cloudflare.wranglerEnv` option:
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   preset: 'cloudflare_module',

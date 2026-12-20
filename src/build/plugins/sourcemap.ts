@@ -1,5 +1,5 @@
 import type { ExistingRawSourceMap, Plugin } from "rollup";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 // Ids of virtual modules already namespaced by their own plugins
 const VIRTUAL_PREFIX_RE = /(?:^|\/)(virtual:.+)$/;

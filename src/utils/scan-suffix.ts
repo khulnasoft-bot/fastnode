@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeEventHandler } from "fastnode/types";
+import type { FastNode, FastNodeEventHandler } from "@khulnasoft/fastnode/types";
 import mime from "mime";
 
 // prettier-ignore

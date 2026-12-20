@@ -13,7 +13,7 @@ icon: i-lucide-image
 ::code-tree{defaultValue="routes/og.png.ts" expandAll}
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 export default defineConfig({
   serverDir: "./",
@@ -176,7 +176,7 @@ export default defineConfig({
     "preview": "node .output/server/index.mjs"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "takumi-js": "^2.22.1",
     "vite": "latest"
   }
@@ -185,13 +185,13 @@ export default defineConfig({
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({
   plugins: [fastnode()],
@@ -199,7 +199,7 @@ export default defineConfig({
 ```
 
 ```ts [routes/og.png.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import { container, text } from "takumi-js/helpers";
 import ImageResponse from "takumi-js/response";
 
@@ -497,7 +497,7 @@ Generate dynamic [Open Graph](https://ogp.me/) images from a FastNode route usin
 Build the node tree with Takumi [helpers](https://takumi.kane.tw/docs/helpers) — no JSX setup needed. FastNode handlers can return a `Response`, so return an `ImageResponse` directly. The handler awaits `response.ready` and adds a `Server-Timing` header so callers can see how long the render took:
 
 ```ts [routes/og.png.ts]
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import { container, text } from "takumi-js/helpers";
 import ImageResponse from "takumi-js/response";
 

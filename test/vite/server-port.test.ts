@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import type { UserConfig } from "vite";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { fastnode } from "../../src/vite.ts";
 

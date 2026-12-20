@@ -6,7 +6,7 @@
     "preview": "rsbuild preview"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.3.10",
-    "fastnode": "latest"
+    "@khulnasoft/fastnode": "latest",
+    "@rsbuild/core": "^2.3.10"
   }
 }

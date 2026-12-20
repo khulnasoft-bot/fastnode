@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { defineHandler, HTTPError } from "fastnode/h3";
+import { defineHandler, HTTPError } from "@khulnasoft/fastnode/h3";
 import { runCronTasks, runTask } from "#fastnode/runtime/task";
 import { SCHEDULE_EVENT_TYPE } from "./schedule-handler.ts";
 

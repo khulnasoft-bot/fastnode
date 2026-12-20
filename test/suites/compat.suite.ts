@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { resolve, join } from "pathe";
-import { build } from "fastnode/builder";
+import { build } from "@khulnasoft/fastnode/builder";
 import type { CallHandler, Context } from "../tests.ts";
 
 export function compatSuite(ctx: Context, callHandler: CallHandler) {

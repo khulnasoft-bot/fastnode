@@ -13,7 +13,7 @@ icon: i-lucide-alert-circle
 ::code-tree{defaultValue="error.ts" expandAll}
 
 ```ts [error.ts]
-import { defineErrorHandler } from "fastnode";
+import { defineErrorHandler } from "@khulnasoft/fastnode";
 
 export default defineErrorHandler((error, _event) => {
   return new Response(`Custom Error Handler: ${error.message}`, {
@@ -24,7 +24,7 @@ export default defineErrorHandler((error, _event) => {
 ```
 
 ```ts [fastnode.config.ts]
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 // import errorHandler from "./error";
 
 export default defineConfig({
@@ -41,14 +41,14 @@ export default defineConfig({
     "build": "fastnode build"
   },
   "devDependencies": {
-    "fastnode": "latest",
+    "@khulnasoft/fastnode": "latest",
     "rolldown": "latest"
   }
 }
 ```
 
 ```ts [server.ts]
-import { defineHandler, HTTPError } from "fastnode";
+import { defineHandler, HTTPError } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => {
   throw new HTTPError("Example Error!", { status: 500 });
@@ -57,13 +57,13 @@ export default defineHandler(() => {
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
 ```ts [vite.config.ts]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig({ plugins: [fastnode()] });
 ```
@@ -81,7 +81,7 @@ This example shows how to intercept all errors and return a custom response form
 Create an `error.ts` file in your project root to define the global error handler:
 
 ```ts [error.ts]
-import { defineErrorHandler } from "fastnode";
+import { defineErrorHandler } from "@khulnasoft/fastnode";
 
 export default defineErrorHandler((error, _event) => {
   return new Response(`Custom Error Handler: ${error.message}`, {
@@ -98,7 +98,7 @@ The handler receives the thrown error and the H3 event object. You can use the e
 The main handler throws an error to demonstrate the custom error handler:
 
 ```ts [server.ts]
-import { defineHandler, HTTPError } from "fastnode";
+import { defineHandler, HTTPError } from "@khulnasoft/fastnode";
 
 export default defineHandler(() => {
   throw new HTTPError("Example Error!", { status: 500 });

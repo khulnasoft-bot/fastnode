@@ -3,14 +3,14 @@ import { readdir, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "pathe";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { build, copyPublicAssets, createFastNode, prepare } from "../../../src/builder.ts";
 import { getDepMeta } from "../../../src/utils/_deps.ts";
 import * as dep from "../../../src/utils/dep.ts";
 
 vi.mock("../../../src/utils/dep.ts", { spy: true });
 
-// The vite builder loads `fastnode/vite` from `dist/`, so it would not use (or mock) the sources here
+// The vite builder loads `@khulnasoft/fastnode/vite` from `dist/`, so it would not use (or mock) the sources here
 const builders = ["rolldown", "rollup"] as const;
 
 // With the defaults of the dependency manifest applied

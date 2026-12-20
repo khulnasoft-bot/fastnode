@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { createHooks } from "hookable";
 import { describe, expect, it, vi } from "vitest";
 

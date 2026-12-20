@@ -1,5 +1,5 @@
-import type { FastNode } from "fastnode/types";
-import { build, createDevServer, createFastNode } from "fastnode/builder";
+import type { FastNode } from "@khulnasoft/fastnode/types";
+import { build, createDevServer, createFastNode } from "@khulnasoft/fastnode/builder";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";

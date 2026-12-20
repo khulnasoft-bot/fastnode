@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import mime from "mime";
 import { writeFile } from "../utils/fs.ts";
-import type { FastNode, NormalizedRouteRules, PrerenderRoute } from "fastnode/types";
+import type { FastNode, NormalizedRouteRules, PrerenderRoute } from "@khulnasoft/fastnode/types";
 import { join } from "pathe";
 import { joinURL, withBase, withoutBase } from "ufo";
 import { toRequest, type HTTPError } from "h3";

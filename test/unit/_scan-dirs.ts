@@ -116,7 +116,7 @@ export function writeFiles(rootDir: string, files: Record<string, string>) {
 export const publicAssetCase = {
   files: {
     "public/asset.txt": "asset",
-    "routes/internal.ts": `import { serverFetch } from "fastnode";
+    "routes/internal.ts": `import { serverFetch } from "@khulnasoft/fastnode";
 export default () => serverFetch("/asset.txt");`,
   },
   file: "public/asset.txt",

@@ -8,7 +8,7 @@ type MaybeArray<T> = T | T[];
  * Route-level metadata attached to event handlers.
  *
  * @experimental
- * @see https://fastnode.build/docs/routing
+ * @see https://fastnode.khulnasoft.com/docs/routing
  */
 export interface FastNodeRouteMeta {
   openAPI?: OperationObject & {
@@ -54,8 +54,8 @@ export type EventHandlerFormat = "web" | "node";
  * Handlers are file references that the bundler imports and transforms.
  * For runtime-only handlers in development, use {@link FastNodeDevEventHandler}.
  *
- * @see https://fastnode.build/config/routing#handlers
- * @see https://fastnode.build/docs/routing
+ * @see https://fastnode.khulnasoft.com/config/routing#handlers
+ * @see https://fastnode.khulnasoft.com/docs/routing
  */
 export interface FastNodeEventHandler extends FastNodeHandlerCommon {
   /**
@@ -116,7 +116,7 @@ export interface FastNodeEventHandler extends FastNodeHandlerCommon {
  * These handlers are available only during `fastnode dev` and are not
  * included in production builds.
  *
- * @see https://fastnode.build/config/routing#devhandlers
+ * @see https://fastnode.khulnasoft.com/config/routing#devhandlers
  */
 export interface FastNodeDevEventHandler extends FastNodeHandlerCommon {
   /**
@@ -133,7 +133,7 @@ type MaybePromise<T> = T | Promise<T>;
  * Receives the error, the H3 event, and a helper object containing the
  * `defaultHandler` for fallback rendering.
  *
- * @see https://fastnode.build/config/routing#errorhandler
+ * @see https://fastnode.khulnasoft.com/config/routing#errorhandler
  */
 export type FastNodeErrorHandler = (
   error: HTTPError,

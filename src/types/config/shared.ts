@@ -5,7 +5,7 @@ import type { RouteRuleConfig } from "../route-rules.ts";
 /**
  * Options for the optional dependencies FastNode installs on demand.
  *
- * @see https://fastnode.build/config/build#deps
+ * @see https://fastnode.khulnasoft.com/config/build#deps
  */
 export interface FastNodeDepsOptions {
   /**
@@ -33,9 +33,9 @@ export interface FastNodeDepsOptions {
 }
 
 /**
- * Server entry exporting a `fetch` handler, fetched with `fetchService()` from `fastnode/services`.
+ * Server entry exporting a `fetch` handler, fetched with `fetchService()` from `@khulnasoft/fastnode/services`.
  *
- * @see https://fastnode.build/config/build#services
+ * @see https://fastnode.khulnasoft.com/config/build#services
  */
 export interface FastNodeServiceConfig {
   /** Path to the service entry. */
@@ -51,8 +51,8 @@ export type ViteServiceConfig = FastNodeServiceConfig;
  * Configuration for a public asset directory served in development and
  * bundled in production.
  *
- * @see https://fastnode.build/config/assets#publicassets
- * @see https://fastnode.build/docs/assets
+ * @see https://fastnode.khulnasoft.com/config/assets#publicassets
+ * @see https://fastnode.khulnasoft.com/docs/assets
  */
 export interface PublicAssetDir {
   /** URL prefix under which these assets are served. */
@@ -79,7 +79,7 @@ export interface PublicAssetDir {
 /**
  * Pre-compression options for public assets and prerendered routes.
  *
- * @see https://fastnode.build/config/assets#compresspublicassets
+ * @see https://fastnode.khulnasoft.com/config/assets#compresspublicassets
  */
 export interface CompressOptions {
   /** Enable gzip pre-compression. */
@@ -105,8 +105,8 @@ export interface BrotliCompressOptions {
 /**
  * Configuration for a server-side asset directory bundled at build time.
  *
- * @see https://fastnode.build/config/assets#serverassets
- * @see https://fastnode.build/docs/assets#server-assets
+ * @see https://fastnode.khulnasoft.com/config/assets#serverassets
+ * @see https://fastnode.khulnasoft.com/docs/assets#server-assets
  */
 export interface ServerAssetDir {
   /** Logical name used to access the asset group at runtime. */
@@ -122,7 +122,7 @@ export interface ServerAssetDir {
 /**
  * Tracing channel options.
  *
- * @see https://fastnode.build/config/advanced#tracingchannel
+ * @see https://fastnode.khulnasoft.com/config/advanced#tracingchannel
  */
 export interface TracingChannelOptions {
   srvx?: boolean;
@@ -160,7 +160,7 @@ export interface LegacyUnenvPreset {
  * the `FASTNODE_` prefix. An alternative prefix can be configured via
  * `fastnode.envPrefix` or `FASTNODE_ENV_PREFIX`.
  *
- * @see https://fastnode.build/config/general#runtimeconfig
+ * @see https://fastnode.khulnasoft.com/config/general#runtimeconfig
  */
 export interface FastNodeRuntimeConfig {
   fastnode?: {

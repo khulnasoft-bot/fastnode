@@ -2,7 +2,7 @@ import { lstat, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs
 import { tmpdir } from "node:os";
 import { dirname, join } from "pathe";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import type { FastNode, FastNodeOptions } from "fastnode/types";
+import type { FastNode, FastNodeOptions } from "@khulnasoft/fastnode/types";
 
 import { generateFunctionFiles } from "../../../src/presets/vercel/utils.ts";
 

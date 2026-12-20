@@ -1,4 +1,4 @@
-import type { CompressOptions, FastNode } from "fastnode/types";
+import type { CompressOptions, FastNode } from "@khulnasoft/fastnode/types";
 import type { H3Event, HTTPHandler } from "h3";
 import type { Hooks } from "crossws";
 import type { IncomingMessage } from "node:http";

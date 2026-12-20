@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { joinURL } from "ufo";
 import type { AmplifyDeployManifest, AmplifyRoute, AmplifyRouteTarget } from "./types.ts";
 

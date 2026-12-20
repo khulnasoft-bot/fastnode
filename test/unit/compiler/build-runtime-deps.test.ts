@@ -8,7 +8,7 @@ import { glob } from "tinyglobby";
 import { parseAst } from "rolldown/parseAst";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import * as exsolve from "exsolve";
-import type { FastNodeConfig } from "fastnode/types";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { build, createFastNode, prepare } from "../../../src/builder.ts";
 import { getDepMeta } from "../../../src/utils/_deps.ts";
 import * as dep from "../../../src/utils/dep.ts";
@@ -16,7 +16,7 @@ import * as dep from "../../../src/utils/dep.ts";
 vi.mock("../../../src/utils/dep.ts", { spy: true });
 vi.mock("exsolve", { spy: true });
 
-// The vite builder loads `fastnode/vite` from `dist/`, so it would not use (or mock) the sources here
+// The vite builder loads `@khulnasoft/fastnode/vite` from `dist/`, so it would not use (or mock) the sources here
 const builders = ["rolldown", "rollup"] as const;
 
 // Config resolvers import (`importDep`), the bundler only resolves (`ensureDep`)
@@ -88,10 +88,10 @@ describe.each(builders)("optional runtime dependencies (%s)", (builder) => {
     expect(depCalls("db0")).toEqual([]);
   });
 
-  it("requires unstorage when `fastnode/kv` is imported", async () => {
+  it("requires unstorage when `@khulnasoft/fastnode/kv` is imported", async () => {
     const code = await buildApp(
       builder,
-      `import { useKV } from "fastnode/kv";\nexport default { fetch: async () => new Response(String(await useKV().getItem("foo"))) };`
+      `import { useKV } from "@khulnasoft/fastnode/kv";\nexport default { fetch: async () => new Response(String(await useKV().getItem("foo"))) };`
     );
     // Once per import (`unstorage`, `unstorage/tracing`), `ensureDep` installs only once
     expect(depCalls("unstorage")).not.toEqual([]);
@@ -99,7 +99,7 @@ describe.each(builders)("optional runtime dependencies (%s)", (builder) => {
       depCalls("unstorage").map(() => [
         expect.objectContaining({
           autoInstall: true,
-          reason: expect.stringContaining("fastnode/kv"),
+          reason: expect.stringContaining("@khulnasoft/fastnode/kv"),
         }),
       ])
     );
@@ -114,16 +114,16 @@ describe.each(builders)("optional runtime dependencies (%s)", (builder) => {
     expect(uncachedLookups).toEqual([]);
   });
 
-  it("requires db0 when `fastnode/database` is imported", async () => {
+  it("requires db0 when `@khulnasoft/fastnode/database` is imported", async () => {
     await buildApp(
       builder,
-      `import { useDatabase } from "fastnode/database";\nexport default { fetch: () => new Response(typeof useDatabase) };`
+      `import { useDatabase } from "@khulnasoft/fastnode/database";\nexport default { fetch: () => new Response(typeof useDatabase) };`
     );
     expect(depCalls("db0")).toEqual([
       [
         expect.objectContaining({
           autoInstall: true,
-          reason: expect.stringContaining("fastnode/database"),
+          reason: expect.stringContaining("@khulnasoft/fastnode/database"),
         }),
       ],
     ]);
@@ -133,7 +133,7 @@ describe.each(builders)("optional runtime dependencies (%s)", (builder) => {
   it("bundles ocache (a dependency) without installing it", async () => {
     const code = await buildApp(
       builder,
-      `import { defineCachedFunction } from "fastnode/cache";\nconst cached = defineCachedFunction(() => "ok", { maxAge: 60 });\nexport default { fetch: async () => new Response(await cached()) };`,
+      `import { defineCachedFunction } from "@khulnasoft/fastnode/cache";\nconst cached = defineCachedFunction(() => "ok", { maxAge: 60 });\nexport default { fetch: async () => new Response(await cached()) };`,
       { routeRules: { "/**": { swr: 60 } } }
     );
     expect(depCalls("ocache")).toEqual([]);
@@ -191,7 +191,7 @@ describe.each(builders)("optional runtime dependencies (%s)", (builder) => {
     await expect(
       buildApp(
         builder,
-        `import { useKV } from "fastnode/kv";\nexport default { fetch: () => new Response(typeof useKV) };`
+        `import { useKV } from "@khulnasoft/fastnode/kv";\nexport default { fetch: () => new Response(typeof useKV) };`
       )
     ).rejects.toThrow(/`unstorage` is not installed[\s\S]*fastnode\/kv/);
   });

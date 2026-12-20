@@ -3,8 +3,8 @@ Test your server routes with [Vitest](https://vitest.dev). Vitest picks up the `
 ## Routes
 
 ```ts [api/hello.ts]
-import { defineHandler } from "fastnode";
-import { useRuntimeConfig } from "fastnode/runtime-config";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
 
 export default defineHandler(() => {
   const { greeting } = useRuntimeConfig();
@@ -13,8 +13,8 @@ export default defineHandler(() => {
 ```
 
 ```ts [api/visits.ts]
-import { defineHandler } from "fastnode";
-import { useKV } from "fastnode/kv";
+import { defineHandler } from "@khulnasoft/fastnode";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 export default defineHandler(async () => {
   const kv = useKV<number>();
@@ -28,8 +28,8 @@ export default defineHandler(async () => {
 
 ```ts [test/api.test.ts]
 import { beforeEach, expect, test } from "vitest";
-import { serverFetch } from "fastnode";
-import { useKV } from "fastnode/kv";
+import { serverFetch } from "@khulnasoft/fastnode";
+import { useKV } from "@khulnasoft/fastnode/kv";
 
 beforeEach(async () => {
   await useKV().removeItem("visits");

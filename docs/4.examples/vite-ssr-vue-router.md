@@ -21,8 +21,8 @@ icon: i-logos-vue
     "preview": "vite preview"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@vitejs/plugin-vue": "^6.1.1",
-    "fastnode": "latest",
     "unhead": "^3.5.5",
     "vite": "latest",
     "vite-plugin-devtools-json": "^1.1.2",
@@ -34,7 +34,7 @@ icon: i-logos-vue
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig"
+  "extends": "@khulnasoft/fastnode/tsconfig"
 }
 ```
 
@@ -42,7 +42,7 @@ icon: i-logos-vue
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite";
 import devtoolsJson from "vite-plugin-devtools-json";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig((_env) => ({
   plugins: [vue({ exclude: /\?assets/ }), devtoolsJson(), fastnode()],
@@ -389,7 +389,7 @@ Add the FastNode and Vue plugins to your Vite config. Define both `client` and `
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite";
 import devtoolsJson from "vite-plugin-devtools-json";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 
 export default defineConfig((_env) => ({
   plugins: [vue({ exclude: /\?assets/ }), devtoolsJson(), fastnode()],

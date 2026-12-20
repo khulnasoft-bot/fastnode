@@ -1,4 +1,4 @@
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import { defineConfig } from "vite";
 
 // Tests run in Node.js, without the `miniflare` runner of the preset

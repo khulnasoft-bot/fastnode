@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { camelCase } from "scule";
 import { resolveDatabaseConnections } from "../../utils/database.ts";
 import type { DatabaseConnection } from "../../utils/database.ts";

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
 import { describe, expect, it, vi } from "vitest";
-import type { FastNode, FastNodeOptions } from "fastnode/types";
+import type { FastNode, FastNodeOptions } from "@khulnasoft/fastnode/types";
 import { legacyUnenvLayers, resolveUnenv } from "../../../src/config/resolvers/unenv.ts";
 import { resolveBuildEnv } from "../../../src/build/env.ts";
 
@@ -102,7 +102,9 @@ describe("resolveBuildEnv", () => {
       writeFileSync(join(otherDir, "dist/runtime/fastnode.mjs"), "");
       const env = await resolveBuildEnv(createFastNode({ rootDir }));
       expect(env.alias.fastnode).toBe(join(process.cwd(), "dist/runtime/fastnode.mjs"));
-      expect(env.alias["fastnode/app"]).toBe(join(process.cwd(), "dist/runtime/app.mjs"));
+      expect(env.alias["@khulnasoft/fastnode/app"]).toBe(
+        join(process.cwd(), "dist/runtime/app.mjs")
+      );
     } finally {
       rmSync(rootDir, { recursive: true, force: true });
     }
@@ -113,8 +115,10 @@ describe("resolveBuildEnv", () => {
     try {
       const env = await resolveBuildEnv(createFastNode({ rootDir }));
       expect(env.alias.fastnode).toBe(join(process.cwd(), "dist/runtime/fastnode.mjs"));
-      expect(env.alias["fastnode/h3"]).toBe(join(process.cwd(), "dist/exports/h3.mjs"));
-      expect(env.alias["fastnode/package.json"]).toBe(join(process.cwd(), "package.json"));
+      expect(env.alias["@khulnasoft/fastnode/h3"]).toBe(join(process.cwd(), "dist/exports/h3.mjs"));
+      expect(env.alias["@khulnasoft/fastnode/package.json"]).toBe(
+        join(process.cwd(), "package.json")
+      );
     } finally {
       rmSync(rootDir, { recursive: true, force: true });
     }

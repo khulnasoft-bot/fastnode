@@ -1,6 +1,6 @@
 import { pathToFileURL } from "node:url";
 import { resolveModulePath } from "exsolve";
-import type { OXCOptions } from "fastnode/types";
+import type { OXCOptions } from "@khulnasoft/fastnode/types";
 import { resolveFromDepPath } from "./_dep-path.ts";
 import type { parseSync, transformSync } from "oxbox";
 import type { minifySync } from "rolldown/utils";

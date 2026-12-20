@@ -1,4 +1,4 @@
-import type { FastNode, RollupConfig } from "fastnode/types";
+import type { FastNode, RollupConfig } from "@khulnasoft/fastnode/types";
 import { defu } from "defu";
 import alias from "@rollup/plugin-alias";
 import commonjs from "@rollup/plugin-commonjs";

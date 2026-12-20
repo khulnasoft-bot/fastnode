@@ -21,10 +21,10 @@ icon: i-logos-react
     "dev": "vite dev"
   },
   "devDependencies": {
+    "@khulnasoft/fastnode": "latest",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "fastnode": "latest",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-refresh": "^0.19.0",
@@ -35,7 +35,7 @@ icon: i-logos-react
 
 ```json [tsconfig.json]
 {
-  "extends": "fastnode/tsconfig",
+  "extends": "@khulnasoft/fastnode/tsconfig",
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react"
@@ -45,7 +45,7 @@ icon: i-logos-react
 
 ```js [vite.config.mjs]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
@@ -146,7 +146,7 @@ Add the FastNode and React plugins to your Vite config. Define the `client` envi
 
 ```js [vite.config.mjs]
 import { defineConfig } from "vite";
-import { fastnode } from "fastnode/vite";
+import { fastnode } from "@khulnasoft/fastnode/vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({

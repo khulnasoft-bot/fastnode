@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { RspackPluginInstance } from "@rspack/core";
 import { SourcemapPathTransformPlugin } from "./_sourcemap.ts";
 

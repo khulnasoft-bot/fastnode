@@ -1,4 +1,4 @@
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 
 export async function resolveExportConditionsOptions(options: FastNodeOptions) {
   options.exportConditions = _resolveExportConditions(options.exportConditions || [], {

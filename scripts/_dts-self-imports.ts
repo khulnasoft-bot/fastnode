@@ -3,7 +3,7 @@ import { dirname, relative } from "pathe";
 import { parseSync, Visitor } from "rolldown/utils";
 
 /**
- * Rewrites `fastnode` and `fastnode/*` specifiers (imports, exports, `import()` types and `declare module`)
+ * Rewrites `@khulnasoft/fastnode` and `@khulnasoft/fastnode/*` specifiers (imports, exports, `import()` types and `declare module`)
  * of a declaration file in `dist/` to relative paths, using the `exports` of `package.json`.
  */
 export function rewriteSelfImports(

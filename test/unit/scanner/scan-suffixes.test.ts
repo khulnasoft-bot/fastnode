@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { scanMiddleware, scanServerRoutes } from "../../../src/scanner/handlers.ts";
 import { scanPlugins } from "../../../src/scanner/plugins.ts";
 import { scanTasks } from "../../../src/scanner/tasks.ts";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 let dir: string;
 

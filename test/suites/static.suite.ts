@@ -1,7 +1,7 @@
 import { promises as fsp } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { resolve } from "pathe";
-import { build, prerender } from "fastnode/builder";
+import { build, prerender } from "@khulnasoft/fastnode/builder";
 import { fixtureDir, type CallHandler, type Context } from "../tests.ts";
 
 export function staticSuite(ctx: Context, callHandler: CallHandler) {

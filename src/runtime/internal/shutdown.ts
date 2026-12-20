@@ -1,5 +1,5 @@
 import type { Server } from "srvx";
-import type { FastNodeShutdownContext } from "fastnode/types";
+import type { FastNodeShutdownContext } from "@khulnasoft/fastnode/types";
 import { useFastNodeHooks } from "./app.ts";
 
 /**

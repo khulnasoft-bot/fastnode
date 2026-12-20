@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import type { Plugin } from "rollup";
 import type { Plugin as VitePlugin } from "vite";
 import type * as ESTree from "oxbox";
@@ -35,7 +35,7 @@ export async function importAttributes(
 
   return {
     name: "fastnode:import-attributes",
-    // With `fastnode/vite`, the running `vite` is only known once its config is resolved
+    // With `@khulnasoft/fastnode/vite`, the running `vite` is only known once its config is resolved
     // (Vite only runs `buildStart` of the `client` environment in dev by default)
     perEnvironmentStartEndDuringDev: true,
     async buildStart() {

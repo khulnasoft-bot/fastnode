@@ -1,7 +1,13 @@
 import { mkdir, readFile, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "pathe";
-import { build, copyPublicAssets, createFastNode, prepare, prerender } from "fastnode/builder";
+import {
+  build,
+  copyPublicAssets,
+  createFastNode,
+  prepare,
+  prerender,
+} from "@khulnasoft/fastnode/builder";
 import { afterAll, describe, expect, it } from "vitest";
 import { isCaseInsensitiveFS } from "../../src/utils/fs.ts";
 import { cleanupFixtures } from "./_utils.ts";

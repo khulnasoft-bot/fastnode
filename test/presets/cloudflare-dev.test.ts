@@ -1,9 +1,9 @@
 import { fileURLToPath } from "node:url";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { afterAll, beforeAll, describe, expect, it, vi, type MockInstance } from "vitest";
-import { build, createDevServer, createFastNode, prepare } from "fastnode/builder";
-import { fastnode as fastNodeVite } from "fastnode/vite";
-import type { FastNodeConfig } from "fastnode/types";
+import { build, createDevServer, createFastNode, prepare } from "@khulnasoft/fastnode/builder";
+import { fastnode as fastNodeVite } from "@khulnasoft/fastnode/vite";
+import type { FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { Miniflare } from "miniflare";
 import { resolve } from "pathe";
 import { isWindows } from "std-env";

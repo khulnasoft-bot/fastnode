@@ -12,7 +12,7 @@ import type { FastNodePluginConfig, FastNodePluginContext } from "./types.ts";
 import { normalizeAliases, resolveAlias } from "pathe/utils";
 import { escapeRegExp } from "../../utils/regex.ts";
 import { defu } from "defu";
-import type { FastNode, FastNodeConfig } from "fastnode/types";
+import type { FastNode, FastNodeConfig } from "@khulnasoft/fastnode/types";
 import { resolveServices } from "../../config/resolvers/services.ts";
 import { importVite, viteImportOptions } from "./_import.ts";
 import { getEngineEnv } from "../../config/env.ts";

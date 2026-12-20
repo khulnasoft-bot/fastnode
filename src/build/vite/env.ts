@@ -1,5 +1,5 @@
 import type { EnvironmentOptions, RollupCommonJSOptions, Plugin as VitePlugin } from "vite";
-import type { FastNodeServiceConfig } from "fastnode/types";
+import type { FastNodeServiceConfig } from "@khulnasoft/fastnode/types";
 import type { FastNodePluginContext } from "./types.ts";
 
 import type { RunnerName } from "env-runner";
@@ -37,7 +37,7 @@ export function createFastNodeEnvironment(ctx: FastNodePluginContext): Environme
     resolve: {
       noExternal: ctx.fastnode!.options.dev
         ? [
-            /^fastnode(\/|$)/,
+            /^(?:@[^/]+\/)?fastnode(\/|$)/,
             new RegExp(`^(${runtimeDependencies.join("|")})$`), // virtual resolutions in vite skip plugin hooks
             OPTIONAL_RUNTIME_DEPS_RE, // resolved (and installed) on demand from the project
             ...tsconfigPathsNoExternal(ctx.fastnode!), // packages mapped by tsconfig `paths`
@@ -92,7 +92,7 @@ export function createServiceEnvironment(
     build: {
       rollupOptions: {
         input: { index: serviceConfig.entry },
-        ...(isDev ? {} : { external: [/^fastnode(\/|$)/] }),
+        ...(isDev ? {} : { external: [/^(?:@[^/]+\/)?fastnode(\/|$)/] }),
         output: { minifyInternalExports: false },
       },
       minify: ctx.fastnode!.options.minify,
@@ -102,7 +102,7 @@ export function createServiceEnvironment(
       copyPublicDir: false,
     },
     resolve: {
-      ...(isDev ? { noExternal: [/^fastnode(\/|$)/] } : {}),
+      ...(isDev ? { noExternal: [/^(?:@[^/]+\/)?fastnode(\/|$)/] } : {}),
       conditions: _envConditions(ctx),
       externalConditions: _externalConditions(ctx),
     },

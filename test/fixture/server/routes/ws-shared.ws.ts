@@ -1,4 +1,4 @@
-import { defineRouteMeta, defineWebSocketHandler } from "fastnode";
+import { defineRouteMeta, defineWebSocketHandler } from "@khulnasoft/fastnode";
 
 defineRouteMeta({
   openAPI: {

@@ -42,7 +42,7 @@
 1. Change to the `node_middleware` preset in your FastNode config
 
    ```ts [fastnode.config.ts]
-   import { defineConfig } from "fastnode";
+   import { defineConfig } from "@khulnasoft/fastnode";
 
    export default defineConfig({
      preset: "node_middleware",
@@ -79,7 +79,7 @@
 
    ```ts
    import fs from "node:fs"
-   import { definePlugin } from "fastnode"
+   import { definePlugin } from "@khulnasoft/fastnode"
 
    export default definePlugin((fastNodeApp) => {
       if((process.env.NODE_ENV || 'development') != 'development') {

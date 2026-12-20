@@ -1,4 +1,4 @@
-import type { FastNode, FastNodeBuildInfo, WorkerAddress } from "fastnode/types";
+import type { FastNode, FastNodeBuildInfo, WorkerAddress } from "@khulnasoft/fastnode/types";
 import { resolveModulePath } from "exsolve";
 import { join, relative, resolve } from "pathe";
 import { version as fastNodeVersion } from "#fastnode/meta";

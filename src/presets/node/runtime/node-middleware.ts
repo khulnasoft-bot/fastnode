@@ -2,7 +2,7 @@ import "#fastnode/virtual/polyfills";
 import { toNodeHandler } from "srvx/node";
 import wsAdapter from "crossws/adapters/node";
 
-import { useFastNodeApp } from "fastnode/app";
+import { useFastNodeApp } from "@khulnasoft/fastnode/app";
 import { startScheduleRunner } from "#fastnode/runtime/task";
 import { resolveWebsocketHooks } from "#fastnode/runtime/app";
 

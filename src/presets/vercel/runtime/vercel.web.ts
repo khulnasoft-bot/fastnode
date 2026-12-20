@@ -1,6 +1,6 @@
 import "#fastnode/virtual/polyfills";
 import wsAdapter from "crossws/adapters/vercel";
-import { useFastNodeApp, getRouteRules } from "fastnode/app";
+import { useFastNodeApp, getRouteRules } from "@khulnasoft/fastnode/app";
 import { resolveWebsocketHooks } from "#fastnode/runtime/app";
 
 import type { ServerRequest } from "srvx";

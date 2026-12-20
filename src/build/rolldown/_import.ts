@@ -1,7 +1,7 @@
 import { pathToFileURL } from "node:url";
 import { resolveModulePath } from "exsolve";
 import { resolveFromDepPath } from "../../utils/_dep-path.ts";
-import type { FastNodeDepsOptions } from "fastnode/types";
+import type { FastNodeDepsOptions } from "@khulnasoft/fastnode/types";
 import { ensureDep, missingDepError } from "../../utils/dep.ts";
 
 /**

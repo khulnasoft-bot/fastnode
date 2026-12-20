@@ -1,5 +1,5 @@
-import { useRuntimeConfig } from "fastnode/runtime-config";
-import { fetchService } from "fastnode/services";
+import { useRuntimeConfig } from "@khulnasoft/fastnode/runtime-config";
+import { fetchService } from "@khulnasoft/fastnode/services";
 
 export default {
   async fetch(req) {

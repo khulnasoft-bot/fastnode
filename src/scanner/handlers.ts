@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { withBase, withLeadingSlash, withoutTrailingSlash } from "ufo";
 import { scanFiles } from "./_shared.ts";
 import { syncScannedPlugins } from "./plugins.ts";

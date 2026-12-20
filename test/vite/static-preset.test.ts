@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { existsSync } from "node:fs";
 import { readFile, rm, mkdir } from "node:fs/promises";
 import { beforeAll, describe, expect, it } from "vitest";
-import { createFastNode, build, prepare } from "fastnode/builder";
-import type { FastNodeBuildInfo } from "fastnode/types";
+import { createFastNode, build, prepare } from "@khulnasoft/fastnode/builder";
+import type { FastNodeBuildInfo } from "@khulnasoft/fastnode/types";
 
 const fixtureDir = fileURLToPath(new URL("./static-preset-fixture", import.meta.url));
 const tmpDir = fileURLToPath(new URL("./static-preset-fixture/.tmp", import.meta.url));

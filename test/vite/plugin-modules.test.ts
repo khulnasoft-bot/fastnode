@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 import type { Plugin, PluginOption } from "vite";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { afterEach, describe, expect, test } from "vitest";
 import { consola } from "consola";
 import { fastnode } from "../../src/vite.ts";

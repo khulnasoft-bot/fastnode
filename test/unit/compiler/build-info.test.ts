@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "pathe";
 import { rolldown } from "rolldown";
 import type { RollupOutput } from "rollup";
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { writeBuildInfo } from "../../../src/build/info.ts";
 

@@ -1,4 +1,4 @@
-import { defineConfig } from "fastnode";
+import { defineConfig } from "@khulnasoft/fastnode";
 
 // Route patterns whose literal spelling differs from the `event.url.pathname`
 // they are matched against. Registered via `handlers` (rather than as file

@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 
 const fastNodeInstances: FastNode[] = ((globalThis as any).__fastnode_instances__ ||= []);
 

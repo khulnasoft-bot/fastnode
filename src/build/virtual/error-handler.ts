@@ -1,4 +1,4 @@
-import type { FastNode } from "fastnode/types";
+import type { FastNode } from "@khulnasoft/fastnode/types";
 import { runtimeDir } from "#fastnode/meta";
 import { join } from "pathe";
 

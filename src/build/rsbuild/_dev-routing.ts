@@ -18,7 +18,7 @@ export function isPageRequest(req: IncomingMessage): boolean {
 /**
  * Whether a request is an asset load (a concrete `Sec-Fetch-Dest` other than a document, or an asset
  * extension without `text/html` accepted). A catch-all answering it with a page means the asset is
- * missing (same heuristics as `fastnode/vite`).
+ * missing (same heuristics as `@khulnasoft/fastnode/vite`).
  */
 export function isAssetRequest(req: IncomingMessage): boolean {
   if (req.method && req.method !== "GET" && req.method !== "HEAD") {

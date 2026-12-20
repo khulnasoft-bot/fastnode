@@ -1,5 +1,5 @@
 import { consola } from "consola";
-import type { FastNodeOptions } from "fastnode/types";
+import type { FastNodeOptions } from "@khulnasoft/fastnode/types";
 
 export function resolveDepsOptions(options: FastNodeOptions) {
   const paths = ((options.deps ??= {}).paths ??= {});

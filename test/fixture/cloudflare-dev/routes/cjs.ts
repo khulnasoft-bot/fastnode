@@ -1,4 +1,4 @@
-import { defineHandler } from "fastnode";
+import { defineHandler } from "@khulnasoft/fastnode";
 import cjs from "@fixture/fastnode-cjs";
 
 export default defineHandler(() => ({ value: cjs(), runtime: cjs.runtime }));

@@ -3,6 +3,7 @@ import { parseSync } from "rolldown/utils";
 import { glob } from "tinyglobby";
 import { describe, expect, it } from "vitest";
 import { rewriteSelfImports } from "../../../scripts/_dts-self-imports.ts";
+import pkg from "../../../package.json" with { type: "json" };
 
 // The package can be installed under another name (e.g. `fastnode-nightly` as `fastnode`), where bare
 // `@khulnasoft/fastnode/*` imports of its own build-time code would resolve to another installed FastNode version.
@@ -31,7 +32,7 @@ describe("self imports", () => {
         ),
       ];
       for (const id of requests) {
-        if (id && /^fastnode(?:\/|$)/.test(id)) {
+        if (id && (id === pkg.name || id.startsWith(`${pkg.name}/`))) {
           selfImports.push(`${file}: ${id}`);
         }
       }
@@ -41,6 +42,7 @@ describe("self imports", () => {
 
   it("declaration files reference `fastnode` relatively", () => {
     const exports = { ".": "./dist/runtime/fastnode.mjs", "./types": "./dist/types/index.mjs" };
+    const name = "@khulnasoft/fastnode";
     const code = [
       `import {\n  FastNode,\n  FastNodeConfig\n} from "@khulnasoft/fastnode/types";`,
       `export * from "@khulnasoft/fastnode";`,
@@ -49,7 +51,7 @@ describe("self imports", () => {
       `declare module "h3/rules" {}`,
       `type Name = "fastnode";`,
     ].join("\n");
-    expect(rewriteSelfImports(code, { file: "dist/types/index.d.mts", exports }))
+    expect(rewriteSelfImports(code, { file: "dist/types/index.d.mts", exports, name }))
       .toMatchInlineSnapshot(`
         "import {
           FastNode,
@@ -65,6 +67,7 @@ describe("self imports", () => {
       rewriteSelfImports(`type T = import("@khulnasoft/fastnode/nope").T;`, {
         file: "dist/vite.d.mts",
         exports,
+        name,
       })
     ).toThrow("Unexpected `@khulnasoft/fastnode/nope` specifier in `dist/vite.d.mts`");
   });

@@ -275,7 +275,7 @@ export default defineBuildConfig({
         ignore: ["dist/runtime/**", "dist/presets/*/runtime/**"],
       })) {
         const code = await readFile(file, "utf8");
-        const updated = rewriteSelfImports(code, { file, exports: pkg.exports });
+        const updated = rewriteSelfImports(code, { file, exports: pkg.exports, name: pkg.name });
         if (updated !== code) {
           await writeFile(file, updated);
         }

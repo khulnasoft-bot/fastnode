@@ -85,23 +85,25 @@ describe("resolveBuildEnv", () => {
     expect(enabled.polyfills.some((p) => p.includes("fast-response"))).toBe(true);
   });
 
-  it("aliases `fastnode` imports to the running package when the project resolves another one", async () => {
-    // e.g. the nightly (`fastnode-nightly`) package installed next to another `fastnode` version
+  it("aliases `@khulnasoft/fastnode` imports to the running package when the project resolves another one", async () => {
+    // e.g. a project-installed version next to the running FastNode (global CLI case)
     const rootDir = mkdtempSync(join(tmpdir(), "fastnode-env-"));
     try {
-      const otherDir = join(rootDir, "node_modules/fastnode");
+      const otherDir = join(rootDir, "node_modules/@khulnasoft/fastnode");
       mkdirSync(join(otherDir, "dist/runtime"), { recursive: true });
       writeFileSync(
         join(otherDir, "package.json"),
         JSON.stringify({
-          name: "fastnode",
+          name: "@khulnasoft/fastnode",
           type: "module",
           exports: { ".": "./dist/runtime/fastnode.mjs" },
         })
       );
       writeFileSync(join(otherDir, "dist/runtime/fastnode.mjs"), "");
       const env = await resolveBuildEnv(createFastNode({ rootDir }));
-      expect(env.alias.fastnode).toBe(join(process.cwd(), "dist/runtime/fastnode.mjs"));
+      expect(env.alias["@khulnasoft/fastnode"]).toBe(
+        join(process.cwd(), "dist/runtime/fastnode.mjs")
+      );
       expect(env.alias["@khulnasoft/fastnode/app"]).toBe(
         join(process.cwd(), "dist/runtime/app.mjs")
       );
@@ -110,11 +112,13 @@ describe("resolveBuildEnv", () => {
     }
   });
 
-  it("aliases `fastnode` imports when the project cannot resolve it", async () => {
+  it("aliases `@khulnasoft/fastnode` imports when the project cannot resolve it", async () => {
     const rootDir = mkdtempSync(join(tmpdir(), "fastnode-env-"));
     try {
       const env = await resolveBuildEnv(createFastNode({ rootDir }));
-      expect(env.alias.fastnode).toBe(join(process.cwd(), "dist/runtime/fastnode.mjs"));
+      expect(env.alias["@khulnasoft/fastnode"]).toBe(
+        join(process.cwd(), "dist/runtime/fastnode.mjs")
+      );
       expect(env.alias["@khulnasoft/fastnode/h3"]).toBe(join(process.cwd(), "dist/exports/h3.mjs"));
       expect(env.alias["@khulnasoft/fastnode/package.json"]).toBe(
         join(process.cwd(), "package.json")

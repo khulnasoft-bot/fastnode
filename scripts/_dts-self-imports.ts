@@ -8,27 +8,29 @@ import { parseSync, Visitor } from "rolldown/utils";
  */
 export function rewriteSelfImports(
   code: string,
-  opts: { file: string; exports: Record<string, string> }
+  opts: { file: string; exports: Record<string, string>; name: string }
 ): string {
   const { program, comments, errors } = parseSync(opts.file, code, { lang: "dts" });
   if (errors.length > 0) {
     throw new Error(`Cannot parse \`${opts.file}\`: ${errors[0].message}`);
   }
+  const name = escapeRegExp(opts.name);
   const reference = comments.find((c) =>
-    /^\/\s*<reference\s+types=["']fastnode[/"']/.test(c.value)
+    new RegExp(`^\\/\\s*<reference\\s+types=["']${name}[/"']`).test(c.value)
   );
   if (reference) {
     throw new Error(`Unexpected \`//${reference.value}\` in \`${opts.file}\``);
   }
+  const selfRe = new RegExp(`^${name}(?:/|$)`);
   const s = new MagicString(code);
   const rewrite = (node?: { type: string; value?: unknown; start: number; end: number } | null) => {
     if (node?.type !== "Literal" || typeof node.value !== "string") {
       return;
     }
-    if (!/^fastnode(?:\/|$)/.test(node.value)) {
+    if (!selfRe.test(node.value)) {
       return;
     }
-    const target = opts.exports[node.value.replace(/^fastnode/, ".")];
+    const target = opts.exports["." + node.value.slice(opts.name.length)];
     if (!target) {
       throw new Error(`Unexpected \`${node.value}\` specifier in \`${opts.file}\``);
     }
@@ -44,4 +46,8 @@ export function rewriteSelfImports(
     TSExternalModuleReference: (node) => rewrite(node.expression),
   }).visit(program);
   return s.toString();
+}
+
+function escapeRegExp(string: string): string {
+  return string.replace(/[-\\^$*+?.()|[\]{}]/g, String.raw`\$&`);
 }

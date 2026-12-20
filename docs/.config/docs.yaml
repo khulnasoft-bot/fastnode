@@ -10,8 +10,6 @@ branch: main
 versions:
   - label: "v1"
     active: true
-  - label: "v2"
-    to: "https://v2.fastnode.build"
 socials:
   x: "https://x.com/khulnasoft-botdev"
   bluesky: "https://bsky.app/profile/fastnode.build"

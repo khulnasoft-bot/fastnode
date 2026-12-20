@@ -325,4 +325,3 @@ Scaffold a project, or add the Vite plugin to the app you already have.
 :app-hero-links
 ::
 
-::sponsors

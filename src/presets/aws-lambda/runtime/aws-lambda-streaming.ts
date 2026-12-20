@@ -1,9 +1,9 @@
-import "#nitro/virtual/polyfills";
+import "#fastnode/virtual/polyfills";
 import { handleLambdaEventWithStream } from "srvx/aws-lambda";
-import { useNitroApp } from "nitro/app";
+import { useFastNodeApp } from "fastnode/app";
 
-const nitroApp = useNitroApp();
+const fastNodeApp = useFastNodeApp();
 
 export const handler = awslambda.streamifyResponse((event, responseStream, context) =>
-  handleLambdaEventWithStream(nitroApp.fetch, event, responseStream, context)
+  handleLambdaEventWithStream(fastNodeApp.fetch, event, responseStream, context)
 );

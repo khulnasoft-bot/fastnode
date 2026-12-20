@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isWindows } from "std-env";
 import { relative } from "pathe";
-import { build } from "nitro/builder";
+import { build } from "fastnode/builder";
 import type { CallHandler, Context } from "../tests.ts";
 
 export function routingSuite(ctx: Context, callHandler: CallHandler) {
@@ -65,13 +65,13 @@ export function routingSuite(ctx: Context, callHandler: CallHandler) {
 
     const obj = await callHandler({ url: "/rules/redirect/obj" });
     expect(obj.status).toBe(308);
-    expect(obj.headers.location).toBe("https://nitro.build/");
+    expect(obj.headers.location).toBe("https://fastnode.build/");
 
     const wildcard = await callHandler({
       url: "/rules/redirect/wildcard/nuxt",
     });
     expect(wildcard.status).toBe(307);
-    expect(wildcard.headers.location).toBe("https://nitro.build/nuxt");
+    expect(wildcard.headers.location).toBe("https://fastnode.build/nuxt");
 
     // Regression test for GHSA-9phm-9p8f-hw5m: a leading `//` after the
     // wildcard prefix must not be forwarded as a protocol-relative URL.
@@ -94,7 +94,7 @@ export function routingSuite(ctx: Context, callHandler: CallHandler) {
 
   it.skipIf(
     // TODO: srvx reverse-compat bug with streaming?
-    ctx.preset === "vercel" && ctx.nitro?.options.vercel?.entryFormat === "node"
+    ctx.preset === "vercel" && ctx.fastnode?.options.vercel?.entryFormat === "node"
   )("render JSX", async () => {
     const { data } = await callHandler({ url: "/jsx" });
     expect(data).toMatch(/<h1 class="test".*>Hello JSX!<\/h1>/);
@@ -105,7 +105,7 @@ export function routingSuite(ctx: Context, callHandler: CallHandler) {
     expect(data).toMatchObject({ window: false });
   });
 
-  it.runIf(ctx.nitro?.options.serveStatic)("handles custom Vary header", async () => {
+  it.runIf(ctx.fastnode?.options.serveStatic)("handles custom Vary header", async () => {
     // These assets have no compressed copies, so their response does not depend on `Accept-Encoding`
     for (const url of ["/foo.css", "/foo.js"]) {
       for (const acceptEncoding of ["gzip", ""]) {
@@ -193,19 +193,19 @@ export function routingSuite(ctx: Context, callHandler: CallHandler) {
 
   it.skipIf(
     // TODO!
-    ctx.preset === "vercel" && ctx.nitro?.options.vercel?.entryFormat === "node" && isWindows
+    ctx.preset === "vercel" && ctx.fastnode?.options.vercel?.entryFormat === "node" && isWindows
   )("handles custom server assets", async () => {
     const { data: html, status: htmlStatus } = await callHandler({
       url: "/file?filename=index.html",
     });
     expect(htmlStatus).toBe(200);
-    expect(html).toContain("<h1>nitro is amazing!</h1>");
+    expect(html).toContain("<h1>fastnode is amazing!</h1>");
 
     const { data: txtFile, status: txtStatus } = await callHandler({
       url: "/file?filename=test.txt",
     });
     expect(txtStatus).toBe(200);
-    expect(txtFile).toContain("this is an asset from a text file from nitro");
+    expect(txtFile).toContain("this is an asset from a text file from fastnode");
 
     const { data: mdFile, status: mdStatus } = await callHandler({
       url: "/assets/md",
@@ -220,7 +220,7 @@ export function routingSuite(ctx: Context, callHandler: CallHandler) {
       const { data, status } = await callHandler({ url: "/asset-url" });
       expect(status).toBe(200);
       expect(data.file).toMatch(/^test-.+\.txt$/);
-      expect(data.text).toContain("this is an asset from a text file from nitro");
+      expect(data.text).toContain("this is an asset from a text file from fastnode");
       expect(data.same).toBe(true);
       expect(data.source).toBe('new URL("../files/test.txt", import.meta.url)');
     }
@@ -286,7 +286,7 @@ export function routingSuite(ctx: Context, callHandler: CallHandler) {
 
   describe.skipIf(
     isWindows ||
-      !ctx.nitro!.options.node ||
+      !ctx.fastnode!.options.node ||
       ctx.isLambda ||
       ctx.isWorker ||
       ["bun", "deno-server", "netlify", "netlify-legacy"].includes(ctx.preset)

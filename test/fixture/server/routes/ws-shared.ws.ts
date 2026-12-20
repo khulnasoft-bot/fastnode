@@ -1,4 +1,4 @@
-import { defineRouteMeta, defineWebSocketHandler } from "nitro";
+import { defineRouteMeta, defineWebSocketHandler } from "fastnode";
 
 defineRouteMeta({
   openAPI: {

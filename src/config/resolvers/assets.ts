@@ -1,10 +1,10 @@
 import { existsSync } from "node:fs";
 import { defu } from "defu";
-import type { NitroOptions } from "nitro/types";
+import type { FastNodeOptions } from "fastnode/types";
 import { resolve } from "pathe";
 import { withLeadingSlash, withoutTrailingSlash } from "ufo";
 
-export async function resolveAssetsOptions(options: NitroOptions) {
+export async function resolveAssetsOptions(options: FastNodeOptions) {
   if (options.assetsMtime instanceof Date && Number.isNaN(options.assetsMtime.getTime())) {
     throw new TypeError("Invalid `assetsMtime` date. Use a valid `Date` or a boolean.");
   }
@@ -42,7 +42,7 @@ export async function resolveAssetsOptions(options: NitroOptions) {
 }
 
 export function resolvePublicAssetsRouteRules(
-  options: Pick<NitroOptions, "publicAssets" | "routeRules">
+  options: Pick<FastNodeOptions, "publicAssets" | "routeRules">
 ) {
   // Infer `fallthrough` and `maxAge` from publicAssets
   for (const asset of options.publicAssets) {
@@ -65,7 +65,10 @@ export function resolvePublicAssetsRouteRules(
  * Adds the immutable `cache-control` rule of a hashed client assets dir,
  * unless a route rule sets its own `cache-control` (or `headers: false`).
  */
-export function addClientAssetsRouteRule(routeRules: NitroOptions["routeRules"], baseURL: string) {
+export function addClientAssetsRouteRule(
+  routeRules: FastNodeOptions["routeRules"],
+  baseURL: string
+) {
   const rule = (routeRules[`${baseURL}/**`] ??= {});
   const immutable = rule.headers !== false && !rule.headers?.["cache-control"];
   if (immutable) {

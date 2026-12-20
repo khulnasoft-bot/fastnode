@@ -1,0 +1,305 @@
+/*
+ * FastNode docs theme polish.
+ *
+ * Loaded once by the `.docs` layout wrappers (docs/blog/examples/landing), so
+ * these rules apply site-wide. Everything keys off the undocs semantic tokens
+ * (`--brand`, `--muted`, `--border`, `--ring`, `--elevation-*`) and flips with
+ * the `.dark` class automatically — never hardcode colors.
+ */
+
+/* --- Layout --------------------------------------------------------------- */
+
+/* Airier canvas: undocs caps the shell at 76.25/88/92rem. Widening each step
+   keeps the prose measure comfortable while giving the page Vercel-docs-like
+   breathing room. */
+:root {
+  --ui-container: 80rem;
+}
+@media (min-width: 90rem) {
+  :root {
+    --ui-container: 92rem;
+  }
+}
+@media (min-width: 120rem) {
+  :root {
+    --ui-container: 98rem;
+    --ui-aside: 16rem;
+    --ui-toc: 15rem;
+  }
+}
+
+/* --- Chrome (eve.dev-style UI) --------------------------------------------- */
+
+/* Cap the reading column. undocs lets prose stretch the whole middle grid
+   track, which at the widened container runs far past a comfortable measure —
+   eve.dev holds text around 45rem. Only the INNER Page cell is capped: docs
+   pages nest a second `Page` (content + ToC) inside the layout's `Page`
+   (sidebar), and both emit `min-w-0 py-2` — the `:has(> .md)` guard matches
+   just the cell that directly holds the prose body, keeping header, footer
+   links and ToC aligned to the same measure. */
+.min-w-0.py-2:has(> .md) {
+  max-width: 46rem;
+}
+
+/* Page headers sit on the canvas with whitespace, not a bordered band —
+   drop the rule under the title block. */
+div.border-b:has(h1.font-bold) {
+  border-bottom: 0;
+}
+
+/* The docs tree reads a size smaller, like Vercel's sidebar. */
+aside a,
+aside button {
+  font-size: 0.8125rem;
+}
+
+/* Active nav is a quiet surface, not a brand pill — eve.dev keeps the accent
+   for links and actions, not wayfinding. Group headers lose their brand tint
+   too; leaf links are covered by the data attribute below. */
+[data-active-docs-link] {
+  background-color: var(--card);
+  color: var(--foreground);
+}
+aside a.text-brand {
+  color: var(--foreground);
+}
+
+/* --- Base --------------------------------------------------------------- */
+
+/* Match eve.dev's Geist dark palette: pure black canvas with gray-100/200/300
+   surfaces above it (ds-background-100 = lab(0% 0 0), i.e. #000). */
+html.dark {
+  --background: #000;
+  --card: #1a1a1a;
+  --muted: #1f1f1f;
+  --accent: #292929;
+  --foreground: #ededed;
+  --muted-foreground: #7d7d7d;
+  --ring: #878787;
+}
+
+/* Geist Variable is an optical-size font — let it pick the right cut, and
+   keep glyph rendering crisp on dark surfaces. */
+html {
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+
+/* eve.dev's type system is Geist Sans everywhere — no display face. Their
+   headings run at weight 450 (the variable font's light-bold cut) with the
+   tight tracking the undocs scale already encodes; stock 600 reads heavier
+   than their pages. */
+h1.font-bold,
+.md h1,
+.md h2,
+.md h3,
+.md h4,
+.md h5,
+.md h6,
+.landing h2 {
+  font-weight: 450;
+}
+
+/* Brand-tinted selection instead of the UA default. */
+::selection {
+  background: color-mix(in oklab, var(--brand) 30%, transparent);
+}
+
+/* Slim, theme-colored scrollbars (window and every overflow box). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--border);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--foreground) 35%, var(--border));
+  background-clip: padding-box;
+  border: 3px solid transparent;
+}
+
+/* One consistent keyboard focus ring (preflight strips the UA outline). */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Anchor jumps glide unless the user asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* --- Prose --------------------------------------------------------------- */
+
+/* Crisper glyph rendering on dark surfaces. */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Multi-line titles wrap on balanced lines instead of ragged ones. */
+.md h1,
+.md h2,
+.md h3 {
+  text-wrap: balance;
+}
+
+/* The section rule fades out toward the margin instead of running the full
+   measure — a deliberate divider, not a table border. */
+.md h2 {
+  border-top: 0;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--brand) 18%, var(--border)),
+    transparent 65%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: top left;
+}
+
+.md p,
+.md li {
+  text-wrap: pretty;
+}
+
+/* Links keep their underline on hover and shift color instead of losing it —
+   the underline is the affordance that survives bright sunlight. The rule
+   itself starts translucent and firms up on hover. */
+.md a {
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, var(--brand) 35%, transparent);
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+.md a:hover {
+  color: var(--brand-hover);
+  text-decoration-color: var(--brand-hover);
+}
+
+/* Heading anchors stay quiet until reached for, then pick up the brand. */
+.md .md-anchor {
+  color: var(--muted-foreground);
+}
+.md .md-heading:hover .md-anchor,
+.md .md-anchor:focus {
+  color: var(--brand);
+}
+
+/* Bullets carry a whisper of brand; numbers stay neutral. */
+.md ul > li::marker {
+  color: color-mix(in oklab, var(--brand) 50%, var(--muted-foreground));
+}
+
+/* Quotes read as asides, not emphasis — upright text, brand-tinted bar. */
+.md blockquote {
+  border-left-color: color-mix(in oklab, var(--brand) 35%, var(--border));
+  font-style: normal;
+}
+
+/* Tables get a stronger rule under the header row. */
+.md th {
+  border-bottom: 2px solid var(--border);
+}
+
+/* Section breaks dissolve at the edges instead of stopping hard. */
+.md hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border) 20%,
+    var(--border) 80%,
+    transparent
+  );
+}
+
+/* Code blocks sit a hair above the page and lift on hover. */
+.prose-pre {
+  box-shadow: var(--elevation-small);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.prose-pre:hover {
+  border-color: color-mix(in oklab, var(--brand) 30%, var(--border));
+  box-shadow: var(--elevation-menu);
+}
+
+/* --- Landing ------------------------------------------------------------- */
+
+/* Brand glow plus a faint dot grid that fades out below the hero. Direct
+   children are positioned so they paint above the backdrop. */
+.landing {
+  position: relative;
+}
+.landing::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 780px;
+  background:
+    radial-gradient(
+      60% 100% at 50% 0%,
+      color-mix(in oklab, var(--brand) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle at 1px 1px,
+      color-mix(in oklab, var(--foreground) 9%, transparent) 1px,
+      transparent 1.5px
+    );
+  background-size:
+    auto,
+    26px 26px;
+  -webkit-mask-image: radial-gradient(75% 100% at 50% 0%, black 25%, transparent 78%);
+  mask-image: radial-gradient(75% 100% at 50% 0%, black 25%, transparent 78%);
+  pointer-events: none;
+}
+.landing > * {
+  position: relative;
+}
+
+/* The hero's accent word gets a gentle brand gradient. */
+.landing .text-brand {
+  background-image: linear-gradient(115deg, var(--brand), var(--brand-hover));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The closing CTA sits in the same glow, rising from the bottom edge. */
+.cta-glow {
+  position: relative;
+  overflow: hidden;
+}
+.cta-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    50% 95% at 50% 100%,
+    color-mix(in oklab, var(--brand) 12%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+.cta-glow > * {
+  position: relative;
+}

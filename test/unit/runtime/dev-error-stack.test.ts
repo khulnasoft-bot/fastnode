@@ -37,7 +37,7 @@ describe("dev error: parseFrame", () => {
     ["    at Array.map (<anonymous>)", { fn: "Array.map", file: undefined, type: "native" }],
     ["    at async Promise.all (index 0)", { fn: "Promise.all", file: undefined, type: "native" }],
     ["    at native", { file: undefined, type: "native" }],
-    ["    at handler (/app/node_modules/.nitro/dev/index.mjs:1:2)", { type: "app" }],
+    ["    at handler (/app/node_modules/.fastnode/dev/index.mjs:1:2)", { type: "app" }],
     [
       "    at x (/app/node_modules/.pnpm/h3@2.0.0/node_modules/h3/dist/h3.mjs:1:2)",
       { type: "module" },
@@ -121,7 +121,7 @@ describe("dev error: loadStackTrace", () => {
   ].join("\n");
 
   beforeAll(async () => {
-    dir = await mkdtemp(join(tmpdir(), "nitro-dev-error-"));
+    dir = await mkdtemp(join(tmpdir(), "fastnode-dev-error-"));
     await writeFile(join(dir, "src.ts"), source);
     for (const [name, sourcemap] of [
       ["file", true],
@@ -185,9 +185,9 @@ describe("dev error: loadStackTrace", () => {
   }
 
   it.each([
-    ["relative", "../#nitro/virtual/app", () => join(dir, "#nitro/virtual/app")],
+    ["relative", "../#fastnode/virtual/app", () => join(dir, "#fastnode/virtual/app")],
     ["windows-drive", "C:\\app\\src.ts", () => "C:\\app\\src.ts"],
-    ["virtual-scheme", "virtual:#nitro/virtual/app", () => "virtual:#nitro/virtual/app"],
+    ["virtual-scheme", "virtual:#fastnode/virtual/app", () => "virtual:#fastnode/virtual/app"],
     [
       "https-scheme",
       "https://cdn.example.com/src.ts?v=1",

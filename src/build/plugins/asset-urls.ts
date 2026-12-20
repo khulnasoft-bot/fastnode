@@ -1,4 +1,4 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import type { Plugin } from "rollup";
 import type * as ESTree from "oxbox";
 import { readFileSync, statSync } from "node:fs";
@@ -11,7 +11,7 @@ import { RESOLVED_RE as RAW_RE } from "./raw.ts";
 // Packages built with emscripten or wasm-bindgen locate their runtime files relative to their
 // own module (`new URL("./file.wasm", import.meta.url)`). Once bundled, these URLs point next to
 // the output chunk, so the referenced files are emitted as assets and the URLs rewritten to them.
-// https://github.com/nitrojs/nitro/issues/4930
+// https://github.com/khulnasoft-bot/fastnode/issues/4930
 
 // Evaluated by the bundler before calling into JS, so only modules holding a reference are parsed.
 // No `\b`: word boundaries make Rolldown's (Rust) code filter several times slower.
@@ -27,13 +27,16 @@ const SCRIPT_RE = /\.[cm]?[jt]sx?$/;
 const NON_RELATIVE_RE = /^(?:[a-z][\d+.a-z-]*:|[#/?\\])/i;
 
 export async function assetUrls(
-  nitro: Nitro,
+  fastnode: FastNode,
   opts: {
     /** Remove the other assets of the bundle (Vite emits CSS, `?url` imports, ... of server code) */
     dropOtherAssets?: boolean;
   } = {}
 ): Promise<Plugin> {
-  const oxc = await importOXC({ dir: nitro.options.rootDir, paths: nitro.options.deps?.paths });
+  const oxc = await importOXC({
+    dir: fastnode.options.rootDir,
+    paths: fastnode.options.deps?.paths,
+  });
 
   // `pglite` references its 10 MB wasm file several times: read and emit each file once per build
   let referenceIds = new Map<string, string>();
@@ -43,7 +46,7 @@ export async function assetUrls(
   const fileNames = new Set<string>();
 
   return {
-    name: "nitro:asset-urls",
+    name: "fastnode:asset-urls",
     buildStart() {
       referenceIds = new Map();
     },

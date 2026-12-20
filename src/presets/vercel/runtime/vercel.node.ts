@@ -1,10 +1,10 @@
-import "#nitro/virtual/polyfills";
+import "#fastnode/virtual/polyfills";
 import type { NodeServerRequest, NodeServerResponse, ServerRequest } from "srvx";
 import type { ServerResponse, IncomingMessage } from "node:http";
 import { toNodeHandler } from "srvx/node";
 import wsAdapter from "crossws/adapters/vercel";
-import { useNitroApp, getRouteRules } from "nitro/app";
-import { resolveWebsocketHooks } from "#nitro/runtime/app";
+import { useFastNodeApp, getRouteRules } from "fastnode/app";
+import { resolveWebsocketHooks } from "#fastnode/runtime/app";
 import { isrRouteRewrite } from "./isr.ts";
 
 interface VercelRequestContext {
@@ -17,7 +17,7 @@ interface VercelRequestContextReader {
 
 const REQUEST_CONTEXT_SYMBOL = Symbol.for("@vercel/request-context");
 
-const nitroApp = useNitroApp();
+const fastNodeApp = useFastNodeApp();
 
 // The Node runtime has no per-request `context` argument, so the request
 // context (`waitUntil`, ...) is read from the global symbol the runtime
@@ -36,7 +36,7 @@ const handler = toNodeHandler(
       req.waitUntil = context.waitUntil;
     }
 
-    return nitroApp.fetch(req);
+    return fastNodeApp.fetch(req);
   },
   { trustProxy: true }
 );

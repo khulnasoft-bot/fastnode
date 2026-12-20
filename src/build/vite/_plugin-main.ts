@@ -1,14 +1,14 @@
 import type { EnvironmentModuleNode, Plugin as VitePlugin } from "vite";
-import type { NitroPluginContext } from "./types.ts";
+import type { FastNodePluginContext } from "./types.ts";
 import { resolve } from "pathe";
 import { buildEnvironments } from "./prod.ts";
 import { SERVICE_MANIFEST_FILE } from "./services.ts";
-import { debug, stringAliases, useNitro } from "./_plugin-utils.ts";
+import { debug, stringAliases, useFastNode } from "./_plugin-utils.ts";
 import { getEngineEnv } from "../../config/env.ts";
 
-export function nitroMain(ctx: NitroPluginContext): VitePlugin {
+export function fastNodeMain(ctx: FastNodePluginContext): VitePlugin {
   return {
-    name: "nitro:main",
+    name: "fastnode:main",
     sharedDuringBuild: true,
     apply: (_config, configEnv) => !configEnv.isPreview,
 
@@ -21,16 +21,16 @@ export function nitroMain(ctx: NitroPluginContext): VitePlugin {
       const aliases = Object.entries(ctx.bundlerConfig.base.aliases).filter(
         ([, replacement]) => !replacement.startsWith("node:")
       );
-      // Scoped to the `nitro` environment (not with Vitest): `nitro/*` in dev, so
+      // Scoped to the `fastnode` environment (not with Vitest): `fastnode/*` in dev, so
       // they do not bypass the dev service proxy, and keys the host config maps elsewhere
-      const scopeSelfAliases = ctx.nitro?.options.dev && !ctx._isVitest;
+      const scopeSelfAliases = ctx.fastnode?.options.dev && !ctx._isVitest;
       const hostAliases = ctx._isVitest ? new Map() : stringAliases(userConfig.resolve?.alias);
       const isScoped = ([find, replacement]: [string, string]) =>
-        (scopeSelfAliases && /^nitro(\/|$)/.test(find)) ||
+        (scopeSelfAliases && /^fastnode(\/|$)/.test(find)) ||
         (hostAliases.has(find) && hostAliases.get(find) !== replacement);
-      ctx._nitroEnvAliases = aliases.filter(isScoped).map(([find]) => find);
-      // Client assets are served under the base URL of Nitro
-      const baseURL = useNitro(ctx).options.baseURL;
+      ctx._fastNodeEnvAliases = aliases.filter(isScoped).map(([find]) => find);
+      // Client assets are served under the base URL of FastNode
+      const baseURL = useFastNode(ctx).options.baseURL;
       return {
         ...(userConfig.base === undefined && baseURL !== "/" && { base: baseURL }),
         appType: userConfig.appType || "custom",
@@ -48,8 +48,8 @@ export function nitroMain(ctx: NitroPluginContext): VitePlugin {
         server: {
           port:
             Number.parseInt(getEngineEnv().PORT || "") ||
-            (userConfig.server?.port ?? useNitro(ctx).options.devServer?.port ?? 3000),
-          // #3673, disable Vite's `cors` by default as Nitro handles all requests
+            (userConfig.server?.port ?? useFastNode(ctx).options.devServer?.port ?? 3000),
+          // #3673, disable Vite's `cors` by default as FastNode handles all requests
           ...(userConfig.server?.cors === undefined && { cors: false }),
         },
       };
@@ -59,20 +59,20 @@ export function nitroMain(ctx: NitroPluginContext): VitePlugin {
       if (ctx._isVitest) {
         return;
       }
-      // Aliases added by later `config` hooks take precedence over Nitro's
-      const nitroAliases = ctx.bundlerConfig!.base.aliases;
-      const scoped = new Set(ctx._nitroEnvAliases);
+      // Aliases added by later `config` hooks take precedence over FastNode's
+      const fastNodeAliases = ctx.bundlerConfig!.base.aliases;
+      const scoped = new Set(ctx._fastNodeEnvAliases);
       for (const { find, replacement } of config.resolve.alias) {
         if (
           typeof find === "string" &&
-          Object.hasOwn(nitroAliases, find) &&
-          nitroAliases[find] !== replacement &&
-          !nitroAliases[find].startsWith("node:")
+          Object.hasOwn(fastNodeAliases, find) &&
+          fastNodeAliases[find] !== replacement &&
+          !fastNodeAliases[find].startsWith("node:")
         ) {
           scoped.add(find);
         }
       }
-      ctx._nitroEnvAliases = [...scoped];
+      ctx._fastNodeEnvAliases = [...scoped];
     },
 
     buildApp: {
@@ -136,15 +136,15 @@ export function nitroMain(ctx: NitroPluginContext): VitePlugin {
     },
 
     // Closing the dev server closes every environment, and each of them runs `closeBundle`.
-    // Nitro is shared by all of them, so its `close` hooks run once (#4586). The production
-    // build closes Nitro itself (see `prod.ts`).
+    // FastNode is shared by all of them, so its `close` hooks run once (#4586). The production
+    // build closes FastNode itself (see `prod.ts`).
     closeBundle: {
       order: "post",
       handler() {
-        if (!ctx.nitro?.options.dev) {
+        if (!ctx.fastnode?.options.dev) {
           return;
         }
-        return (ctx._closePromise ??= ctx.nitro.close());
+        return (ctx._closePromise ??= ctx.fastnode.close());
       },
     },
 
@@ -155,7 +155,7 @@ export function nitroMain(ctx: NitroPluginContext): VitePlugin {
       if (env.config.consumer === "client" || ctx._isVitest) {
         return;
       }
-      if (ctx.nitro?.options.vite?.serverReload === false) {
+      if (ctx.fastnode?.options.vite?.serverReload === false) {
         // Keep the server module graph in sync but opt out of the reload:
         // returning an empty list also suppresses Vite's own `full-reload`,
         // which would otherwise still reach (and reload) the dev worker.

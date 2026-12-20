@@ -25,40 +25,40 @@ import type { TransformOptions as OXCTransformOptions } from "oxbox";
  * supported by all builders (`builder: false` runs plugins in env-runner, which supports only
  * these).
  */
-export interface NitroBuildPlugin {
+export interface FastNodeBuildPlugin {
   name: string;
   /** Run before (`"pre"`) or after (`"post"`) the other plugins. */
   enforce?: "pre" | "post";
-  resolveId?: NitroBuildPluginHook<
+  resolveId?: FastNodeBuildPluginHook<
     (this: any, source: string, importer: string | undefined, options: any) => any
   >;
-  load?: NitroBuildPluginHook<(this: any, id: string, options?: any) => any>;
-  transform?: NitroBuildPluginHook<(this: any, code: string, id: string, options?: any) => any>;
+  load?: FastNodeBuildPluginHook<(this: any, id: string, options?: any) => any>;
+  transform?: FastNodeBuildPluginHook<(this: any, code: string, id: string, options?: any) => any>;
   /** Builder-specific hooks and options. */
   [key: string]: any;
 }
 
-export type NitroBuildPluginHook<Handler> =
+export type FastNodeBuildPluginHook<Handler> =
   | Handler
   | {
       order?: "pre" | "post" | null;
-      filter?: NitroBuildPluginHookFilter | readonly unknown[];
+      filter?: FastNodeBuildPluginHookFilter | readonly unknown[];
       handler: Handler;
     };
 
-export interface NitroBuildPluginHookFilter {
-  id?: NitroBuildPluginStringFilter;
-  code?: NitroBuildPluginStringFilter;
-  moduleType?: NitroBuildPluginStringFilter;
+export interface FastNodeBuildPluginHookFilter {
+  id?: FastNodeBuildPluginStringFilter;
+  code?: FastNodeBuildPluginStringFilter;
+  moduleType?: FastNodeBuildPluginStringFilter;
 }
 
-export type NitroBuildPluginStringFilter =
+export type FastNodeBuildPluginStringFilter =
   | MaybeArray<string | RegExp>
   | { include?: MaybeArray<string | RegExp>; exclude?: MaybeArray<string | RegExp> };
 
 /** `buildPlugins` entries: nested arrays and promises are resolved, falsy ones skipped. */
-export type NitroBuildPluginOption = MaybePromise<
-  NitroBuildPlugin | false | null | undefined | NitroBuildPluginOption[]
+export type FastNodeBuildPluginOption = MaybePromise<
+  FastNodeBuildPlugin | false | null | undefined | FastNodeBuildPluginOption[]
 >;
 
 export type RollupConfig = OptionalDepType<
@@ -69,14 +69,14 @@ export type RollupConfig = OptionalDepType<
   // `rollupConfig` is also reused for the `rolldown` builder (see `build/vite/bundler.ts`),
   // so it accepts a mix of Rollup, Rolldown and Vite plugins.
   plugins?: (
-    | OptionalDepType<RollupInputPluginOption, NitroBuildPluginOption>
-    | OptionalDepType<RolldownPluginOption, NitroBuildPluginOption>
+    | OptionalDepType<RollupInputPluginOption, FastNodeBuildPluginOption>
+    | OptionalDepType<RolldownPluginOption, FastNodeBuildPluginOption>
   )[];
 };
 
 export type RolldownConfig = OptionalDepType<
   RolldownInputOptions,
-  BundlerInputOptions & { plugins?: NitroBuildPluginOption[] }
+  BundlerInputOptions & { plugins?: FastNodeBuildPluginOption[] }
 > & {
   output?: OptionalDepType<RolldownOutputOptions, BundlerOutputOptions>;
 };
@@ -87,7 +87,7 @@ export type RspackConfig = OptionalDepType<RspackConfiguration, Record<string, a
 /**
  * [`Bun.build`](https://bun.com/docs/bundler) options used by the `bun` builder.
  *
- * Nitro's build plugins run in a single Bun plugin (`nitro:plugins`) of `plugins`.
+ * FastNode's build plugins run in a single Bun plugin (`fastnode:plugins`) of `plugins`.
  */
 export interface BunConfig {
   entrypoints?: string[];
@@ -125,7 +125,7 @@ export interface BunConfig {
  *
  * The `vite` builder passes a Rollup or Rolldown config, depending on the Vite version.
  */
-export type NitroBuildConfig =
+export type FastNodeBuildConfig =
   | {
       builder: "rollup" | "vite";
       rollup: RollupConfig;

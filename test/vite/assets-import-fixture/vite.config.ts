@@ -1,8 +1,8 @@
 import { defineConfig } from "vite";
-import { nitro } from "nitro/vite";
+import { fastnode } from "fastnode/vite";
 
 export default defineConfig({
-  plugins: [nitro({ vite: { services: { api: { entry: "./api-entry.ts" } } } })],
+  plugins: [fastnode({ vite: { services: { api: { entry: "./api-entry.ts" } } } })],
   environments: {
     client: { build: { rollupOptions: { input: "./entry-client.ts" } } },
     // Built before `ssr`, which imports the same `?assets` module

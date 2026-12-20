@@ -2,30 +2,30 @@ import type { Plugin as VitePlugin } from "vite";
 import { isBuiltin } from "node:module";
 import { REQUIRE_EXTERNAL_PREFIX } from "../plugins/require-external.ts";
 
-const FACADE_PREFIX = "\0nitro-require-external:";
+const FACADE_PREFIX = "\0fastnode-require-external:";
 
 /**
- * Service environments (e.g. SSR) keep their dependencies external, and Nitro bundles them in
+ * Service environments (e.g. SSR) keep their dependencies external, and FastNode bundles them in
  * its own build. A `require()` of one of them from bundled CommonJS would be emitted as a
- * runtime `createRequire()` call that the Nitro build cannot follow, leaving it unresolved (or
+ * runtime `createRequire()` call that the FastNode build cannot follow, leaving it unresolved (or
  * loading a second instance) at runtime.
  *
  * It is redirected to a facade that calls a loader imported from an external
- * `nitro-require-external:<id>` module. The Nitro build (and the prerenderer) resolves that
+ * `fastnode-require-external:<id>` module. The FastNode build (and the prerenderer) resolves that
  * module, from the service output, to a `require()` of the dependency it bundles (see
  * `plugins/require-external.ts`): one instance is shared with its ESM importers, and the
  * dependency is only evaluated when the original `require()` runs.
  */
-export function nitroRequireExternals(): VitePlugin {
+export function fastNodeRequireExternals(): VitePlugin {
   return {
-    name: "nitro:require-externals",
+    name: "fastnode:require-externals",
     apply: "build",
-    applyToEnvironment: (env) => env.name !== "nitro" && env.config.consumer === "server",
+    applyToEnvironment: (env) => env.name !== "fastnode" && env.config.consumer === "server",
 
     resolveId: {
       order: "pre",
       // Bare specifiers and loader ids only (`kind` cannot be filtered natively)
-      filter: { id: /^(?:[\w@][^:]*|nitro-require-external:.+)$/ },
+      filter: { id: /^(?:[\w@][^:]*|fastnode-require-external:.+)$/ },
       async handler(id, importer, options) {
         if (importer?.startsWith(FACADE_PREFIX)) {
           return { id, external: true };
@@ -41,7 +41,7 @@ export function nitroRequireExternals(): VitePlugin {
     },
 
     load: {
-      filter: { id: /^\0nitro-require-external:/ },
+      filter: { id: /^\0fastnode-require-external:/ },
       handler(id) {
         const source = JSON.stringify(REQUIRE_EXTERNAL_PREFIX + id.slice(FACADE_PREFIX.length));
         return [`import load from ${source};`, `module.exports = load();`].join("\n");

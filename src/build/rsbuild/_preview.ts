@@ -4,11 +4,11 @@ import { NodeRequest, sendNodeResponse } from "srvx/node";
 import { getBuildInfo } from "../info.ts";
 import { startPreview } from "../../preview/preview.ts";
 
-/** `rsbuild preview` serves the Nitro build output (server and public assets). */
+/** `rsbuild preview` serves the FastNode build output (server and public assets). */
 export function setupPreview(api: RsbuildPluginAPI) {
   const rootDir = api.context.rootPath;
 
-  // Rsbuild checks that its output exists (the common dir of all environments): the Nitro output
+  // Rsbuild checks that its output exists (the common dir of all environments): the FastNode output
   // dir, not served by Rsbuild. Last, for environments added by other plugins too.
   api.modifyRsbuildConfig({
     order: "post",

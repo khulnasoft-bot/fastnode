@@ -1,5 +1,5 @@
 import type { ViteBuilder } from "vite";
-import type { NitroPluginContext } from "./types.ts";
+import type { FastNodePluginContext } from "./types.ts";
 
 import { basename, resolve } from "pathe";
 import { formatCompatibilityDate } from "compatx";
@@ -16,16 +16,16 @@ import { writeAssetsManifest } from "./_assets-build.ts";
 import type { RolldownOutput } from "rolldown";
 
 const BuilderNames = {
-  nitro: C.magenta("Nitro"),
+  fastnode: C.magenta("FastNode"),
   client: C.green("Client"),
   ssr: C.blue("SSR"),
 } as Record<string, string>;
 
-export async function buildEnvironments(ctx: NitroPluginContext, builder: ViteBuilder) {
-  const nitro = ctx.nitro!;
+export async function buildEnvironments(ctx: FastNodePluginContext, builder: ViteBuilder) {
+  const fastnode = ctx.fastnode!;
 
   // ----------------------------------------------
-  // Stage 1: Build all environments before Nitro
+  // Stage 1: Build all environments before FastNode
   // ----------------------------------------------
 
   for (const [envName, env] of Object.entries(builder.environments)) {
@@ -38,9 +38,9 @@ export async function buildEnvironments(ctx: NitroPluginContext, builder: ViteBu
         ctx._entryPoints[envName] = entry;
       }
     }
-    if (envName === "nitro" || !env.config.build.rollupOptions.input || env.isBuilt) {
-      if (!["nitro", "ssr", "client"].includes(envName)) {
-        nitro.logger.info(
+    if (envName === "fastnode" || !env.config.build.rollupOptions.input || env.isBuilt) {
+      if (!["fastnode", "ssr", "client"].includes(envName)) {
+        fastnode.logger.info(
           env.isBuilt
             ? `Skipping ${fmtName} (already built)`
             : `Skipping ${fmtName} (no input defined)`
@@ -48,24 +48,24 @@ export async function buildEnvironments(ctx: NitroPluginContext, builder: ViteBu
       }
       continue;
     }
-    if (!isTest && !isCI && nitro.options.logLevel > 2) console.log();
-    nitro.logger.start(`Building [${fmtName}]`);
+    if (!isTest && !isCI && fastnode.options.logLevel > 2) console.log();
+    fastnode.logger.start(`Building [${fmtName}]`);
     await builder.build(env);
   }
 
   // Page template: the client HTML built by Vite when the renderer template is the client input
-  const template = nitro.options.renderer?.template;
+  const template = fastnode.options.renderer?.template;
   const clientInput = builder.environments.client?.config?.build?.rollupOptions?.input;
   let pageHTML: string | undefined;
   if (template && template === clientInput) {
-    const outputPath = resolve(nitro.options.output.publicDir, basename(template));
+    const outputPath = resolve(fastnode.options.output.publicDir, basename(template));
     if (existsSync(outputPath)) {
       pageHTML = await readFile(outputPath, "utf8");
       await rm(outputPath);
     }
   }
-  nitro._pageTemplate = {
-    ...nitro._pageTemplate,
+  fastnode._pageTemplate = {
+    ...fastnode._pageTemplate,
     html: pageHTML === undefined ? undefined : () => pageHTML,
   };
 
@@ -75,68 +75,69 @@ export async function buildEnvironments(ctx: NitroPluginContext, builder: ViteBu
   }
 
   // ----------------------------------------------
-  // Stage 2: Build Nitro
+  // Stage 2: Build FastNode
   // ----------------------------------------------
 
-  if (!isTest && !isCI && nitro.options.logLevel > 2) console.log();
+  if (!isTest && !isCI && fastnode.options.logLevel > 2) console.log();
   const buildInfo = [
-    ["preset", nitro.options.preset],
-    ["compatibility", formatCompatibilityDate(nitro.options.compatibilityDate)],
+    ["preset", fastnode.options.preset],
+    ["compatibility", formatCompatibilityDate(fastnode.options.compatibilityDate)],
   ].filter((e) => e[1]);
-  nitro.logger.start(
-    `Building [${BuilderNames.nitro}] ${C.dim(`(${buildInfo.map(([k, v]) => `${k}: \`${v}\``).join(", ")})`)}`
+  fastnode.logger.start(
+    `Building [${BuilderNames.fastnode}] ${C.dim(`(${buildInfo.map(([k, v]) => `${k}: \`${v}\``).join(", ")})`)}`
   );
 
   // Copy public assets to the final output directory
-  await copyPublicAssets(nitro);
+  await copyPublicAssets(fastnode);
 
   // Hashed client assets are immutable, missing ones get a `no-store` 404
   for (const env of Object.values(builder.environments)) {
     if (env.config.consumer === "client") {
-      addClientAssetsDir(nitro, env.config.build.assetsDir);
+      addClientAssetsDir(fastnode, env.config.build.assetsDir);
     }
   }
-  ctx.nitro!.routing.sync();
+  ctx.fastnode!.routing.sync();
 
   // Prerender routes if configured
-  await prerender(nitro);
+  await prerender(fastnode);
 
   // Call vite:compile:before hook
-  await nitro.hooks.callHook("vite:compile:before", nitro);
+  await fastnode.hooks.callHook("vite:compile:before", fastnode);
 
-  if (nitro.options.compressPublicAssets) {
-    await compressPublicAssets(nitro);
+  if (fastnode.options.compressPublicAssets) {
+    await compressPublicAssets(fastnode);
   }
 
-  // Build the Nitro server bundle
+  // Build the FastNode server bundle
   let output: RolldownOutput | undefined;
-  if (nitro.options.static) {
+  if (fastnode.options.static) {
     // Mark as built to opt out of Vite's fallback that builds every environment
     // when a `buildApp` hook left all of them unbuilt.
-    builder.environments.nitro.isBuilt = true;
+    builder.environments.fastnode.isBuilt = true;
   } else {
-    output = (await builder.build(builder.environments.nitro)) as RolldownOutput;
+    output = (await builder.build(builder.environments.fastnode)) as RolldownOutput;
   }
 
-  // Close the Nitro instance
-  await nitro.close();
+  // Close the FastNode instance
+  await fastnode.close();
 
   // Call compiled hook
-  await nitro.hooks.callHook("compiled", nitro);
+  await fastnode.hooks.callHook("compiled", fastnode);
 
-  if (nitro.options.compressPublicAssets) {
-    await compressPublicAssets(nitro);
+  if (fastnode.options.compressPublicAssets) {
+    await compressPublicAssets(fastnode);
   }
 
   // Write build info
-  await writeBuildInfo(nitro, output);
+  await writeBuildInfo(fastnode, output);
 
   // Show deploy and preview commands
-  if (!isTest && !isCI && nitro.options.logLevel > 2) console.log();
-  const previewCommand = nitro.options.framework.previewCommand || "npx vite preview";
-  nitro.logger.success(`You can preview this build using \`${previewCommand}\``);
-  if (nitro.options.commands.deploy) {
-    const deployCommand = nitro.options.framework.deployCommand || "npx nitro deploy --prebuilt";
-    nitro.logger.success(`You can deploy this build using \`${deployCommand}\``);
+  if (!isTest && !isCI && fastnode.options.logLevel > 2) console.log();
+  const previewCommand = fastnode.options.framework.previewCommand || "npx vite preview";
+  fastnode.logger.success(`You can preview this build using \`${previewCommand}\``);
+  if (fastnode.options.commands.deploy) {
+    const deployCommand =
+      fastnode.options.framework.deployCommand || "npx fastnode deploy --prebuilt";
+    fastnode.logger.success(`You can deploy this build using \`${deployCommand}\``);
   }
 }

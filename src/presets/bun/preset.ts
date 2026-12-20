@@ -1,6 +1,6 @@
-import { defineNitroPreset } from "../_utils/preset.ts";
+import { defineFastNodePreset } from "../_utils/preset.ts";
 
-const bun = defineNitroPreset(
+const bun = defineFastNodePreset(
   {
     entry: "./bun/runtime/bun",
     serveStatic: true,

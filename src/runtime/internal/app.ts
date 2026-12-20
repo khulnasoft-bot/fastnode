@@ -1,4 +1,4 @@
-import type { NitroApp, NitroRuntimeHooks, ResolvedRouteRules } from "nitro/types";
+import type { FastNodeApp, FastNodeRuntimeHooks, ResolvedRouteRules } from "fastnode/types";
 import type { ServerRequest } from "srvx";
 import type { ComposedMiddleware, H3Route, Middleware, WebSocketHooks } from "h3";
 import type { MatchedRoute } from "rou3";
@@ -9,40 +9,40 @@ import { createMatcherFromFind, memoizeRouteRulesMatcher } from "h3/rules";
 import { createSubRequest, type FetchContext } from "./sub-request.ts";
 
 // IMPORTANT: virtual imports and user code should be imported last to avoid initialization order issues
-import { findRouteRules } from "#nitro/virtual/routing";
-import { createNitroApp, initNitroPlugins } from "#nitro/virtual/app";
+import { findRouteRules } from "#fastnode/virtual/routing";
+import { createFastNodeApp, initFastNodePlugins } from "#fastnode/virtual/app";
 
 declare global {
-  var __nitro__:
-    | Partial<Record<"default" | "prerender" | (string & {}), NitroApp | undefined>>
+  var __fastnode__:
+    | Partial<Record<"default" | "prerender" | (string & {}), FastNodeApp | undefined>>
     | undefined;
 }
 
 const APP_ID = import.meta.prerender ? "prerender" : "default";
 
-export function useNitroApp(): NitroApp {
-  let instance: NitroApp | undefined = (useNitroApp as any)._instance;
+export function useFastNodeApp(): FastNodeApp {
+  let instance: FastNodeApp | undefined = (useFastNodeApp as any)._instance;
   if (instance) {
     return instance;
   }
-  instance = (useNitroApp as any)._instance = createNitroApp();
-  globalThis.__nitro__ = globalThis.__nitro__ || {};
-  globalThis.__nitro__[APP_ID] = instance;
-  initNitroPlugins(instance);
+  instance = (useFastNodeApp as any)._instance = createFastNodeApp();
+  globalThis.__fastnode__ = globalThis.__fastnode__ || {};
+  globalThis.__fastnode__[APP_ID] = instance;
+  initFastNodePlugins(instance);
   return instance;
 }
 
-export function useNitroHooks(): NonNullable<NitroApp["hooks"]> {
-  const nitroApp = useNitroApp();
-  const hooks = nitroApp.hooks;
+export function useFastNodeHooks(): NonNullable<FastNodeApp["hooks"]> {
+  const fastNodeApp = useFastNodeApp();
+  const hooks = fastNodeApp.hooks;
   if (hooks) {
     return hooks;
   }
-  return (nitroApp.hooks = new HookableCore<NitroRuntimeHooks>());
+  return (fastNodeApp.hooks = new HookableCore<FastNodeRuntimeHooks>());
 }
 
 /**
- * Call a route of the Nitro app in-process.
+ * Call a route of the FastNode app in-process.
  *
  * @param context Context of the request, or the current request (`event.req`) or event to inherit
  *   its context, `runtime` (without `runtime.node`), `waitUntil` and `ip` from. Only the context is
@@ -54,7 +54,7 @@ export function serverFetch(
   context?: FetchContext
 ): Promise<Response> {
   const req = createSubRequest(resource, init, context);
-  const appHandler = useNitroApp().fetch;
+  const appHandler = useFastNodeApp().fetch;
   try {
     return Promise.resolve(appHandler(req));
   } catch (error) {
@@ -83,7 +83,7 @@ export async function resolveWebsocketHooks(req: ServerRequest): Promise<Partial
 }
 
 /**
- * Call a route of the Nitro app in-process for paths starting with `/`, or use global `fetch` otherwise.
+ * Call a route of the FastNode app in-process for paths starting with `/`, or use global `fetch` otherwise.
  *
  * @param context Context of an in-process request, or the current request (`event.req`) or event to
  *   inherit its context, `runtime` (without `runtime.node`), `waitUntil` and `ip` from.
@@ -229,7 +229,7 @@ function matchRouteRules(
   );
 }
 
-const kCacheRule: unique symbol = /* @__PURE__ */ Symbol("nitro.cacheRule");
+const kCacheRule: unique symbol = /* @__PURE__ */ Symbol("fastnode.cacheRule");
 
 type CacheRuleCarrier = { [kCacheRule]?: Middleware };
 
@@ -261,7 +261,7 @@ type RouteRuleChains = {
 
 type RoutedMatch = { data: Middleware; params?: Record<string, string> };
 
-const kRoutedMatches: unique symbol = /* @__PURE__ */ Symbol("nitro.routedMatches");
+const kRoutedMatches: unique symbol = /* @__PURE__ */ Symbol("fastnode.routedMatches");
 
 type RoutedMatchesCarrier = { [kRoutedMatches]?: RoutedMatch[] };
 
@@ -286,7 +286,7 @@ type RoutedChainNode = {
   chain?: ComposedMiddleware;
 };
 
-// Nitro's own wrappers are not user middleware: opt them out of `h3/tracing`
+// FastNode's own wrappers are not user middleware: opt them out of `h3/tracing`
 // so they do not add anonymous spans around the whole downstream chain.
 function markUntraced(middleware: Middleware): Middleware {
   (middleware as Middleware & { __traced__?: boolean }).__traced__ = true;

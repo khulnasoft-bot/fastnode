@@ -17,7 +17,7 @@ defineProps<{
 <template>
   <section class="border-t border-border">
     <Container>
-      <div class="grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-16 lg:py-24">
+      <div class="grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-16 lg:py-28">
         <Reveal :class="['min-w-0 lg:col-span-5', reverse ? 'lg:order-2' : 'lg:order-1']">
           <p
             v-if="eyebrow"

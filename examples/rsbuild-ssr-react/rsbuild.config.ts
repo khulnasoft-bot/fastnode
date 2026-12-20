@@ -1,6 +1,6 @@
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
-import { nitro } from "nitro/rsbuild";
+import { fastnode } from "fastnode/rsbuild";
 
 export default defineConfig({
   source: {
@@ -8,5 +8,5 @@ export default defineConfig({
   },
   // Pages are rendered by the server entry
   tools: { htmlPlugin: false },
-  plugins: [pluginReact(), nitro({ serverDir: "./" })],
+  plugins: [pluginReact(), fastnode({ serverDir: "./" })],
 });

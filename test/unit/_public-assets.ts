@@ -1,4 +1,4 @@
-import type { Nitro, PublicAsset } from "nitro/types";
+import type { FastNode, PublicAsset } from "fastnode/types";
 import publicAssets from "../../src/build/virtual/public-assets.ts";
 
 export type PublicAssetsLookup = {
@@ -10,15 +10,15 @@ export type PublicAssetsLookup = {
   isPublicAssetBaseURL: (id: string) => boolean;
 };
 
-// Evaluate the generated `#nitro/virtual/public-assets` lookup helpers over a manifest
+// Evaluate the generated `#fastnode/virtual/public-assets` lookup helpers over a manifest
 export function loadPublicAssets(
   assets: object,
   { publicAssets: dirs = [] }: { publicAssets?: { baseURL: string }[] } = {}
 ): PublicAssetsLookup {
-  const nitro = {
+  const fastnode = {
     options: { serveStatic: true, baseURL: "/", publicAssets: dirs },
-  } as unknown as Nitro;
-  const template = publicAssets(nitro).find((t) => t.id === "#nitro/virtual/public-assets")!
+  } as unknown as FastNode;
+  const template = publicAssets(fastnode).find((t) => t.id === "#fastnode/virtual/public-assets")!
     .template as () => string;
   const body = template()
     .replace(/^\s*(import|export \{).*$/gm, "")

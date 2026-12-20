@@ -1,5 +1,5 @@
 import { glob } from "tinyglobby";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import { join, relative } from "pathe";
 import { parseScanPath } from "../utils/scan-suffix.ts";
 import type { ParsedScanPath, ScanSuffixOptions } from "../utils/scan-suffix.ts";
@@ -18,23 +18,23 @@ const PARENT_DIR_GLOB_RE = /!?\.\.\//;
 type FileInfo = { path: string; fullPath: string };
 
 export async function scanFiles(
-  nitro: Nitro,
+  fastnode: FastNode,
   name: string,
   opts: { pattern?: string | string[]; suffixes?: ScanSuffixOptions } = {}
 ): Promise<(FileInfo & ParsedScanPath)[]> {
   const files = await Promise.all(
-    nitro.options.scanDirs.map((dir) =>
-      scanDir(nitro, dir, name, opts.pattern || GLOB_SCAN_PATTERN)
+    fastnode.options.scanDirs.map((dir) =>
+      scanDir(fastnode, dir, name, opts.pattern || GLOB_SCAN_PATTERN)
     )
   ).then((r) => r.flat());
   return files.flatMap((file) => {
-    const parsed = parseScanPath(nitro, { dir: name, path: file.path }, opts.suffixes);
+    const parsed = parseScanPath(fastnode, { dir: name, path: file.path }, opts.suffixes);
     return parsed ? [{ ...file, ...parsed }] : [];
   });
 }
 
 async function scanDir(
-  nitro: Nitro,
+  fastnode: FastNode,
   dir: string,
   name: string,
   pattern: string | string[]
@@ -43,13 +43,13 @@ async function scanDir(
   const fileNames = await glob(patterns, {
     cwd: dir,
     dot: true,
-    ignore: [...GLOB_SCAN_IGNORE, ...(nitro.options.ignore || [])].filter(
+    ignore: [...GLOB_SCAN_IGNORE, ...(fastnode.options.ignore || [])].filter(
       (pattern) => !PARENT_DIR_GLOB_RE.test(pattern)
     ),
     absolute: true,
   }).catch((error) => {
     if (error?.code === "ENOTDIR") {
-      nitro.logger.warn(`Ignoring \`${join(dir, name)}\`. It must be a directory.`);
+      fastnode.logger.warn(`Ignoring \`${join(dir, name)}\`. It must be a directory.`);
       return [];
     }
     throw error;

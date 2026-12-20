@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { scanModules } from "../../../src/scanner/modules.ts";
 import { scanPlugins } from "../../../src/scanner/plugins.ts";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 
 let dir: string;
 
@@ -14,17 +14,17 @@ function write(path: string, contents = "export default {}") {
   writeFileSync(fullPath, contents);
 }
 
-const nitro = () =>
+const fastnode = () =>
   ({
     options: { scanDirs: [dir], ignore: [] },
     logger: console,
-  }) as unknown as Nitro;
+  }) as unknown as FastNode;
 
 const rel = (files: string[]) => files.map((f) => f.slice(dir.length + 1)).sort();
 
 describe("scanModules", () => {
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), "nitro-scan-"));
+    dir = mkdtempSync(join(tmpdir(), "fastnode-scan-"));
     write("modules/log/index.ts");
     write("modules/log/runtime/routes/log.ts");
     write("modules/log/utils.ts");
@@ -38,10 +38,13 @@ describe("scanModules", () => {
   });
 
   it("only registers `modules/*.ts` and `modules/*/index.ts`", async () => {
-    expect(rel(await scanModules(nitro()))).toEqual(["modules/inline.ts", "modules/log/index.ts"]);
+    expect(rel(await scanModules(fastnode()))).toEqual([
+      "modules/inline.ts",
+      "modules/log/index.ts",
+    ]);
   });
 
   it("still scans other dirs recursively", async () => {
-    expect(rel(await scanPlugins(nitro()))).toEqual(["plugins/nested/plugin.ts"]);
+    expect(rel(await scanPlugins(fastnode()))).toEqual(["plugins/nested/plugin.ts"]);
   });
 });

@@ -7,7 +7,7 @@ const workerId = `${getEngineEnv().VITEST_POOL_ID || getEngineEnv().VITEST_WORKE
 
 // Generated artifacts that are never worth cloning
 const EXCLUDED_DIRS = new Set([
-  ".nitro",
+  ".fastnode",
   ".output",
   ".wrangler",
   ".data",
@@ -28,7 +28,7 @@ export function workerTmpDir(...segments: string[]) {
 }
 
 // Clones a fixture directory into the per-worker tmp dir (cached per worker process).
-// Relative symlinks (e.g. `node_modules/nitro -> ../../..`) are rebased to absolute
+// Relative symlinks (e.g. `node_modules/fastnode -> ../../..`) are rebased to absolute
 // targets so they keep resolving from the cloned location.
 export function cloneFixtureDir(srcDir: string, name = "fixture"): Promise<string> {
   let clone = clones.get(srcDir);

@@ -7,7 +7,7 @@ import type {
   PathData,
   RspackPluginInstance,
 } from "@rspack/core";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import { getChunkName, libChunkName, NODE_MODULES_RE } from "../chunks.ts";
 import { chunkModuleIds } from "./_modules.ts";
 
@@ -22,7 +22,7 @@ const WASM_HELPERS_RE = /[/\\]\.unwasm-helpers\.mjs$/;
  * Names are computed once per compilation (in chunk id order), with a counter on collisions.
  */
 export class ChunkNames implements RspackPluginInstance {
-  readonly nitro: Nitro;
+  readonly fastnode: FastNode;
   readonly toId: (resource: string) => string;
   /** File names that chunks cannot take (entry files). */
   readonly reserved: string[];
@@ -30,14 +30,17 @@ export class ChunkNames implements RspackPluginInstance {
   /** File names of the current compilation by chunk id. */
   names?: Map<string | number, string>;
 
-  constructor(nitro: Nitro, opts: { toId: (resource: string) => string; reserved?: string[] }) {
-    this.nitro = nitro;
+  constructor(
+    fastnode: FastNode,
+    opts: { toId: (resource: string) => string; reserved?: string[] }
+  ) {
+    this.fastnode = fastnode;
     this.toId = opts.toId;
     this.reserved = opts.reserved || [];
   }
 
   apply(compiler: Compiler) {
-    compiler.hooks.thisCompilation.tap("nitro:chunk-names", (compilation) => {
+    compiler.hooks.thisCompilation.tap("fastnode:chunk-names", (compilation) => {
       this.compilation = compilation;
       this.names = undefined;
     });
@@ -81,7 +84,7 @@ export class ChunkNames implements RspackPluginInstance {
     for (const chunk of chunks) {
       const moduleIds = chunkModuleIds(compilation, chunk, this.toId).map(chunkModuleId);
       const name = chunk.name || nameFromId(moduleIds.at(-1)) || String(chunk.id);
-      const fileName = getChunkName({ name, moduleIds }, this.nitro).replaceAll("[name]", name);
+      const fileName = getChunkName({ name, moduleIds }, this.fastnode).replaceAll("[name]", name);
       names.set(chunk.id!, uniqueName(fileName, used));
     }
     return names;

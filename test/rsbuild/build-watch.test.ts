@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { createRsbuild } from "@rsbuild/core";
 import { execa } from "execa";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { nitro } from "../../src/rsbuild.ts";
+import { fastnode } from "../../src/rsbuild.ts";
 
 describe("rsbuild build --watch", { timeout: 60_000 }, () => {
   // A copy of the SSR fixture, edited by the tests
@@ -25,9 +25,9 @@ describe("rsbuild build --watch", { timeout: 60_000 }, () => {
         source: { entry: { index: "./src/entry-client.js" } },
         html: { template: "./index.html" },
         plugins: [
-          nitro({
+          fastnode({
             serverDir: "./",
-            runtimeConfig: { greeting: "from nitro" },
+            runtimeConfig: { greeting: "from fastnode" },
             preset: "standard",
             serveStatic: true,
             logLevel: 1,
@@ -44,7 +44,7 @@ describe("rsbuild build --watch", { timeout: 60_000 }, () => {
   });
 
   test("builds the output", async () => {
-    await waitFor({ "/api/hello": '{"api":"hello"}', "/": '<p id="ssr">/ from nitro</p>' });
+    await waitFor({ "/api/hello": '{"api":"hello"}', "/": '<p id="ssr">/ from fastnode</p>' });
   });
 
   test("rebuilds edited routes", async () => {
@@ -57,7 +57,7 @@ describe("rsbuild build --watch", { timeout: 60_000 }, () => {
     await waitFor({ "/api/added": '{"api":"added"}' });
     await rm(join(cwd, "api/added.ts"));
     // Rendered by the SSR renderer again
-    await waitFor({ "/api/added": '<p id="ssr">/api/added from nitro</p>' });
+    await waitFor({ "/api/added": '<p id="ssr">/api/added from fastnode</p>' });
   });
 
   test("rebuilds the ssr environment", async () => {

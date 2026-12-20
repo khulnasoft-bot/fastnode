@@ -12,6 +12,7 @@ import PageAside from 'undocs/src/app/components/layout/PageAside.vue'
 import Separator from 'undocs/src/app/components/ui/Separator.vue'
 import type { NavItem } from 'undocs/src/server/content/types'
 import { groupExamples } from '../utils/examples'
+import '../assets/theme.css'
 
 const docsNav = useDocsNav()
 const route = useRoute()

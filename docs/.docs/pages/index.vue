@@ -4,6 +4,13 @@ import { queryPage } from 'undocs/src/app/composables/useContent'
 import { useAsyncData } from 'undocs/src/app/composables/useAsyncData'
 import { usePageSEO } from 'undocs/src/app/composables/usePageSEO'
 import MarkdownRenderer from 'undocs/src/app/content/MarkdownRenderer'
+import { definePageMeta } from '../utils/definePageMeta'
+
+// `landing` is a `.docs/layouts/landing.vue` pass-through that only loads the
+// theme stylesheet — the landing has no sidebar, so it can't reuse `docs`.
+definePageMeta({
+  layout: 'landing',
+})
 
 // Overrides the built-in landing: `docs/index.md` already ships its own hero.
 const { data: page } = await useAsyncData('index', () => queryPage('/'))
@@ -36,15 +43,4 @@ const noscriptCss = `<style>
   </div>
 </template>
 
-<style>
-@font-face {
-  font-family: "Geist Pixels";
-  src: url("../assets/fonts/GeistPixel-Square.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
 
-.landing h1 {
-  font-family: "Geist Pixels", var(--font-sans);
-}
-</style>

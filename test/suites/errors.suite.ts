@@ -14,26 +14,26 @@ export function errorsSuite(ctx: Context, callHandler: CallHandler) {
     });
 
     it.skipIf(
-      !ctx.nitro!.options.node ||
+      !ctx.fastnode!.options.node ||
         // TODO: Investigate
         ctx.preset === "bun" ||
         ctx.preset === "deno-server" ||
-        ctx.preset === "nitro-dev"
+        ctx.preset === "fastnode-dev"
     )("sourcemap works", async () => {
       const { data } = await callHandler({ url: "/errors/stack" });
       // Mapped through the `transform` hook of `fixture:sourcemap` (adding lines). Bun has no
       // input source maps, so `transform` hooks do not update them with the `bun` builder.
-      const line = ctx.nitro!.options.builder === "bun" ? "" : ":3:";
+      const line = ctx.fastnode!.options.builder === "bun" ? "" : ":3:";
       expect(data.stack).toMatch(`fixture/server/routes/errors/stack.ts${line}`);
     });
 
     it.skipIf(
       ctx.isDev ||
-        ctx.nitro!.options.static ||
+        ctx.fastnode!.options.static ||
         // TODO: `__vite-optional-peer-dep:*` sources of Vite
-        ctx.nitro!.options.builder === "vite"
+        ctx.fastnode!.options.builder === "vite"
     )("sourcemaps only reference existing files or virtual modules", async () => {
-      const serverDir = ctx.nitro!.options.output.serverDir;
+      const serverDir = ctx.fastnode!.options.output.serverDir;
       const files = await fsp.readdir(serverDir, { recursive: true });
       const missing: string[] = [];
       for (const file of files.filter((file) => file.endsWith(".map"))) {

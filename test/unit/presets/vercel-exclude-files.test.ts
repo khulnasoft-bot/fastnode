@@ -2,7 +2,7 @@ import { lstat, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs
 import { tmpdir } from "node:os";
 import { dirname, join } from "pathe";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import type { Nitro, NitroOptions } from "nitro/types";
+import type { FastNode, FastNodeOptions } from "fastnode/types";
 
 import { generateFunctionFiles } from "../../../src/presets/vercel/utils.ts";
 
@@ -24,8 +24,8 @@ const SERVER_FILES = [
   "node_modules/kept/lib/addon.node",
 ];
 
-async function build(options: Partial<NitroOptions> & { handlerRoutes?: string[] }) {
-  const dir = await mkdtemp(join(tmpdir(), "nitro-vercel-exclude-files-"));
+async function build(options: Partial<FastNodeOptions> & { handlerRoutes?: string[] }) {
+  const dir = await mkdtemp(join(tmpdir(), "fastnode-vercel-exclude-files-"));
   dirs.push(dir);
   const serverDir = join(dir, "functions/__server.func");
   for (const file of SERVER_FILES) {
@@ -35,14 +35,14 @@ async function build(options: Partial<NitroOptions> & { handlerRoutes?: string[]
   await symlink("./.nf3/multi@1.0.0", join(serverDir, "node_modules/multi"));
   await mkdir(join(serverDir, "node_modules/big-native/empty"));
   const warn = vi.fn();
-  const nitro = {
+  const fastnode = {
     _prerenderedRoutes: [],
     scannedHandlers: (options.handlerRoutes || []).map((route) => ({ route, handler: "" })),
     logger: { warn },
     options: {
       baseURL: "/",
       static: false,
-      framework: { name: "nitro", version: "3.x" },
+      framework: { name: "fastnode", version: "1.x" },
       experimental: {},
       publicAssets: [],
       handlers: [],
@@ -50,8 +50,8 @@ async function build(options: Partial<NitroOptions> & { handlerRoutes?: string[]
       routeRules: {},
       ...options,
     },
-  } as unknown as Nitro;
-  await generateFunctionFiles(nitro);
+  } as unknown as FastNode;
+  await generateFunctionFiles(fastnode);
   const exists = (func: string, file: string) =>
     lstat(join(dir, "functions", func, file)).then(
       () => true,

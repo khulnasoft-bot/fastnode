@@ -9,7 +9,7 @@ export const unenvDeno: PresetEnv = {
   builtinModules: denoCompat.builtnNodeModules,
   alias: builtinAliases(denoCompat.builtnNodeModules),
   inject: {
-    global: "#nitro/runtime/polyfills/globalthis",
+    global: "#fastnode/runtime/polyfills/globalthis",
     process: "node:process",
     clearImmediate: ["node:timers", "clearImmediate"],
     setImmediate: ["node:timers", "setImmediate"],

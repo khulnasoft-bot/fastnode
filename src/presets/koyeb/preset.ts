@@ -1,6 +1,6 @@
-import { defineNitroPreset } from "../_utils/preset.ts";
+import { defineFastNodePreset } from "../_utils/preset.ts";
 
-const koyeb = defineNitroPreset(
+const koyeb = defineFastNodePreset(
   {
     extends: "node-server",
     serveStatic: true,

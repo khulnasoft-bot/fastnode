@@ -13,14 +13,14 @@ const h3 = new H3().all("/**", (event) => {
 });
 const received: ServerRequest[] = [];
 
-vi.mock("#nitro/virtual/routing", () => ({ findRouteRules: () => [] }));
-vi.mock("#nitro/virtual/app", () => ({
-  createNitroApp: () => ({ fetch: (req: Request) => h3.fetch(req) }),
-  initNitroPlugins: () => {},
+vi.mock("#fastnode/virtual/routing", () => ({ findRouteRules: () => [] }));
+vi.mock("#fastnode/virtual/app", () => ({
+  createFastNodeApp: () => ({ fetch: (req: Request) => h3.fetch(req) }),
+  initFastNodePlugins: () => {},
 }));
 
 const internal = await import("../../../src/runtime/internal/app.ts");
-const entry = await import("../../../src/runtime/nitro.ts");
+const entry = await import("../../../src/runtime/fastnode.ts");
 
 function createParent() {
   const cloudflare = { env: { KV: {} }, context: { waitUntil() {} } } as any;
@@ -35,10 +35,10 @@ function createParent() {
 }
 
 describe.each([
-  ["nitro/app", internal],
-  ["nitro", entry],
+  ["fastnode/app", internal],
+  ["fastnode", entry],
 ])("runtime fetch (%s)", (_name, { fetch, serverFetch }) => {
-  internal.useNitroApp();
+  internal.useFastNodeApp();
 
   afterEach(() => {
     received.length = 0;

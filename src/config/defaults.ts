@@ -1,19 +1,19 @@
-import type { NitroConfig } from "nitro/types";
+import type { FastNodeConfig } from "fastnode/types";
 import { isDebug, isTest } from "std-env";
-import { version as nitroVersion } from "#nitro/meta";
+import { version as fastNodeVersion } from "#fastnode/meta";
 import { getEngineEnv } from "./env.ts";
 
-export const NitroDefaults: NitroConfig = {
+export const FastNodeDefaults: FastNodeConfig = {
   // General
   compatibilityDate: "latest",
   debug: isDebug,
   logLevel: isTest ? 1 : 3,
-  runtimeConfig: { app: {}, nitro: {} },
+  runtimeConfig: { app: {}, fastnode: {} },
 
   // Dirs
   serverDir: false,
   scanDirs: [],
-  buildDir: `node_modules/.nitro`,
+  buildDir: `node_modules/.fastnode`,
   output: {
     dir: "{{ rootDir }}/.output",
     serverDir: "{{ output.dir }}/server",
@@ -53,7 +53,7 @@ export const NitroDefaults: NitroConfig = {
   },
 
   // Routing
-  baseURL: getEngineEnv().NITRO_APP_BASE_URL || "/",
+  baseURL: getEngineEnv().FASTNODE_APP_BASE_URL || "/",
   handlers: [],
   devHandlers: [],
   errorHandler: undefined,
@@ -90,7 +90,7 @@ export const NitroDefaults: NitroConfig = {
 
   // Framework
   framework: {
-    name: "nitro",
-    version: nitroVersion,
+    name: "fastnode",
+    version: fastNodeVersion,
   },
 };

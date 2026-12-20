@@ -2,148 +2,150 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "pathe";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { Nitro, NitroConfig } from "nitro/types";
+import type { FastNode, FastNodeConfig } from "fastnode/types";
 import { addClientAssetsDir } from "../../../src/build/assets.ts";
-import { createNitro } from "../../../src/core/nitro.ts";
+import { createFastNode } from "../../../src/core/fastnode.ts";
 
-const instances: { nitro: Nitro; rootDir: string }[] = [];
+const instances: { fastnode: FastNode; rootDir: string }[] = [];
 
-async function setup(config: NitroConfig = {}) {
-  const rootDir = await mkdtemp(join(tmpdir(), "nitro-update-config-"));
-  const nitro = await createNitro({
+async function setup(config: FastNodeConfig = {}) {
+  const rootDir = await mkdtemp(join(tmpdir(), "fastnode-update-config-"));
+  const fastnode = await createFastNode({
     rootDir,
     publicAssets: [{ baseURL: "build", dir: "public/build", maxAge: 3600 }],
     ...config,
   });
-  instances.push({ nitro, rootDir });
-  return nitro;
+  instances.push({ fastnode, rootDir });
+  return fastnode;
 }
 
 const immutable = { "cache-control": "public, max-age=3600, immutable" };
 
 afterEach(async () => {
-  for (const { nitro, rootDir } of instances.splice(0)) {
-    await nitro.close();
+  for (const { fastnode, rootDir } of instances.splice(0)) {
+    await fastnode.close();
     await rm(rootDir, { recursive: true, force: true });
   }
 });
 
-describe("nitro.updateConfig", () => {
+describe("fastnode.updateConfig", () => {
   it("keeps the route rules inferred from public assets", async () => {
-    const nitro = await setup();
-    expect(nitro.options.routeRules["/build/**"]).toMatchObject({ headers: immutable });
+    const fastnode = await setup();
+    expect(fastnode.options.routeRules["/build/**"]).toMatchObject({ headers: immutable });
 
-    await nitro.updateConfig({ routeRules: { "/foo": { headers: { "x-foo": "1" } } } });
-    expect(nitro.options.routeRules["/foo"]).toMatchObject({ headers: { "x-foo": "1" } });
-    expect(nitro.options.routeRules["/build/**"]).toMatchObject({ headers: immutable });
-    expect(nitro.options.runtimeConfig.nitro?.routeRules?.["/build/**"]).toMatchObject({
+    await fastnode.updateConfig({ routeRules: { "/foo": { headers: { "x-foo": "1" } } } });
+    expect(fastnode.options.routeRules["/foo"]).toMatchObject({ headers: { "x-foo": "1" } });
+    expect(fastnode.options.routeRules["/build/**"]).toMatchObject({ headers: immutable });
+    expect(fastnode.options.runtimeConfig.fastnode?.routeRules?.["/build/**"]).toMatchObject({
       headers: immutable,
     });
   });
 
   it("merges the inferred rule under a user rule for the same route", async () => {
-    const nitro = await setup();
-    await nitro.updateConfig({ routeRules: { "/build/**": { headers: { "x-build": "1" } } } });
-    expect(nitro.options.routeRules["/build/**"]).toMatchObject({
+    const fastnode = await setup();
+    await fastnode.updateConfig({ routeRules: { "/build/**": { headers: { "x-build": "1" } } } });
+    expect(fastnode.options.routeRules["/build/**"]).toMatchObject({
       headers: { ...immutable, "x-build": "1" },
     });
 
-    await nitro.updateConfig({
+    await fastnode.updateConfig({
       routeRules: { "/build/**": { headers: { "cache-control": "no-cache" } } },
     });
-    expect(nitro.options.routeRules["/build/**"]).toMatchObject({
+    expect(fastnode.options.routeRules["/build/**"]).toMatchObject({
       headers: { "cache-control": "no-cache" },
     });
   });
 
   it("does not change public assets `maxAge` from updated rules", async () => {
-    const nitro = await setup();
-    await nitro.updateConfig({ routeRules: { "/build/**": { cache: { maxAge: 0 } } } });
-    await nitro.updateConfig({ routeRules: {} });
-    expect(nitro.options.publicAssets[0].maxAge).toBe(3600);
-    expect(nitro.options.routeRules["/build/**"]).toMatchObject({ headers: immutable });
+    const fastnode = await setup();
+    await fastnode.updateConfig({ routeRules: { "/build/**": { cache: { maxAge: 0 } } } });
+    await fastnode.updateConfig({ routeRules: {} });
+    expect(fastnode.options.publicAssets[0].maxAge).toBe(3600);
+    expect(fastnode.options.routeRules["/build/**"]).toMatchObject({ headers: immutable });
   });
 
   it("is idempotent, including when updated with the resolved rules", async () => {
     const userRules = { "/foo": { headers: { "x-foo": "1" } } };
-    const nitro = await setup({ routeRules: structuredClone(userRules) });
-    const initial = structuredClone(nitro.options.routeRules);
+    const fastnode = await setup({ routeRules: structuredClone(userRules) });
+    const initial = structuredClone(fastnode.options.routeRules);
 
     for (let i = 0; i < 2; i++) {
-      await nitro.updateConfig({ routeRules: structuredClone(userRules) });
-      expect(nitro.options.routeRules).toEqual(initial);
+      await fastnode.updateConfig({ routeRules: structuredClone(userRules) });
+      expect(fastnode.options.routeRules).toEqual(initial);
     }
 
-    await nitro.updateConfig({ routeRules: { ...nitro.options.routeRules } });
-    expect(nitro.options.routeRules).toEqual(initial);
+    await fastnode.updateConfig({ routeRules: { ...fastnode.options.routeRules } });
+    expect(fastnode.options.routeRules).toEqual(initial);
 
     const page = { "/page": { headers: { "x-page": "1" } } };
-    await nitro.updateConfig({ routeRules: { ...nitro.options.routeRules, ...page } });
-    await nitro.updateConfig({ routeRules: { ...nitro.options.routeRules, ...page } });
-    expect(nitro.options.routeRules).toEqual({ ...initial, ...page });
+    await fastnode.updateConfig({ routeRules: { ...fastnode.options.routeRules, ...page } });
+    await fastnode.updateConfig({ routeRules: { ...fastnode.options.routeRules, ...page } });
+    expect(fastnode.options.routeRules).toEqual({ ...initial, ...page });
   });
 
   it("keeps the derived runtime config keys when updating `runtimeConfig`", async () => {
-    const nitro = await setup({
+    const fastnode = await setup({
       baseURL: "/base/",
       experimental: { envExpansion: true },
       routeRules: { "/foo": { headers: { "x-foo": "1" } } },
       runtimeConfig: { foo: "bar" },
     });
-    const initial = structuredClone(nitro.options.runtimeConfig);
+    const initial = structuredClone(fastnode.options.runtimeConfig);
 
-    await nitro.updateConfig({ runtimeConfig: { foo: "baz" } });
-    expect(nitro.options.runtimeConfig).toEqual({ ...initial, foo: "baz" });
+    await fastnode.updateConfig({ runtimeConfig: { foo: "baz" } });
+    expect(fastnode.options.runtimeConfig).toEqual({ ...initial, foo: "baz" });
 
-    await nitro.updateConfig({
+    await fastnode.updateConfig({
       routeRules: { "/foo": { headers: { "x-foo": "2" } } },
       runtimeConfig: { foo: "bar" },
     });
-    expect(nitro.options.runtimeConfig.foo).toBe("bar");
-    expect(nitro.options.runtimeConfig.nitro?.routeRules).toEqual(nitro.options.routeRules);
-    expect(nitro.options.routeRules["/build/**"]).toMatchObject({ headers: immutable });
+    expect(fastnode.options.runtimeConfig.foo).toBe("bar");
+    expect(fastnode.options.runtimeConfig.fastnode?.routeRules).toEqual(
+      fastnode.options.routeRules
+    );
+    expect(fastnode.options.routeRules["/build/**"]).toMatchObject({ headers: immutable });
 
-    await nitro.updateConfig({ routeRules: {} });
-    expect(nitro.options.runtimeConfig.foo).toBe("bar");
-    expect(nitro.options.runtimeConfig.app.baseURL).toBe("/base/");
+    await fastnode.updateConfig({ routeRules: {} });
+    expect(fastnode.options.runtimeConfig.foo).toBe("bar");
+    expect(fastnode.options.runtimeConfig.app.baseURL).toBe("/base/");
   });
 
   it("keeps the route rules of client assets dirs", async () => {
-    const nitro = await setup({ publicAssets: [{ baseURL: "_assets", dir: "client" }] });
-    await mkdir(join(nitro.options.output.publicDir, "_assets"), { recursive: true });
-    addClientAssetsDir(nitro, "_assets");
+    const fastnode = await setup({ publicAssets: [{ baseURL: "_assets", dir: "client" }] });
+    await mkdir(join(fastnode.options.output.publicDir, "_assets"), { recursive: true });
+    addClientAssetsDir(fastnode, "_assets");
     const rule = { headers: { "cache-control": "public, max-age=31536000, immutable" } };
-    expect(nitro.options.routeRules["/_assets/**"]).toEqual(rule);
+    expect(fastnode.options.routeRules["/_assets/**"]).toEqual(rule);
 
-    await nitro.updateConfig({ routeRules: {} });
-    expect(nitro.options.routeRules["/_assets/**"]).toEqual(rule);
+    await fastnode.updateConfig({ routeRules: {} });
+    expect(fastnode.options.routeRules["/_assets/**"]).toEqual(rule);
 
-    await nitro.updateConfig({ routeRules: { "/_assets/**": { headers: false } } });
-    expect(nitro.options.routeRules["/_assets/**"]).toEqual({ headers: false });
+    await fastnode.updateConfig({ routeRules: { "/_assets/**": { headers: false } } });
+    expect(fastnode.options.routeRules["/_assets/**"]).toEqual({ headers: false });
   });
 
   it("resolves after the `build:reload` hook", async () => {
-    const nitro = await setup();
+    const fastnode = await setup();
     let reloaded = false;
-    nitro.hooks.hook("build:reload", async () => {
+    fastnode.hooks.hook("build:reload", async () => {
       await new Promise((resolve) => setTimeout(resolve, 10));
       reloaded = true;
     });
-    await nitro.updateConfig({});
+    await fastnode.updateConfig({});
     expect(reloaded).toBe(true);
   });
 
   it("logs config hot reload in dev", async () => {
-    const nitro = await setup({ dev: true });
-    const success = vi.spyOn(nitro.logger, "success");
-    await nitro.updateConfig({});
-    expect(success).toHaveBeenCalledWith("Nitro config hot reloaded!");
+    const fastnode = await setup({ dev: true });
+    const success = vi.spyOn(fastnode.logger, "success");
+    await fastnode.updateConfig({});
+    expect(success).toHaveBeenCalledWith("FastNode config hot reloaded!");
   });
 
   it("does not log config hot reload in build", async () => {
-    const nitro = await setup();
-    const success = vi.spyOn(nitro.logger, "success");
-    await nitro.updateConfig({});
+    const fastnode = await setup();
+    const success = vi.spyOn(fastnode.logger, "success");
+    await fastnode.updateConfig({});
     expect(success).not.toHaveBeenCalled();
   });
 });

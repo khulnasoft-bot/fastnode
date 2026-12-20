@@ -5,18 +5,18 @@ import zlib from "node:zlib";
 import { join } from "pathe";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import { build, createNitro, prepare, prerender } from "../../../src/builder.ts";
+import { build, createFastNode, prepare, prerender } from "../../../src/builder.ts";
 import { compressPublicAssets } from "../../../src/utils/compress.ts";
-import type { Nitro, NitroConfig } from "nitro/types";
+import type { FastNode, FastNodeConfig } from "fastnode/types";
 
-// The vite builder loads `nitro/vite` from `dist/`, so it would not use the sources here
+// The vite builder loads `fastnode/vite` from `dist/`, so it would not use the sources here
 const builders = ["rolldown", "rollup"] as const;
 
 describe("compressPublicAssets", () => {
   let rootDir: string;
 
   beforeEach(async () => {
-    rootDir = await realpath(await mkdtemp(join(tmpdir(), "nitro-compress-")));
+    rootDir = await realpath(await mkdtemp(join(tmpdir(), "fastnode-compress-")));
     await writeFile(join(rootDir, "package.json"), JSON.stringify({ type: "module" }));
     await writeFile(
       join(rootDir, "server.ts"),
@@ -28,8 +28,8 @@ describe("compressPublicAssets", () => {
     await rm(rootDir, { recursive: true, force: true });
   });
 
-  async function createProject(config: NitroConfig = {}) {
-    const nitro = await createNitro({
+  async function createProject(config: FastNodeConfig = {}) {
+    const fastnode = await createFastNode({
       rootDir,
       preset: "node-server",
       compatibilityDate: "2025-01-01",
@@ -37,27 +37,27 @@ describe("compressPublicAssets", () => {
       compressPublicAssets: true,
       ...config,
     });
-    nitro.hooks.hook("close", () =>
-      writeFile(join(nitro.options.output.publicDir, "late.txt"), "x".repeat(2048))
+    fastnode.hooks.hook("close", () =>
+      writeFile(join(fastnode.options.output.publicDir, "late.txt"), "x".repeat(2048))
     );
-    return nitro;
+    return fastnode;
   }
 
-  async function buildProject(nitro: Nitro) {
+  async function buildProject(fastnode: FastNode) {
     try {
-      await prepare(nitro);
-      await mkdir(nitro.options.output.publicDir, { recursive: true });
-      await build(nitro);
+      await prepare(fastnode);
+      await mkdir(fastnode.options.output.publicDir, { recursive: true });
+      await build(fastnode);
     } finally {
-      await nitro.close();
+      await fastnode.close();
     }
   }
 
   for (const builder of builders) {
     it(`compresses public assets written by \`close\` hooks (${builder})`, async () => {
-      const nitro = await createProject({ builder });
-      await buildProject(nitro);
-      const publicDir = nitro.options.output.publicDir;
+      const fastnode = await createProject({ builder });
+      await buildProject(fastnode);
+      const publicDir = fastnode.options.output.publicDir;
       expect(existsSync(join(publicDir, "late.txt.gz"))).toBe(true);
       expect(existsSync(join(publicDir, "late.txt.br"))).toBe(true);
       if (zlib.zstdCompress !== undefined) {
@@ -67,22 +67,22 @@ describe("compressPublicAssets", () => {
   }
 
   it("does not compress when `compressPublicAssets` is disabled", async () => {
-    const nitro = await createProject({ builder: "rolldown", compressPublicAssets: false });
-    await buildProject(nitro);
-    expect(existsSync(join(nitro.options.output.publicDir, "late.txt.gz"))).toBe(false);
+    const fastnode = await createProject({ builder: "rolldown", compressPublicAssets: false });
+    await buildProject(fastnode);
+    expect(existsSync(join(fastnode.options.output.publicDir, "late.txt.gz"))).toBe(false);
   });
 
   it("does not compress when closing without a build", async () => {
-    const nitro = await createProject();
-    await mkdir(nitro.options.output.publicDir, { recursive: true });
-    await nitro.close();
-    expect(existsSync(join(nitro.options.output.publicDir, "late.txt"))).toBe(true);
-    expect(existsSync(join(nitro.options.output.publicDir, "late.txt.gz"))).toBe(false);
+    const fastnode = await createProject();
+    await mkdir(fastnode.options.output.publicDir, { recursive: true });
+    await fastnode.close();
+    expect(existsSync(join(fastnode.options.output.publicDir, "late.txt"))).toBe(true);
+    expect(existsSync(join(fastnode.options.output.publicDir, "late.txt.gz"))).toBe(false);
   });
 
   it("does not compress from the prerenderer", async () => {
     let compressedDuringPrerender: boolean | undefined;
-    const nitro = await createProject({
+    const fastnode = await createProject({
       builder: "rolldown",
       prerender: { routes: ["/"] },
       hooks: {
@@ -90,20 +90,20 @@ describe("compressPublicAssets", () => {
           writeFile(join(prerenderer.options.output.publicDir, "early.txt"), "x".repeat(2048)),
         "prerender:done": () => {
           compressedDuringPrerender = existsSync(
-            join(nitro.options.output.publicDir, "early.txt.gz")
+            join(fastnode.options.output.publicDir, "early.txt.gz")
           );
         },
       },
     });
     try {
-      await prepare(nitro);
-      await mkdir(nitro.options.output.publicDir, { recursive: true });
-      await prerender(nitro);
+      await prepare(fastnode);
+      await mkdir(fastnode.options.output.publicDir, { recursive: true });
+      await prerender(fastnode);
     } finally {
-      await nitro.close();
+      await fastnode.close();
     }
     expect(compressedDuringPrerender).toBe(false);
-    expect(existsSync(join(nitro.options.output.publicDir, "early.txt.gz"))).toBe(true);
+    expect(existsSync(join(fastnode.options.output.publicDir, "early.txt.gz"))).toBe(true);
   });
 
   describe("brotli quality", () => {
@@ -124,13 +124,13 @@ describe("compressPublicAssets", () => {
         },
       });
 
-    async function compressWith(option: NitroConfig["compressPublicAssets"]) {
+    async function compressWith(option: FastNodeConfig["compressPublicAssets"]) {
       const publicDir = join(rootDir, "public");
       await mkdir(publicDir, { recursive: true });
       await writeFile(join(publicDir, "chunk.js"), contents);
       await compressPublicAssets({
         options: { output: { publicDir }, compressPublicAssets: option },
-      } as Nitro);
+      } as FastNode);
       return readFile(join(publicDir, "chunk.js.br"));
     }
 

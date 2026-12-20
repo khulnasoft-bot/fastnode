@@ -9,7 +9,7 @@ describe("getFileEtag", () => {
   let dir: string;
 
   beforeAll(async () => {
-    dir = await mkdtemp(join(tmpdir(), "nitro-etag-"));
+    dir = await mkdtemp(join(tmpdir(), "fastnode-etag-"));
   });
 
   afterAll(async () => {
@@ -20,9 +20,9 @@ describe("getFileEtag", () => {
     ["empty", Buffer.alloc(0)],
     ["text", Buffer.from("hello world\n")],
     ["multi-byte text", Buffer.from("héllo wörld ✓")],
-    ["several stream chunks", Buffer.alloc(300_000, "nitro")],
+    ["several stream chunks", Buffer.alloc(300_000, "fastnode")],
     // Larger than the size up to which files are read in one go, so it is streamed
-    ["streamed", Buffer.alloc(17 * 1024 * 1024, "nitro")],
+    ["streamed", Buffer.alloc(17 * 1024 * 1024, "fastnode")],
   ])("matches the etag package for %s content", async (_name, content) => {
     const path = join(dir, "file");
     await writeFile(path, content);

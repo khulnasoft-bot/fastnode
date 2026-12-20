@@ -6,7 +6,7 @@ function About() {
   return (
     <div className="p-2">
       <h3>About</h3>
-      <p>TanStack Start on Rsbuild, served by Nitro.</p>
+      <p>TanStack Start on Rsbuild, served by FastNode.</p>
     </div>
   );
 }

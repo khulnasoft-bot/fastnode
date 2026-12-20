@@ -7,8 +7,8 @@ import rendererTemplate from "../../../src/build/virtual/renderer-template.ts";
 
 const { appFetch } = vi.hoisted(() => ({ appFetch: vi.fn() }));
 
-vi.mock("nitro/app", () => ({ fetch: appFetch, serverFetch: appFetch }));
-vi.mock("#nitro/runtime/rendu", () => ({
+vi.mock("fastnode/app", () => ({ fetch: appFetch, serverFetch: appFetch }));
+vi.mock("#fastnode/runtime/rendu", () => ({
   renderToResponse: (_template: unknown, { request, context }: any) =>
     Promise.all([
       context.fetch("/a", undefined, request),
@@ -18,7 +18,7 @@ vi.mock("#nitro/runtime/rendu", () => ({
 }));
 
 function renderModule(opts: { html: string; dev?: boolean; static?: boolean; ssr?: boolean }) {
-  const nitro = {
+  const fastnode = {
     options: {
       dev: !!opts.dev,
       builder: "rolldown",
@@ -28,7 +28,7 @@ function renderModule(opts: { html: string; dev?: boolean; static?: boolean; ssr
     _pageTemplate: { html: () => opts.html },
     _serviceLoader: opts.ssr ? () => ({ import: "/app/entry-server.ts" }) : undefined,
   } as any;
-  return rendererTemplate(nitro).template() as Promise<string>;
+  return rendererTemplate(fastnode).template() as Promise<string>;
 }
 
 describe("renderer template", () => {
@@ -43,7 +43,7 @@ describe("renderer template", () => {
   // Other routes keep working in development: only the page fails
   it("throws on render in development for template syntax errors", async () => {
     const code = await renderModule({ html: invalid, dev: true });
-    const dir = await mkdtemp(join(tmpdir(), "nitro-renderer-template-"));
+    const dir = await mkdtemp(join(tmpdir(), "fastnode-renderer-template-"));
     const file = join(dir, "renderer-template.mjs");
     await writeFile(file, code);
     const { rendererTemplate } = await import(pathToFileURL(file).href).finally(() =>
@@ -57,7 +57,7 @@ describe("renderer template", () => {
       html: `<div id="app"><!--ssr-outlet--></div>`,
       ssr: true,
     });
-    expect(code).toContain(`import { fetchService } from "nitro/services";`);
+    expect(code).toContain(`import { fetchService } from "fastnode/services";`);
     expect(code).toContain(`fetchService("ssr", $REQUEST)`);
     expect(code).not.toContain("<!--ssr-outlet-->");
   });

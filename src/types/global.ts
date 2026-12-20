@@ -1,11 +1,11 @@
-import type { NitroOptions } from "./config/index.ts";
+import type { FastNodeOptions } from "./config/index.ts";
 
-export interface NitroImportMeta {
+export interface FastNodeImportMeta {
   dev?: boolean;
   envName?: string;
-  preset?: NitroOptions["preset"];
+  preset?: FastNodeOptions["preset"];
   prerender?: boolean;
-  nitro?: boolean;
+  fastnode?: boolean;
   server?: boolean;
   client?: boolean;
   baseURL?: string;
@@ -16,7 +16,7 @@ export interface NitroImportMeta {
 }
 
 declare global {
-  interface ImportMeta extends NitroImportMeta {}
+  interface ImportMeta extends FastNodeImportMeta {}
 }
 
 // eslint-disable-next-line unicorn/require-module-specifiers

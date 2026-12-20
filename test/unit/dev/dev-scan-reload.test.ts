@@ -4,7 +4,7 @@ import { isDeepStrictEqual } from "node:util";
 import { join } from "pathe";
 import { isWindows } from "std-env";
 import { afterAll, describe, expect, it } from "vitest";
-import { build, createDevServer, createNitro, prepare } from "../../../src/builder.ts";
+import { build, createDevServer, createFastNode, prepare } from "../../../src/builder.ts";
 import { publicAssetCase, scanDirCases, writeFiles } from "../_scan-dirs.ts";
 import type { Fetch, ScanDirCase } from "../_scan-dirs.ts";
 
@@ -15,10 +15,10 @@ afterAll(() => {
   }
 });
 
-const builder = (process.env.NITRO_BUILDER as "rollup" | "rolldown" | "rspack") || "rolldown";
+const builder = (process.env.FASTNODE_BUILDER as "rollup" | "rolldown" | "rspack") || "rolldown";
 
 describe(`dev scan reload (${builder})`, () => {
-  // TODO: rspack dev on Windows (https://github.com/nitrojs/nitro/issues/4948)
+  // TODO: rspack dev on Windows (https://github.com/khulnasoft-bot/fastnode/issues/4948)
   const skip = builder === "rspack" && isWindows;
 
   it.skipIf(skip).each(scanDirCases)(
@@ -39,14 +39,14 @@ describe(`dev deleted public asset (${builder})`, () => {
   it.skipIf(builder === "rspack" && isWindows)(
     "is no longer served",
     async () => {
-      const rootDir = mkdtempSync(join(tmpdir(), "nitro-dev-public-asset-"));
+      const rootDir = mkdtempSync(join(tmpdir(), "fastnode-dev-public-asset-"));
       tmpDirs.push(rootDir);
       writeFiles(rootDir, {
         "package.json": JSON.stringify({ type: "module" }),
         ...publicAssetCase.files,
       });
 
-      const nitro = await createNitro({
+      const fastnode = await createFastNode({
         rootDir,
         serverDir: ".",
         builder,
@@ -54,19 +54,21 @@ describe(`dev deleted public asset (${builder})`, () => {
         compatibilityDate: "latest",
         logLevel: 0,
       });
-      const server = await createDevServer(nitro).listen({ port: 0 });
+      const server = await createDevServer(fastnode).listen({ port: 0 });
       const fetchPath: Fetch = (path) => fetch(new URL(path, server.url));
-      const ready = new Promise<void>((resolve) => nitro.hooks.hook("dev:reload", () => resolve()));
+      const ready = new Promise<void>((resolve) =>
+        fastnode.hooks.hook("dev:reload", () => resolve())
+      );
       try {
-        await prepare(nitro);
-        await build(nitro);
+        await prepare(fastnode);
+        await build(fastnode);
         await ready;
         expect(await publicAssetCase.observe(fetchPath)).toEqual(publicAssetCase.existing);
         rmSync(join(rootDir, publicAssetCase.file));
         expect(await publicAssetCase.observe(fetchPath)).toEqual(publicAssetCase.removed);
       } finally {
         await server.close();
-        await nitro.close();
+        await fastnode.close();
       }
     },
     60_000
@@ -75,14 +77,14 @@ describe(`dev deleted public asset (${builder})`, () => {
   it.skipIf(builder === "rspack" && isWindows)(
     "is served via serverFetch again after `public/` is removed and recreated",
     async () => {
-      const rootDir = mkdtempSync(join(tmpdir(), "nitro-dev-public-restore-"));
+      const rootDir = mkdtempSync(join(tmpdir(), "fastnode-dev-public-restore-"));
       tmpDirs.push(rootDir);
       writeFiles(rootDir, {
         "package.json": JSON.stringify({ type: "module" }),
         ...publicAssetCase.files,
       });
 
-      const nitro = await createNitro({
+      const fastnode = await createFastNode({
         rootDir,
         serverDir: ".",
         builder,
@@ -90,10 +92,10 @@ describe(`dev deleted public asset (${builder})`, () => {
         compatibilityDate: "latest",
         logLevel: 0,
       });
-      const server = await createDevServer(nitro).listen({ port: 0 });
+      const server = await createDevServer(fastnode).listen({ port: 0 });
       const fetchPath: Fetch = (path) => fetch(new URL(path, server.url));
       let onReload: (() => void) | undefined;
-      nitro.hooks.hook("dev:reload", () => onReload?.());
+      fastnode.hooks.hook("dev:reload", () => onReload?.());
       const nextReload = () =>
         new Promise<void>((resolve, reject) => {
           const timer = setTimeout(() => reject(new Error("reload timed out")), 15_000);
@@ -104,8 +106,8 @@ describe(`dev deleted public asset (${builder})`, () => {
         });
       try {
         let reloaded = nextReload();
-        await prepare(nitro);
-        await build(nitro);
+        await prepare(fastnode);
+        await build(fastnode);
         await reloaded;
         expect(await publicAssetCase.observe(fetchPath)).toEqual(publicAssetCase.existing);
 
@@ -120,7 +122,7 @@ describe(`dev deleted public asset (${builder})`, () => {
         expect(await publicAssetCase.observe(fetchPath)).toEqual(publicAssetCase.existing);
       } finally {
         await server.close();
-        await nitro.close();
+        await fastnode.close();
       }
     },
     60_000
@@ -128,7 +130,7 @@ describe(`dev deleted public asset (${builder})`, () => {
 });
 
 async function runCase(c: ScanDirCase, opts: { watchCwd?: boolean } = {}) {
-  const rootDir = mkdtempSync(join(tmpdir(), "nitro-dev-scan-reload-"));
+  const rootDir = mkdtempSync(join(tmpdir(), "fastnode-dev-scan-reload-"));
   tmpDirs.push(rootDir);
   writeFiles(rootDir, {
     "package.json": JSON.stringify({ type: "module" }),
@@ -136,7 +138,7 @@ async function runCase(c: ScanDirCase, opts: { watchCwd?: boolean } = {}) {
     ...(c.existing && { [c.file]: c.contents }),
   });
 
-  const nitro = await createNitro({
+  const fastnode = await createFastNode({
     rootDir,
     serverDir: ".",
     scanDirs: ["layer"],
@@ -147,18 +149,18 @@ async function runCase(c: ScanDirCase, opts: { watchCwd?: boolean } = {}) {
     experimental: { tasks: true },
     watchOptions: opts.watchCwd ? { cwd: rootDir } : undefined,
   });
-  const server = await createDevServer(nitro).listen({ port: 0 });
+  const server = await createDevServer(fastnode).listen({ port: 0 });
   const fetchPath: Fetch = (path) => fetch(new URL(path, server.url));
 
   let errors: unknown[] = [];
   let lingeringErrors: unknown[] = [];
   let reloads = 0;
   let onReload: (() => void) | undefined;
-  nitro.hooks.hook("dev:error", (error) => {
+  fastnode.hooks.hook("dev:error", (error) => {
     errors.push(error);
     lingeringErrors.push(error);
   });
-  nitro.hooks.hook("dev:reload", () => {
+  fastnode.hooks.hook("dev:reload", () => {
     reloads++;
     lingeringErrors = [];
     onReload?.();
@@ -197,8 +199,8 @@ async function runCase(c: ScanDirCase, opts: { watchCwd?: boolean } = {}) {
   };
 
   try {
-    await prepare(nitro);
-    await build(nitro);
+    await prepare(fastnode);
+    await build(fastnode);
     if (c.existing) {
       await expectState(c.added);
       rmSync(join(rootDir, c.remove ?? c.file), { recursive: true });
@@ -215,6 +217,6 @@ async function runCase(c: ScanDirCase, opts: { watchCwd?: boolean } = {}) {
     await expectState(c.added);
   } finally {
     await server.close();
-    await nitro.close();
+    await fastnode.close();
   }
 }

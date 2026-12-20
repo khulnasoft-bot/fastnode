@@ -1,16 +1,16 @@
-import { defineNitroPreset } from "../_utils/preset.ts";
-import type { Nitro } from "nitro/types";
+import { defineFastNodePreset } from "../_utils/preset.ts";
+import type { FastNode } from "fastnode/types";
 import { writeIISFiles, writeIISNodeFiles } from "./utils.ts";
 
 export type { IisOptions as PresetOptions } from "./types.ts";
 
-const iisHandler = defineNitroPreset(
+const iisHandler = defineFastNodePreset(
   {
     extends: "node-server",
     serveStatic: true,
     hooks: {
-      async compiled(nitro: Nitro) {
-        await writeIISFiles(nitro);
+      async compiled(fastnode: FastNode) {
+        await writeIISFiles(fastnode);
       },
     },
   },
@@ -19,13 +19,13 @@ const iisHandler = defineNitroPreset(
   }
 );
 
-const iisNode = defineNitroPreset(
+const iisNode = defineFastNodePreset(
   {
     extends: "node-server",
     serveStatic: true,
     hooks: {
-      async compiled(nitro: Nitro) {
-        await writeIISNodeFiles(nitro);
+      async compiled(fastnode: FastNode) {
+        await writeIISNodeFiles(fastnode);
       },
     },
   },

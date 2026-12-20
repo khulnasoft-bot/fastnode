@@ -1,20 +1,20 @@
 import { mkdir, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { join } from "pathe";
-import { build, copyPublicAssets, createNitro, prepare, prerender } from "nitro/builder";
-import type { LoadConfigOptions, NitroConfig } from "nitro/types";
+import { build, copyPublicAssets, createFastNode, prepare, prerender } from "fastnode/builder";
+import type { LoadConfigOptions, FastNodeConfig } from "fastnode/types";
 
 const tmpDir = fileURLToPath(new URL("./.tmp", import.meta.url));
 
 export async function prerenderFixture(
   name: string,
-  { config, ...opts }: LoadConfigOptions & { config?: NitroConfig } = {}
+  { config, ...opts }: LoadConfigOptions & { config?: FastNodeConfig } = {}
 ) {
   const outDir = join(tmpDir, name);
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
 
-  const nitro = await createNitro(
+  const fastnode = await createFastNode(
     {
       rootDir: fileURLToPath(new URL(`./${name}`, import.meta.url)),
       preset: "static",
@@ -26,15 +26,15 @@ export async function prerenderFixture(
   );
 
   try {
-    await prepare(nitro);
-    await copyPublicAssets(nitro);
-    await prerender(nitro);
-    await build(nitro);
+    await prepare(fastnode);
+    await copyPublicAssets(fastnode);
+    await prerender(fastnode);
+    await build(fastnode);
   } finally {
-    await nitro.close();
+    await fastnode.close();
   }
 
-  return { nitro, outDir };
+  return { fastnode, outDir };
 }
 
 export async function cleanupFixtures(names: string[]) {

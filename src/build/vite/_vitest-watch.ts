@@ -1,11 +1,11 @@
 import type { EnvironmentModuleNode, ViteDevServer } from "vite";
 import type { VitestPluginContext } from "vitest/node";
-import type { NitroPluginContext } from "./types.ts";
+import type { FastNodePluginContext } from "./types.ts";
 import { normalize } from "pathe";
 import { debounce } from "perfect-debounce";
 import { rescanHandlers, watchScanDirs } from "./_scan-watch.ts";
 
-const RENDERER_TEMPLATE_ID = "#nitro/virtual/renderer-template";
+const RENDERER_TEMPLATE_ID = "#fastnode/virtual/renderer-template";
 
 // Projects can share a Vite server (and so its plugins and module graph)
 const _watchedServers = new WeakSet<ViteDevServer>();
@@ -15,7 +15,7 @@ const _watchedServers = new WeakSet<ViteDevServer>();
  * reload runs in Vitest mode).
  */
 export function setupVitestWatch(
-  ctx: NitroPluginContext,
+  ctx: FastNodePluginContext,
   { vitest, project }: VitestPluginContext
 ): void {
   const server = project.vite;
@@ -23,11 +23,11 @@ export function setupVitestWatch(
     return;
   }
   _watchedServers.add(server);
-  const nitro = ctx.nitro!;
-  const nitroEnv = server.environments.nitro;
+  const fastnode = ctx.fastnode!;
+  const fastNodeEnv = server.environments.fastnode;
   const affectedTests = (modules: Iterable<EnvironmentModuleNode>) =>
     _affectedTests(modules, {
-      testFiles: () => nitroEnv.moduleGraph.fileToModulesMap.keys(),
+      testFiles: () => fastNodeEnv.moduleGraph.fileToModulesMap.keys(),
       isTestFile: (file) => vitest.getModuleSpecifications(file).length > 0,
       isSetupFile: (file) =>
         vitest.projects.some((p) => p.vite === server && p.config.setupFiles.includes(file)),
@@ -40,7 +40,7 @@ export function setupVitestWatch(
     {
       pattern: /.*/,
       testsToRun: (file) => {
-        const modules = nitroEnv.moduleGraph.getModulesByFile(file);
+        const modules = fastNodeEnv.moduleGraph.getModulesByFile(file);
         const result = modules && affectedTests(modules);
         if (!result?.throughVirtual || result.tests.size === 0) {
           return;
@@ -72,43 +72,43 @@ export function setupVitestWatch(
 
   // Added or removed handlers: rescan, then rerun the tests depending on virtual modules
   const rescan = debounce(async () => {
-    await rescanHandlers(nitro, nitroEnv);
+    await rescanHandlers(fastnode, fastNodeEnv);
     await rerun(
-      [...nitroEnv.moduleGraph.idToModuleMap.values()].filter((mod) =>
-        mod.id?.startsWith("#nitro/virtual/")
+      [...fastNodeEnv.moduleGraph.idToModuleMap.values()].filter((mod) =>
+        mod.id?.startsWith("#fastnode/virtual/")
       )
     );
   });
-  watchScanDirs(nitro, server, () => {
-    rescan().catch((error) => nitro.logger.error(error));
+  watchScanDirs(fastnode, server, () => {
+    rescan().catch((error) => fastnode.logger.error(error));
   });
 
   // Renderer template: compiled into a virtual module
-  const template = nitro.options.renderer?.template;
+  const template = fastnode.options.renderer?.template;
   if (template) {
     const reloadTemplate = debounce(async () => {
-      const mod = nitroEnv.moduleGraph.getModuleById(RENDERER_TEMPLATE_ID);
+      const mod = fastNodeEnv.moduleGraph.getModuleById(RENDERER_TEMPLATE_ID);
       if (mod) {
-        nitroEnv.moduleGraph.invalidateModule(mod);
+        fastNodeEnv.moduleGraph.invalidateModule(mod);
         await rerun([mod]);
       }
     });
     server.watcher.add(template);
     server.watcher.on("all", (event, file) => {
       if (event !== "addDir" && event !== "unlinkDir" && normalize(file) === template) {
-        reloadTemplate().catch((error) => nitro.logger.error(error));
+        reloadTemplate().catch((error) => fastnode.logger.error(error));
       }
     });
   }
 
-  // Nitro config: Vitest only restarts on its own config files (its `restart` reruns everything)
-  const configFile = nitro.options._c12.configFile;
+  // FastNode config: Vitest only restarts on its own config files (its `restart` reruns everything)
+  const configFile = fastnode.options._c12.configFile;
   if (configFile) {
     const restart = debounce(() => vitest.vite.restart());
     server.watcher.add(configFile);
     server.watcher.on("change", (file) => {
       if (normalize(file) === configFile) {
-        restart().catch((error) => nitro.logger.error(error));
+        restart().catch((error) => fastnode.logger.error(error));
       }
     });
   }

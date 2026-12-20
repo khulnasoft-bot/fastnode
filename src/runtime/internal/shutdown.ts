@@ -1,12 +1,12 @@
 import type { Server } from "srvx";
-import type { NitroShutdownContext } from "nitro/types";
-import { useNitroHooks } from "./app.ts";
+import type { FastNodeShutdownContext } from "fastnode/types";
+import { useFastNodeHooks } from "./app.ts";
 
 /**
- * Call the Nitro `shutdown` and `close` hooks when the server shuts down.
+ * Call the FastNode `shutdown` and `close` hooks when the server shuts down.
  *
  * srvx handles graceful shutdown on `SIGINT` and `SIGTERM` by calling `server.close()`,
- * with no knowledge of Nitro hooks. Wrapping `close` covers both the signal path and
+ * with no knowledge of FastNode hooks. Wrapping `close` covers both the signal path and
  * explicit `server.close()` calls, and keeps hooks awaited as part of the shutdown.
  *
  * `shutdown` hooks are called as soon as the server starts closing. Until the HTTP drain ends
@@ -29,9 +29,9 @@ export function setupCloseHooks(server: Server): void {
 
 async function callCloseHooks(): Promise<void> {
   try {
-    await useNitroHooks().callHook("close");
+    await useFastNodeHooks().callHook("close");
   } catch (error) {
-    console.error("[nitro] Error while calling `close` hooks:", error);
+    console.error("[fastnode] Error while calling `close` hooks:", error);
   }
 }
 
@@ -47,21 +47,21 @@ async function callShutdownHooks({
   let timer: ReturnType<typeof setTimeout> | undefined;
   await new Promise<void>((resolve) => {
     timer = setTimeout(() => {
-      console.warn(`[nitro] Shutdown did not finish within ${timeout}ms.`);
+      console.warn(`[fastnode] Shutdown did not finish within ${timeout}ms.`);
       controller.abort();
       resolve();
     }, timeout);
-    const waitUntil: NitroShutdownContext["waitUntil"] = (promise) => {
+    const waitUntil: FastNodeShutdownContext["waitUntil"] = (promise) => {
       pending++;
       Promise.resolve(promise)
-        .catch((error) => console.error("[nitro] Error while shutting down:", error))
+        .catch((error) => console.error("[fastnode] Error while shutting down:", error))
         .finally(() => --pending || resolve());
     };
     // Errors of the server close are thrown to the caller
     waitUntil(closing.catch(() => {}));
     waitUntil(
       Promise.resolve(
-        useNitroHooks().callHook("shutdown", { waitUntil, signal: controller.signal })
+        useFastNodeHooks().callHook("shutdown", { waitUntil, signal: controller.signal })
       )
     );
   });

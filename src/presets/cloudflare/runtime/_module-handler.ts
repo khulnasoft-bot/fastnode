@@ -1,10 +1,10 @@
-import "#nitro/virtual/polyfills";
+import "#fastnode/virtual/polyfills";
 import type * as CF from "@cloudflare/workers-types";
 import type { ServerRequest, ServerRuntimeContext } from "srvx";
 
-import { runCronTasks } from "#nitro/runtime/task";
-import { afterNitroReady } from "#nitro/runtime/async-plugins";
-import { useNitroApp, useNitroHooks } from "nitro/app";
+import { runCronTasks } from "#fastnode/runtime/task";
+import { afterFastNodeReady } from "#fastnode/runtime/async-plugins";
+import { useFastNodeApp, useFastNodeHooks } from "fastnode/app";
 
 type MaybePromise<T> = T | Promise<T>;
 
@@ -17,8 +17,8 @@ export function createHandler<Env>(hooks: {
     ]
   ) => MaybePromise<Response | CF.Response | undefined>;
 }) {
-  const nitroApp = useNitroApp();
-  const nitroHooks = useNitroHooks();
+  const fastNodeApp = useFastNodeApp();
+  const fastNodeHooks = useFastNodeHooks();
 
   return {
     async fetch(request, env, context) {
@@ -36,14 +36,14 @@ export function createHandler<Env>(hooks: {
         }
       }
 
-      return (await nitroApp.fetch(request as any)) as any;
+      return (await fastNodeApp.fetch(request as any)) as any;
     },
 
     scheduled(controller, env, context) {
       (globalThis as any).__env__ = env;
       context.waitUntil(
-        afterNitroReady(nitroApp, () =>
-          nitroHooks.callHook("cloudflare:scheduled", {
+        afterFastNodeReady(fastNodeApp, () =>
+          fastNodeHooks.callHook("cloudflare:scheduled", {
             controller,
             env,
             context,
@@ -70,8 +70,8 @@ export function createHandler<Env>(hooks: {
     email(message, env, context) {
       (globalThis as any).__env__ = env;
       context.waitUntil(
-        afterNitroReady(nitroApp, () =>
-          nitroHooks.callHook("cloudflare:email", {
+        afterFastNodeReady(fastNodeApp, () =>
+          fastNodeHooks.callHook("cloudflare:email", {
             message: message as any,
             env,
             context,
@@ -83,8 +83,8 @@ export function createHandler<Env>(hooks: {
     queue(batch, env, context) {
       (globalThis as any).__env__ = env;
       context.waitUntil(
-        afterNitroReady(nitroApp, () =>
-          nitroHooks.callHook("cloudflare:queue", {
+        afterFastNodeReady(fastNodeApp, () =>
+          fastNodeHooks.callHook("cloudflare:queue", {
             batch,
             env,
             context,
@@ -96,8 +96,8 @@ export function createHandler<Env>(hooks: {
     tail(traces, env, context) {
       (globalThis as any).__env__ = env;
       context.waitUntil(
-        afterNitroReady(nitroApp, () =>
-          nitroHooks.callHook("cloudflare:tail", {
+        afterFastNodeReady(fastNodeApp, () =>
+          fastNodeHooks.callHook("cloudflare:tail", {
             traces,
             env,
             context,
@@ -109,8 +109,8 @@ export function createHandler<Env>(hooks: {
     trace(traces, env, context) {
       (globalThis as any).__env__ = env;
       context.waitUntil(
-        afterNitroReady(nitroApp, () =>
-          nitroHooks.callHook("cloudflare:trace", {
+        afterFastNodeReady(fastNodeApp, () =>
+          fastNodeHooks.callHook("cloudflare:trace", {
             traces,
             env,
             context,

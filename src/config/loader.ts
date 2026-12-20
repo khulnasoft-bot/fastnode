@@ -8,13 +8,13 @@ import { klona } from "klona/full";
 import type { PresetName } from "../presets/index.ts";
 import type {
   LoadConfigOptions,
-  NitroConfig,
-  NitroConfigLayer,
-  NitroOptions,
-  NitroPresetMeta,
-} from "nitro/types";
+  FastNodeConfig,
+  FastNodeConfigLayer,
+  FastNodeOptions,
+  FastNodePresetMeta,
+} from "fastnode/types";
 
-import { NitroDefaults } from "./defaults.ts";
+import { FastNodeDefaults } from "./defaults.ts";
 import { mergeConfig, mergeConfigHooks } from "./_merge.ts";
 
 // Resolvers
@@ -60,9 +60,9 @@ const configResolvers = [
 ] as const;
 
 export async function loadOptions(
-  configOverrides: NitroConfig = {},
+  configOverrides: FastNodeConfig = {},
   opts: LoadConfigOptions = {}
-): Promise<NitroOptions> {
+): Promise<FastNodeOptions> {
   const options = await _loadUserConfig(configOverrides, opts);
   for (const resolver of configResolvers) {
     await resolver(options);
@@ -70,23 +70,23 @@ export async function loadOptions(
   return options;
 }
 
-const defineNitroConfig = <T>(config: T): T => config;
+const defineFastNodeConfig = <T>(config: T): T => config;
 
 async function _loadUserConfig(
-  configOverrides: NitroConfig = {},
+  configOverrides: FastNodeConfig = {},
   opts: LoadConfigOptions = {}
-): Promise<NitroOptions> {
+): Promise<FastNodeOptions> {
   // Load configuration and preset
   configOverrides = klona(configOverrides);
 
   // @ts-ignore
-  globalThis.defineNitroConfig ||= defineNitroConfig;
+  globalThis.defineFastNodeConfig ||= defineFastNodeConfig;
 
   // Compatibility date
   let compatibilityDate: CompatibilityDateSpec | undefined =
     configOverrides.compatibilityDate ||
     opts.compatibilityDate ||
-    ((getEngineEnv().NITRO_COMPATIBILITY_DATE ||
+    ((getEngineEnv().FASTNODE_COMPATIBILITY_DATE ||
       getEngineEnv().SERVER_COMPATIBILITY_DATE ||
       getEngineEnv().COMPATIBILITY_DATE) as CompatibilityDateSpec);
 
@@ -94,34 +94,34 @@ async function _loadUserConfig(
   const { resolvePreset } = await import("../presets/index.ts");
 
   // prettier-ignore
-  let preset: string | undefined = (configOverrides.preset as string) || getEngineEnv().NITRO_PRESET || getEngineEnv().SERVER_PRESET;
+  let preset: string | undefined = (configOverrides.preset as string) || getEngineEnv().FASTNODE_PRESET || getEngineEnv().SERVER_PRESET;
 
   // Inline `defaultPreset` object resolved during auto-detection (injected via `resolve`)
-  let inlineDefaultPreset: (NitroConfig & { _meta?: NitroPresetMeta }) | undefined;
+  let inlineDefaultPreset: (FastNodeConfig & { _meta?: FastNodePresetMeta }) | undefined;
 
   const _dotenv = opts.dotenv ?? { fileName: [".env", ".env.local"] };
   const envName =
     opts.c12?.envName ??
     (configOverrides.dev
       ? "development"
-      : configOverrides.preset === "nitro-prerender"
+      : configOverrides.preset === "fastnode-prerender"
         ? ["production", "prerender"]
         : "production");
   const loadedConfig = await (
     opts.watch
-      ? watchConfig<NitroConfig & { _meta?: NitroPresetMeta }>
-      : loadConfig<NitroConfig & { _meta?: NitroPresetMeta }>
+      ? watchConfig<FastNodeConfig & { _meta?: FastNodePresetMeta }>
+      : loadConfig<FastNodeConfig & { _meta?: FastNodePresetMeta }>
   )({
-    name: "nitro",
+    name: "fastnode",
     cwd: configOverrides.rootDir,
     dotenv: _dotenv,
     extend: { extendKey: ["extends", "preset"] },
-    defaults: NitroDefaults,
+    defaults: FastNodeDefaults,
     merger: mergeConfig,
     envMerger: mergeEnvConfig,
     async overrides({ rawConfigs }) {
       // prettier-ignore
-      const getConf = <K extends keyof NitroConfig>(key: K) => (configOverrides[key] ?? (rawConfigs.main as NitroConfig)?.[key] ?? (rawConfigs.rc as NitroConfig)?.[key] ?? (rawConfigs.packageJson as NitroConfig)?.[key]) as NitroConfig[K];
+      const getConf = <K extends keyof FastNodeConfig>(key: K) => (configOverrides[key] ?? (rawConfigs.main as FastNodeConfig)?.[key] ?? (rawConfigs.rc as FastNodeConfig)?.[key] ?? (rawConfigs.packageJson as FastNodeConfig)?.[key]) as FastNodeConfig[K];
 
       if (!compatibilityDate) {
         compatibilityDate = getConf("compatibilityDate");
@@ -133,17 +133,17 @@ async function _loadUserConfig(
 
       if (configOverrides.dev) {
         // Check if preset has compatible dev support
-        // Otherwise use default nitro-dev preset
+        // Otherwise use default fastnode-dev preset
         preset =
-          preset && preset !== "nitro-dev"
+          preset && preset !== "fastnode-dev"
             ? await resolvePreset(preset, {
                 static: getConf("static"),
                 dev: true,
                 compatibilityDate: compatibilityDate || "latest",
               })
-                .then((p) => p?._meta?.name || "nitro-dev")
-                .catch(() => "nitro-dev")
-            : "nitro-dev";
+                .then((p) => p?._meta?.name || "fastnode-dev")
+                .catch(() => "fastnode-dev")
+            : "fastnode-dev";
       } else if (!preset) {
         // Auto detect production preset (with user-defined `defaultPreset` fallback)
         const defaultPreset = getConf("defaultPreset");
@@ -184,7 +184,7 @@ async function _loadUserConfig(
     envName,
   });
 
-  const options = klona(loadedConfig.config) as NitroOptions;
+  const options = klona(loadedConfig.config) as FastNodeOptions;
 
   options._config = configOverrides;
   options._c12 = loadedConfig;
@@ -203,7 +203,7 @@ async function _loadUserConfig(
     options.compatibilityDate
   );
 
-  if (options.dev && options.preset !== "nitro-dev") {
+  if (options.dev && options.preset !== "fastnode-dev") {
     consola.info(`Using \`${options.preset}\` emulation in development mode.`);
   }
 
@@ -230,7 +230,7 @@ const mergeEnvConfig = createDefu((obj, key, value, namespace) => {
 }) as (...sources: any[]) => any;
 
 // c12 layers also include overrides, rc, package.json and preset layers, which have no `cwd`
-function resolveLayers(c12: ResolvedConfig<NitroConfig>): NitroConfigLayer[] {
+function resolveLayers(c12: ResolvedConfig<FastNodeConfig>): FastNodeConfigLayer[] {
   const c12Layers = c12.layers || [];
   const rootLayer = c12Layers.find((layer) => layer.cwd && !layer.source);
   return [

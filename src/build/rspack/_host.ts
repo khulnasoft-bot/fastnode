@@ -1,4 +1,4 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import type { Plugin } from "rollup";
 import { matchFilter, sortedHooks, SUPPORTED_HOOKS, unsupportedHooks } from "./_hooks.ts";
 import type { Hook, HookName } from "./_hooks.ts";
@@ -32,15 +32,15 @@ export interface PluginHostOptions {
  */
 export class PluginHost {
   readonly plugins: Plugin[];
-  readonly nitro: Nitro;
+  readonly fastnode: FastNode;
   readonly opts: PluginHostOptions;
   readonly hooks: Record<HookName, Hook[]>;
   readonly files = new EmittedFiles();
   /** `resolveId` hooks whose filter matches a source, by source. */
   readonly resolveIdHooks = new Map<string, Hook[]>();
 
-  constructor(nitro: Nitro, plugins: Plugin[], opts: PluginHostOptions) {
-    this.nitro = nitro;
+  constructor(fastnode: FastNode, plugins: Plugin[], opts: PluginHostOptions) {
+    this.fastnode = fastnode;
     this.plugins = plugins;
     this.opts = opts;
     this.hooks = Object.fromEntries(
@@ -49,7 +49,7 @@ export class PluginHost {
     for (const plugin of plugins) {
       const unsupported = unsupportedHooks(plugin);
       if (unsupported.length > 0) {
-        nitro.logger.warn(
+        fastnode.logger.warn(
           `Build plugin \`${plugin.name}\` uses hooks the \`rspack\` builder does not support (ignored): ${unsupported.map((h) => `\`${h}\``).join(", ")}.`
         );
       }

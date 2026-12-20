@@ -3,13 +3,13 @@ import { readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "pathe";
 import { afterAll, describe, expect, it, vi } from "vitest";
-import type { NitroConfig } from "nitro/types";
+import type { FastNodeConfig } from "fastnode/types";
 import * as rspack from "@rspack/core";
-import { build, createNitro, prepare } from "../../../src/builder.ts";
+import { build, createFastNode, prepare } from "../../../src/builder.ts";
 import { getRspackConfig } from "../../../src/build/rspack/config.ts";
 
 // Real Rspack builds, run by the `rspack` CI job (not by `pnpm test`)
-const isRspack = process.env.NITRO_BUILDER === "rspack";
+const isRspack = process.env.FASTNODE_BUILDER === "rspack";
 
 const tmpDirs: string[] = [];
 afterAll(() => {
@@ -19,7 +19,7 @@ afterAll(() => {
 });
 
 function createApp(files: Record<string, string> = {}) {
-  const rootDir = mkdtempSync(join(tmpdir(), "nitro-rspack-config-"));
+  const rootDir = mkdtempSync(join(tmpdir(), "fastnode-rspack-config-"));
   tmpDirs.push(rootDir);
   for (const [path, contents] of Object.entries({
     "package.json": JSON.stringify({ type: "module" }),
@@ -31,16 +31,16 @@ function createApp(files: Record<string, string> = {}) {
   return rootDir;
 }
 
-async function rspackConfig(config: NitroConfig) {
-  const nitro = await createNitro({
+async function rspackConfig(config: FastNodeConfig) {
+  const fastnode = await createFastNode({
     rootDir: createApp(),
     builder: "rspack",
     compatibilityDate: "latest",
     ...config,
   });
-  const warn = vi.spyOn(nitro.logger, "warn").mockImplementation(() => {});
-  const result = await getRspackConfig(nitro, rspack);
-  await nitro.close();
+  const warn = vi.spyOn(fastnode.logger, "warn").mockImplementation(() => {});
+  const result = await getRspackConfig(fastnode, rspack);
+  await fastnode.close();
   return { config: result, warnings: warn.mock.calls.map((call) => String(call[0])) };
 }
 
@@ -82,7 +82,7 @@ describe("rspack: rollupConfig options", () => {
     expect(config.output).toMatchObject({ filename: "b.mjs" });
   });
 
-  it("keeps dynamic imports inlined when Nitro inlines them (worker presets)", async () => {
+  it("keeps dynamic imports inlined when FastNode inlines them (worker presets)", async () => {
     const { config } = await rspackConfig({
       inlineDynamicImports: true,
       rollupConfig: { output: { inlineDynamicImports: false } },
@@ -128,7 +128,7 @@ describe("rspack: rollupConfig options", () => {
         `export default { fetch: () => new Response(String([value, remote])) };`,
       ].join("\n"),
     });
-    const nitro = await createNitro({
+    const fastnode = await createFastNode({
       rootDir,
       builder: "rspack",
       preset: "node",
@@ -146,13 +146,13 @@ describe("rspack: rollupConfig options", () => {
       rolldownConfig: { external: ["external-pkg"] },
     });
     try {
-      await prepare(nitro);
-      await build(nitro);
+      await prepare(fastnode);
+      await build(fastnode);
     } finally {
-      await nitro.close();
+      await fastnode.close();
     }
-    const code = await readFile(join(nitro.options.output.serverDir, "index.mjs"), "utf8");
-    // `renderChunk` hooks (prepending `__nitro_main__`) run after banners, like with Rollup
+    const code = await readFile(join(fastnode.options.output.serverDir, "index.mjs"), "utf8");
+    // `renderChunk` hooks (prepending `__fastnode_main__`) run after banners, like with Rollup
     expect(code).toMatch(/^[^\n]*\/\* banner \*\/\n\/\* intro \*\/\n/);
     expect(code.trimEnd()).toMatch(
       /\/\* outro \*\/\n\/\* footer index\.mjs \*\/(\n\/\/# sourceMappingURL=.*)?$/
@@ -166,7 +166,7 @@ describe("rspack: rspackConfig", () => {
   it.each([
     ["an object", { "user-pkg": "user-pkg" }],
     ["a function", () => undefined],
-  ])("keeps Nitro externals with `externals` as %s", async (_, externals) => {
+  ])("keeps FastNode externals with `externals` as %s", async (_, externals) => {
     const { config } = await rspackConfig({ rspackConfig: { externals } });
     expect(config.externals).toEqual([externals, expect.any(Function)]);
   });
@@ -184,7 +184,7 @@ describe.skipIf(!isRspack)("rspack: chunk file names", () => {
       "a/utils.ts": `export default "a";`,
       "b/utils.ts": `export default "b";`,
     });
-    const nitro = await createNitro({
+    const fastnode = await createFastNode({
       rootDir,
       builder: "rspack",
       preset: "node",
@@ -193,12 +193,12 @@ describe.skipIf(!isRspack)("rspack: chunk file names", () => {
       handlers: [{ route: "/users/:id/profile", handler: join(rootDir, "profile.ts"), lazy: true }],
     });
     try {
-      await prepare(nitro);
-      await build(nitro);
+      await prepare(fastnode);
+      await build(fastnode);
     } finally {
-      await nitro.close();
+      await fastnode.close();
     }
-    const serverDir = nitro.options.output.serverDir;
+    const serverDir = fastnode.options.output.serverDir;
     const read = (file: string) => readFile(join(serverDir, file), "utf8");
     // `[id]` is a placeholder of Rspack file names
     const profile = await read("_routes/users/_id_/profile.mjs");

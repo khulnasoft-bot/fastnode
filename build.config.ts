@@ -45,8 +45,8 @@ const allModulesIn = (moduleIds: string[], prefixes: string[]) =>
 
 // External specifiers grouped by why they stay external (applied in `rolldownConfig`)
 const selfExternals = [
-  "nitro",
-  ...Object.keys(pkg.exports || {}).map((key) => key.replace(/^./, "nitro")),
+  "fastnode",
+  ...Object.keys(pkg.exports || {}).map((key) => key.replace(/^./, "fastnode")),
 ];
 // Regular runtime dependencies declared in package.json `dependencies`
 const dependencyExternals = Object.keys(pkg.dependencies || {});
@@ -86,13 +86,13 @@ export default defineBuildConfig({
       minifyLibs: true,
       dts: { entry: "src/runtime/**/*.ts", generator: "oxc" },
       rolldown: {
-        // Keep side-effect imports of virtual modules (e.g. `import "#nitro/virtual/polyfills"`)
+        // Keep side-effect imports of virtual modules (e.g. `import "#fastnode/virtual/polyfills"`)
         treeshake: {
           moduleSideEffects: (id, external) => (external ? id.startsWith("#") : undefined),
         },
         plugins: [
           {
-            name: "nitro:runtime-chunks",
+            name: "fastnode:runtime-chunks",
             outputOptions: (o) => ({
               ...o,
               chunkFileNames: (chunk) =>
@@ -101,7 +101,7 @@ export default defineBuildConfig({
             // Polyfills are always imported first in source, but rolldown hoists chunk and other
             // external imports above them. Move them back so they still evaluate first.
             renderChunk(code) {
-              const polyfillsImport = `import "#nitro/virtual/polyfills";\n`;
+              const polyfillsImport = `import "#fastnode/virtual/polyfills";\n`;
               if (code.includes(polyfillsImport)) {
                 return polyfillsImport + code.replace(polyfillsImport, "");
               }
@@ -111,7 +111,7 @@ export default defineBuildConfig({
       },
     },
     {
-      // Public export stubs (`nitro/h3`, `nitro/vite/types`, ...)
+      // Public export stubs (`fastnode/h3`, `fastnode/vite/types`, ...)
       type: "transform",
       input: "src/exports/",
       outDir: "dist/exports",
@@ -217,7 +217,7 @@ export default defineBuildConfig({
         if (allModulesIn(chunk.moduleIds, ["runner/", "dev/", "runtime/"])) {
           return `_chunks/dev.mjs`;
         }
-        return "_chunks/nitro.mjs";
+        return "_chunks/fastnode.mjs";
       };
     },
     async end() {
@@ -260,17 +260,17 @@ export default defineBuildConfig({
       // Vite types
       await writeFile(
         "dist/vite.d.mts",
-        `import "vite/client";\nimport "nitro/vite/types";\n${await readFile("dist/vite.d.mts", "utf8")}`
+        `import "vite/client";\nimport "fastnode/vite/types";\n${await readFile("dist/vite.d.mts", "utf8")}`
       );
 
       // Rsbuild types
       await writeFile(
         "dist/rsbuild.d.mts",
-        `import "nitro/rsbuild/types";\n${await readFile("dist/rsbuild.d.mts", "utf8")}`
+        `import "fastnode/rsbuild/types";\n${await readFile("dist/rsbuild.d.mts", "utf8")}`
       );
 
       // Self imports of build code types (also `declare module` augmentations), relative so that they
-      // do not depend on the package name (runtime types import `nitro/*` like the runtime code)
+      // do not depend on the package name (runtime types import `fastnode/*` like the runtime code)
       for (const file of await glob("dist/**/*.d.mts", {
         ignore: ["dist/runtime/**", "dist/presets/*/runtime/**"],
       })) {

@@ -1,6 +1,6 @@
-import { defineNitroPreset } from "../_utils/preset.ts";
+import { defineFastNodePreset } from "../_utils/preset.ts";
 
-const genezio = defineNitroPreset(
+const genezio = defineFastNodePreset(
   {
     extends: "aws_lambda",
   },

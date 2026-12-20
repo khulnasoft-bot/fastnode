@@ -5,7 +5,7 @@ import {
   getLinkParents,
   matchesIgnorePattern,
 } from "../../../src/prerender/utils.ts";
-import type { PrerenderRoute } from "nitro/types";
+import type { PrerenderRoute } from "fastnode/types";
 
 describe("prerender utils", () => {
   it("reports parents of crawled links by their `baseURL`-relative route", async () => {
@@ -47,12 +47,12 @@ describe("prerender utils", () => {
   });
 
   it("skips header links it cannot decode", async () => {
-    const res = new Response(null, { headers: { "x-nitro-prerender": "/ignored%,/api/ok" } });
+    const res = new Response(null, { headers: { "x-fastnode-prerender": "/ignored%,/api/ok" } });
     expect(await extractLinks("", "/", res, false)).toEqual(["/api/ok"]);
   });
 
   it("does not throw when a header link cannot be decoded", async () => {
-    const res = new Response(null, { headers: { "x-nitro-prerender": "/ignored%25" } });
+    const res = new Response(null, { headers: { "x-fastnode-prerender": "/ignored%25" } });
     expect(await extractLinks("", "/", res, false)).toEqual(["/ignored%"]);
     expect(getLinkParents("/ignored%")).toEqual([]);
   });

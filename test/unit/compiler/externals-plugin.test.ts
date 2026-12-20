@@ -42,13 +42,13 @@ describe("runtime builtins (#4999)", () => {
     const context = { resolve: async (id: string) => ({ id: `/resolved/${id}` }) };
 
     expect(await handler.call(context, "fs", undefined, {})).toEqual({
-      resolvedBy: "nitro:externals",
+      resolvedBy: "fastnode:externals",
       external: true,
       id: "node:fs",
     });
     for (const id of ["ws", "undici", "bun"]) {
       expect(await handler.call(context, id, undefined, {})).toEqual({
-        resolvedBy: "nitro:externals",
+        resolvedBy: "fastnode:externals",
         external: true,
         id: pathToFileURL(`/resolved/${id}`).href,
       });

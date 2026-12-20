@@ -2,15 +2,15 @@ import { fileURLToPath } from "node:url";
 import { readdir, readFile, rm } from "node:fs/promises";
 import { join } from "pathe";
 import { afterAll, describe, expect, it } from "vitest";
-import { nitro } from "../../src/vite.ts";
+import { fastnode } from "../../src/vite.ts";
 
 const { createBuilder } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 const rootDir = fileURLToPath(new URL("./service-sourcemap-fixture", import.meta.url));
 
-// https://github.com/nitrojs/nitro/issues/5262
+// https://github.com/khulnasoft-bot/fastnode/issues/5262
 describe("vite: service source maps", () => {
   const cleanup = () =>
     Promise.all(
@@ -31,7 +31,7 @@ describe("vite: service source maps", () => {
         configFile: false,
         logLevel: "warn",
         environments: { ssr: { build: { rollupOptions: { input: "./entry-server.ts" } } } },
-        plugins: [nitro({ preset: "standard", sourcemap: true })],
+        plugins: [fastnode({ preset: "standard", sourcemap: true })],
       });
       await builder.buildApp();
     } finally {

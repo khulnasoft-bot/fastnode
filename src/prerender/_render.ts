@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import mime from "mime";
 import { writeFile } from "../utils/fs.ts";
-import type { Nitro, NormalizedRouteRules, PrerenderRoute } from "nitro/types";
+import type { FastNode, NormalizedRouteRules, PrerenderRoute } from "fastnode/types";
 import { join } from "pathe";
 import { joinURL, withBase, withoutBase } from "ufo";
 import { toRequest, type HTTPError } from "h3";
@@ -18,7 +18,7 @@ const JsonSigRx = /^\s*["[{]|^\s*-?\d{1,16}(\.\d{1,17})?([Ee][+-]?\d+)?\s*$/; //
 
 /** Shared state of the prerender route-generation pipeline. */
 export interface PrerenderRenderContext {
-  nitro: Nitro;
+  fastnode: FastNode;
   routes: Set<string>;
   generatedRoutes: Set<string>;
   crawledLinkPaths: Map<string, string>;
@@ -35,15 +35,15 @@ export interface PrerenderRenderContext {
 }
 
 export function canPrerender(ctx: PrerenderRenderContext, route = "/"): boolean {
-  const { nitro } = ctx;
+  const { fastnode } = ctx;
   // Skip if route is already generated or skipped
   if (ctx.generatedRoutes.has(route) || ctx.skippedRoutes.has(route)) {
     return false;
   }
 
   // Check for explicitly ignored routes
-  if (nitro.options.prerender.ignore) {
-    for (const pattern of nitro.options.prerender.ignore) {
+  if (fastnode.options.prerender.ignore) {
+    for (const pattern of fastnode.options.prerender.ignore) {
       if (matchesIgnorePattern(route, pattern)) {
         return false;
       }
@@ -67,7 +67,7 @@ export function canPrerender(ctx: PrerenderRenderContext, route = "/"): boolean 
 }
 
 export function canWriteToDisk(ctx: PrerenderRenderContext, route: PrerenderRoute): boolean {
-  const { nitro } = ctx;
+  const { fastnode } = ctx;
   // Cannot write routes with query or `..` segments
   if (route.route.includes("?") || route.route.split(/[/\\]/).includes("..")) {
     return false;
@@ -78,7 +78,7 @@ export function canWriteToDisk(ctx: PrerenderRenderContext, route: PrerenderRout
   const FS_MAX_SEGMENT = 255;
   // 1024 is the max path length on APFS (undocumented)
   const FS_MAX_PATH = 1024;
-  const FS_MAX_PATH_PUBLIC_HTML = FS_MAX_PATH - (nitro.options.output.publicDir.length + 10);
+  const FS_MAX_PATH_PUBLIC_HTML = FS_MAX_PATH - (fastnode.options.output.publicDir.length + 10);
 
   if (
     (route.route.length >= FS_MAX_PATH_PUBLIC_HTML ||
@@ -88,11 +88,11 @@ export function canWriteToDisk(ctx: PrerenderRenderContext, route: PrerenderRout
     ctx.displayedLengthWarns.add(route);
     const _route = route.route.slice(0, 60) + "...";
     if (route.route.length >= FS_MAX_PATH_PUBLIC_HTML) {
-      nitro.logger.warn(
-        `Prerendering long route "${_route}" (${route.route.length}) can cause filesystem issues since it exceeds ${FS_MAX_PATH_PUBLIC_HTML}-character limit when writing to \`${nitro.options.output.publicDir}\`.`
+      fastnode.logger.warn(
+        `Prerendering long route "${_route}" (${route.route.length}) can cause filesystem issues since it exceeds ${FS_MAX_PATH_PUBLIC_HTML}-character limit when writing to \`${fastnode.options.output.publicDir}\`.`
       );
     } else {
-      nitro.logger.warn(
+      fastnode.logger.warn(
         `Skipping prerender of the route "${_route}" since it exceeds the ${FS_MAX_SEGMENT}-character limit in one of the path segments and can cause filesystem issues.`
       );
       return false;
@@ -106,7 +106,7 @@ export async function generateRoute(
   ctx: PrerenderRenderContext,
   route: string
 ): Promise<PrerenderRoute | undefined> {
-  const { nitro, prerenderer } = ctx;
+  const { fastnode, prerenderer } = ctx;
   const start = Date.now();
 
   // Crawled links are fetched, resolved and written by their original path
@@ -129,8 +129,8 @@ export async function generateRoute(
   // Fetch the route
   const encodedRoute = encodeURI(routePath);
 
-  const req = toRequest(withBase(encodedRoute, nitro.options.baseURL), {
-    headers: [["x-nitro-prerender", encodedRoute]],
+  const req = toRequest(withBase(encodedRoute, fastnode.options.baseURL), {
+    headers: [["x-fastnode-prerender", encodedRoute]],
   });
   const res = await prerenderer.fetch(req);
   // Data will be removed as soon as written to the disk
@@ -180,21 +180,24 @@ export async function generateRoute(
     !JsonSigRx.test(dataBuff!.subarray(0, 32).toString("utf8"));
   const routeWithIndex = routePath.endsWith("/") ? routePath + "index" : routePath;
   const htmlPath =
-    routePath.endsWith("/") || nitro.options.prerender.autoSubfolderIndex
+    routePath.endsWith("/") || fastnode.options.prerender.autoSubfolderIndex
       ? joinURL(routePath, "index.html")
       : routePath + ".html";
-  _route.fileName = withoutBase(isImplicitHTML ? htmlPath : routeWithIndex, nitro.options.baseURL);
+  _route.fileName = withoutBase(
+    isImplicitHTML ? htmlPath : routeWithIndex,
+    fastnode.options.baseURL
+  );
   // Allow overriding content-type in `prerender:generate` hook
   const inferredContentType = mime.getType(_route.fileName) || "text/plain";
   _route.contentType = contentType || inferredContentType;
 
   // Allow hooking before generate
-  await nitro.hooks.callHook("prerender:generate", _route, nitro);
-  const filePath = join(nitro.options.output.publicDir, _route.fileName);
+  await fastnode.hooks.callHook("prerender:generate", _route, fastnode);
+  const filePath = join(fastnode.options.output.publicDir, _route.fileName);
   const claimed = ctx.outputByFile.get(ctx.outputKey(filePath));
   // A route that cannot write to an already claimed file must not change its metadata
   if (_route.contentType !== inferredContentType && !claimed) {
-    const prerenderMeta = getPrerenderMeta(nitro);
+    const prerenderMeta = getPrerenderMeta(fastnode);
     prerenderMeta[_route.fileName] ||= {};
     prerenderMeta[_route.fileName].contentType = _route.contentType;
   }
@@ -207,8 +210,8 @@ export async function generateRoute(
 
   // Check if route is skipped or has errors
   if (_route.skip || _route.error) {
-    await nitro.hooks.callHook("prerender:route", _route);
-    nitro.logger.log(formatPrerenderRoute(_route));
+    await fastnode.hooks.callHook("prerender:route", _route);
+    fastnode.logger.log(formatPrerenderRoute(_route));
     dataBuff = undefined; // Free memory
     return _route;
   }
@@ -217,21 +220,24 @@ export async function generateRoute(
   if (claimed) {
     if (claimed.hash === hashContents(dataBuff!)) {
       // Same output (e.g. `/` and `/index.html` of an SPA): the file already holds it
-      nitro._prerenderedRoutes!.push(_route);
+      fastnode._prerenderedRoutes!.push(_route);
     } else {
       // Writing again would replace the first route's output with this one, so the
       // build result would depend on which of the two rendered first
-      nitro.logger.warn(
+      fastnode.logger.warn(
         `Routes \`${claimed.route}\` and \`${route}\` both prerender to \`${_route.fileName}\` with different contents. Keeping the output of \`${claimed.route}\`.`
       );
       _route.skip = true;
     }
-  } else if (canWriteToDisk(ctx, _route) && filePath.startsWith(nitro.options.output.publicDir)) {
+  } else if (
+    canWriteToDisk(ctx, _route) &&
+    filePath.startsWith(fastnode.options.output.publicDir)
+  ) {
     // Claim the file before awaiting, so a concurrent render of a route resolving
     // to the same file sees it as taken
     ctx.outputByFile.set(ctx.outputKey(filePath), { route, hash: hashContents(dataBuff!) });
     await writeFile(filePath, dataBuff!);
-    nitro._prerenderedRoutes!.push(_route);
+    fastnode._prerenderedRoutes!.push(_route);
   } else {
     _route.skip = true;
   }
@@ -239,18 +245,18 @@ export async function generateRoute(
   // Crawl route links
   if (!_route.error) {
     const crawlLinks =
-      (nitro.options.prerender.crawlLinks ?? false) &&
+      (fastnode.options.prerender.crawlLinks ?? false) &&
       (isImplicitHTML || routePath.endsWith(".html"));
     const extractedLinks = await extractLinks(
       crawlLinks ? dataBuff!.toString("utf8") : "",
       routePath,
       res,
       crawlLinks,
-      nitro.options.baseURL
+      fastnode.options.baseURL
     );
     for (const _link of extractedLinks) {
       // Crawled links include `baseURL`, while routes (and `ignore` patterns) are relative to it
-      const link = withoutBase(_link, nitro.options.baseURL);
+      const link = withoutBase(_link, fastnode.options.baseURL);
       if (canPrerender(ctx, link) && !ctx.routes.has(link)) {
         if (link !== _link) {
           ctx.crawledLinkPaths.set(link, _link);
@@ -260,8 +266,8 @@ export async function generateRoute(
     }
   }
 
-  await nitro.hooks.callHook("prerender:route", _route);
-  nitro.logger.log(formatPrerenderRoute(_route));
+  await fastnode.hooks.callHook("prerender:route", _route);
+  fastnode.logger.log(formatPrerenderRoute(_route));
 
   dataBuff = undefined; // Free memory
   return _route;
@@ -273,7 +279,7 @@ export async function generateRouteOrFail(
   ctx: PrerenderRenderContext,
   route: string
 ): Promise<PrerenderRoute | undefined> {
-  const { nitro } = ctx;
+  const { fastnode } = ctx;
   const start = Date.now();
   try {
     return await generateRoute(ctx, route);
@@ -289,7 +295,7 @@ export async function generateRouteOrFail(
     };
     _route.linkedFrom = getLinkParents(_route.route);
     ctx.failedRoutes.add(_route);
-    nitro.logger.log(formatPrerenderRoute(_route));
+    fastnode.logger.log(formatPrerenderRoute(_route));
     throw error;
   }
 }

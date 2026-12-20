@@ -47,8 +47,13 @@ defineProps<{
                 v-for="feature in features"
                 :key="feature.title"
                 :to="feature.to || undefined"
-                class="group flex flex-col gap-2 border-r border-b border-border p-6 no-underline transition-colors hover:bg-muted"
+                class="group relative flex flex-col gap-2 border-r border-b border-border p-6 no-underline transition-colors hover:bg-muted"
               >
+                <Icon
+                  v-if="feature.to"
+                  name="i-lucide-arrow-right"
+                  class="absolute right-4 top-4 size-4 -rotate-45 text-muted-foreground opacity-0 transition group-hover:text-brand group-hover:opacity-100"
+                />
                 <div class="flex items-center gap-2.5">
                   <Icon :name="feature.icon" class="size-4 shrink-0 text-brand" />
                   <h3 class="text-heading-14 text-foreground">{{ feature.title }}</h3>

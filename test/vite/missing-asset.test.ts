@@ -1,19 +1,19 @@
 import { readdir, readFile, rm } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import type { Nitro, NitroConfig } from "nitro/types";
+import type { FastNode, FastNodeConfig } from "fastnode/types";
 import { join } from "pathe";
 import { beforeAll, describe, expect, it } from "vitest";
 
 const { createBuilder } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 const rootDir = fileURLToPath(new URL("./missing-asset-fixture", import.meta.url));
 
-async function buildFixture(name: string, config: NitroConfig) {
+async function buildFixture(name: string, config: FastNodeConfig) {
   const outDir = join(rootDir, ".output", name);
   await rm(outDir, { recursive: true, force: true });
-  let nitro: Nitro | undefined;
+  let fastnode: FastNode | undefined;
   const warnings: string[] = [];
   const originalCwd = process.cwd();
   process.chdir(rootDir);
@@ -21,17 +21,17 @@ async function buildFixture(name: string, config: NitroConfig) {
     const builder = await createBuilder({
       root: rootDir,
       logLevel: "warn",
-      nitro: { ...config, output: { dir: outDir } },
+      fastnode: { ...config, output: { dir: outDir } },
       plugins: [
         {
-          name: "capture-nitro",
-          nitro: {
-            setup(_nitro) {
+          name: "capture-fastnode",
+          fastnode: {
+            setup(_fastnode) {
               // Also runs for the prerenderer instance
-              if (!nitro) {
-                nitro = _nitro;
-                const warn = _nitro.logger.warn;
-                _nitro.logger.warn = Object.assign(
+              if (!fastnode) {
+                fastnode = _fastnode;
+                const warn = _fastnode.logger.warn;
+                _fastnode.logger.warn = Object.assign(
                   (...args: Parameters<typeof warn>) => {
                     warnings.push(args.join(" "));
                     warn(...args);
@@ -48,13 +48,13 @@ async function buildFixture(name: string, config: NitroConfig) {
   } finally {
     process.chdir(originalCwd);
   }
-  return { outDir, nitro: nitro!, warnings };
+  return { outDir, fastnode: fastnode!, warnings };
 }
 
 describe.each([false, true])("vite: missing client assets (serveStatic=%s)", (serveStatic) => {
   let entryFetch: (req: Request) => Promise<Response>;
   let builtAsset: string;
-  let nitro: Nitro;
+  let fastnode: FastNode;
   let warnings: string[];
 
   beforeAll(async () => {
@@ -63,7 +63,7 @@ describe.each([false, true])("vite: missing client assets (serveStatic=%s)", (se
       serveStatic,
       prerender: { routes: ["/assets/info"] },
     });
-    ({ nitro, warnings } = result);
+    ({ fastnode, warnings } = result);
     builtAsset = (await readdir(join(result.outDir, "public/assets"))).find((f) =>
       f.endsWith(".js")
     )!;
@@ -93,7 +93,7 @@ describe.each([false, true])("vite: missing client assets (serveStatic=%s)", (se
   });
 
   it("registers the assets dir once, without fallthrough", () => {
-    expect(nitro.options.publicAssets.filter((a) => a.baseURL === "/assets")).toMatchObject([
+    expect(fastnode.options.publicAssets.filter((a) => a.baseURL === "/assets")).toMatchObject([
       { baseURL: "/assets", fallthrough: false, maxAge: 31_536_000 },
     ]);
   });
@@ -107,19 +107,19 @@ describe.each([false, true])("vite: missing client assets (serveStatic=%s)", (se
 
 describe("vite: missing client assets (vercel, custom cache-control)", () => {
   let config: { routes: Record<string, any>[] };
-  let nitro: Nitro;
+  let fastnode: FastNode;
 
   beforeAll(async () => {
     const result = await buildFixture("vercel", {
       preset: "vercel",
       routeRules: { "/assets/**": { headers: { "cache-control": "public, max-age=60" } } },
     });
-    nitro = result.nitro;
+    fastnode = result.fastnode;
     config = JSON.parse(await readFile(join(result.outDir, "config.json"), "utf8"));
   }, 60_000);
 
   it("keeps the user `cache-control`", () => {
-    expect(nitro.options.publicAssets.filter((a) => a.baseURL === "/assets")).toMatchObject([
+    expect(fastnode.options.publicAssets.filter((a) => a.baseURL === "/assets")).toMatchObject([
       { fallthrough: false, maxAge: 0 },
     ]);
     const headers = config.routes.flatMap((r) => (r.headers ? [r.headers["cache-control"]] : []));

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Nitro, NitroEventHandler } from "nitro/types";
+import type { FastNode, FastNodeEventHandler } from "fastnode/types";
 
-import { initNitroRouting } from "../../../src/routing/nitro.ts";
+import { initFastNodeRouting } from "../../../src/routing/fastnode.ts";
 import { Router } from "../../../src/routing/router.ts";
 
 type Match = { data: unknown; params?: Record<string, string> } | undefined;
@@ -142,17 +142,17 @@ describe("Router headFromGet", () => {
   });
 });
 
-describe("initNitroRouting", () => {
-  function createNitro(
-    handlers: NitroEventHandler[],
+describe("initFastNodeRouting", () => {
+  function createFastNode(
+    handlers: FastNodeEventHandler[],
     options?: {
-      routes?: Record<string, string | Omit<NitroEventHandler, "route">>;
-      scannedHandlers?: NitroEventHandler[];
+      routes?: Record<string, string | Omit<FastNodeEventHandler, "route">>;
+      scannedHandlers?: FastNodeEventHandler[];
       dev?: boolean;
       warnings?: string[];
     }
   ) {
-    const nitro = {
+    const fastnode = {
       options: {
         dev: options?.dev ?? false,
         preset: "node-server",
@@ -167,54 +167,60 @@ describe("initNitroRouting", () => {
       logger: {
         warn: (message: string) => options?.warnings?.push(message),
       },
-    } as unknown as Nitro;
-    initNitroRouting(nitro);
-    nitro.routing.sync();
-    return nitro;
+    } as unknown as FastNode;
+    initFastNodeRouting(fastnode);
+    fastnode.routing.sync();
+    return fastnode;
   }
 
   it("keeps the first handler when a pattern and method are registered twice", () => {
-    const nitro = createNitro([{ route: "/same", handler: "./handlers/same.ts" }], {
+    const fastnode = createFastNode([{ route: "/same", handler: "./handlers/same.ts" }], {
       routes: { "/same": "./routes/config.ts" },
       scannedHandlers: [{ route: "/same", handler: "./routes/scanned.ts" }],
     });
-    expect(nitro.routing.routes.routes.map((r) => (r.data as NitroEventHandler).handler)).toEqual([
-      "./routes/config.ts",
-    ]);
+    expect(
+      fastnode.routing.routes.routes.map((r) => (r.data as FastNodeEventHandler).handler)
+    ).toEqual(["./routes/config.ts"]);
   });
 
   it("keeps handlers for the same pattern with different methods", () => {
-    const nitro = createNitro([{ route: "/same", method: "GET", handler: "./handlers/get.ts" }], {
-      routes: {
-        "/same": { handler: "./routes/post.ts", method: "POST" },
-      },
-    });
+    const fastnode = createFastNode(
+      [{ route: "/same", method: "GET", handler: "./handlers/get.ts" }],
+      {
+        routes: {
+          "/same": { handler: "./routes/post.ts", method: "POST" },
+        },
+      }
+    );
     expect(
-      nitro.routing.routes.routes.map((r) => (r.data as NitroEventHandler).handler).sort()
+      fastnode.routing.routes.routes.map((r) => (r.data as FastNodeEventHandler).handler).sort()
     ).toEqual(["./handlers/get.ts", "./routes/post.ts"]);
   });
 
   it("keeps an HTTP and a WebSocket handler on the same path", () => {
-    const nitro = createNitro([{ route: "/chat", ws: true, handler: "./handlers/chat-ws.ts" }], {
-      routes: { "/chat": "./routes/chat.ts" },
-    });
-    expect(nitro.routing.routes.routes.map((r) => (r.data as NitroEventHandler).handler)).toEqual([
-      "./routes/chat.ts",
-    ]);
+    const fastnode = createFastNode(
+      [{ route: "/chat", ws: true, handler: "./handlers/chat-ws.ts" }],
+      {
+        routes: { "/chat": "./routes/chat.ts" },
+      }
+    );
     expect(
-      nitro.routing.webSocketRoutes.routes.map((r) => (r.data as NitroEventHandler).handler)
+      fastnode.routing.routes.routes.map((r) => (r.data as FastNodeEventHandler).handler)
+    ).toEqual(["./routes/chat.ts"]);
+    expect(
+      fastnode.routing.webSocketRoutes.routes.map((r) => (r.data as FastNodeEventHandler).handler)
     ).toEqual(["./handlers/chat-ws.ts"]);
   });
 
   it("warns in dev when a filesystem route is shadowed by a config route", () => {
     const warnings: string[] = [];
-    const nitro = createNitro([], {
+    const fastnode = createFastNode([], {
       dev: true,
       warnings,
       routes: { "/same": "./routes/config.ts" },
       scannedHandlers: [{ route: "/same", handler: "./routes/scanned.ts" }],
     });
-    nitro.routing.sync();
+    fastnode.routing.sync();
     expect(warnings).toHaveLength(1);
     expect(warnings[0]).toContain("./routes/scanned.ts");
     expect(warnings[0]).toContain("./routes/config.ts");
@@ -222,7 +228,7 @@ describe("initNitroRouting", () => {
 
   it("does not warn outside dev", () => {
     const warnings: string[] = [];
-    createNitro([], {
+    createFastNode([], {
       warnings,
       routes: { "/same": "./routes/config.ts" },
       scannedHandlers: [{ route: "/same", handler: "./routes/scanned.ts" }],
@@ -231,35 +237,35 @@ describe("initNitroRouting", () => {
   });
 
   it("matches `HEAD` requests with `GET` routes unless `head: false`", () => {
-    const nitro = createNitro([
+    const fastnode = createFastNode([
       { route: "/a", method: "GET", handler: "./a.ts" },
       { route: "/b", method: "GET", handler: "./b.ts", head: false },
     ]);
-    expect(nitro.routing.routes.match("HEAD", "/a")).toMatchObject({ handler: "./a.ts" });
-    expect(nitro.routing.routes.match("HEAD", "/b")).toBeUndefined();
-    expect(nitro.routing.routes.routes.map((r) => r.method)).toEqual(["GET", "GET"]);
+    expect(fastnode.routing.routes.match("HEAD", "/a")).toMatchObject({ handler: "./a.ts" });
+    expect(fastnode.routing.routes.match("HEAD", "/b")).toBeUndefined();
+    expect(fastnode.routing.routes.routes.map((r) => r.method)).toEqual(["GET", "GET"]);
   });
 
   it("runs `GET` middleware for `HEAD` requests unless `head: false`", () => {
-    const nitro = createNitro([
+    const fastnode = createFastNode([
       { route: "/a", method: "GET", handler: "./a.ts", middleware: true },
       { route: "/a", method: "GET", handler: "./b.ts", middleware: true, head: false },
     ]);
     const handlers = (method: string) =>
-      nitro.routing.routedMiddleware.matchAll(method, "/a").map((h) => h.handler);
+      fastnode.routing.routedMiddleware.matchAll(method, "/a").map((h) => h.handler);
     expect(handlers("GET")).toEqual(["./a.ts", "./b.ts"]);
     expect(handlers("HEAD")).toEqual(["./a.ts"]);
   });
 
   it("`hasRoute` matches explicit routes, not root catch-alls", () => {
-    const nitro = createNitro([
+    const fastnode = createFastNode([
       { route: "/api/items", method: "GET", handler: "./items.ts" },
       { route: "/api/photos/**", handler: "./photos.ts" },
       { route: "/b", method: "GET", handler: "./b.ts", head: false },
       { route: "/**", handler: "./renderer.ts" },
       { route: "/:slug(.*)", handler: "./slug.ts" },
     ]);
-    const { hasRoute } = nitro.routing;
+    const { hasRoute } = fastnode.routing;
     expect(hasRoute("GET", "/api/items?x=1")).toBe(true);
     expect(hasRoute("get", "/api/items")).toBe(true);
     expect(hasRoute("HEAD", "/api/items")).toBe(true);
@@ -271,9 +277,9 @@ describe("initNitroRouting", () => {
   });
 
   it("`hasRoute` defers to the dev server matcher", () => {
-    const nitro = createNitro([{ route: "/api/items", handler: "./items.ts" }]);
-    nitro._devHasRoute = (_method, url) => url === "/_dev";
-    expect(nitro.routing.hasRoute("GET", "/_dev")).toBe(true);
-    expect(nitro.routing.hasRoute("GET", "/api/items")).toBe(false);
+    const fastnode = createFastNode([{ route: "/api/items", handler: "./items.ts" }]);
+    fastnode._devHasRoute = (_method, url) => url === "/_dev";
+    expect(fastnode.routing.hasRoute("GET", "/_dev")).toBe(true);
+    expect(fastnode.routing.hasRoute("GET", "/api/items")).toBe(false);
   });
 });

@@ -1,8 +1,8 @@
-import "#nitro/virtual/polyfills";
-import { useNitroApp } from "nitro/app";
+import "#fastnode/virtual/polyfills";
+import { useFastNodeApp } from "fastnode/app";
 
-const nitroApp = useNitroApp();
+const fastNodeApp = useFastNodeApp();
 
 export default {
-  fetch: nitroApp.fetch,
+  fetch: fastNodeApp.fetch,
 };

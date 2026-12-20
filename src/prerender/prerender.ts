@@ -1,10 +1,15 @@
 import { defu } from "defu";
 import { isCaseInsensitiveFS, prettyPath } from "../utils/fs.ts";
-import type { Nitro, NormalizedRouteRules, PrerenderRoute, PublicAssetDir } from "nitro/types";
+import type {
+  FastNode,
+  NormalizedRouteRules,
+  PrerenderRoute,
+  PublicAssetDir,
+} from "fastnode/types";
 import { relative } from "pathe";
 import { createRouter, addRoute, findAllRoutes } from "rou3";
 import { decodePath, withTrailingSlash } from "ufo";
-import { createNitro } from "../core/nitro.ts";
+import { createFastNode } from "../core/fastnode.ts";
 import { viteDepPaths } from "../build/vite/_import.ts";
 import { compressPublicAssets } from "../utils/compress.ts";
 import { runParallel } from "../utils/parallel.ts";
@@ -13,17 +18,17 @@ import { scanUnprefixedPublicAssets } from "../build/assets.ts";
 import { prerenderBuilder, startPrerenderer } from "./_prerenderer.ts";
 import { generateRouteOrFail, type PrerenderRenderContext } from "./_render.ts";
 
-export async function prerender(nitro: Nitro) {
-  if (nitro.options.noPublicDir) {
-    nitro.logger.warn("Skipping prerender since `noPublicDir` option is enabled.");
+export async function prerender(fastnode: FastNode) {
+  if (fastnode.options.noPublicDir) {
+    fastnode.logger.warn("Skipping prerender since `noPublicDir` option is enabled.");
     return;
   }
 
   // Initial list of routes to prerender
-  const routes = new Set(nitro.options.prerender.routes);
+  const routes = new Set(fastnode.options.prerender.routes);
 
   // Extend with static prerender route rules
-  const prerenderRulePaths = Object.entries(nitro.options.routeRules)
+  const prerenderRulePaths = Object.entries(fastnode.options.routeRules)
     .filter(([path, options]) => options.prerender && !path.includes("*"))
     .map((e) => e[0]);
   for (const route of prerenderRulePaths) {
@@ -31,12 +36,12 @@ export async function prerender(nitro: Nitro) {
   }
 
   // Allow extending prerender routes
-  await nitro.hooks.callHook("prerender:routes", routes);
+  await fastnode.hooks.callHook("prerender:routes", routes);
 
   // Skip if no prerender routes specified
   if (routes.size === 0) {
     // Crawl / at least if no routes are specified
-    if (nitro.options.prerender.crawlLinks) {
+    if (fastnode.options.prerender.crawlLinks) {
       routes.add("/");
     } else {
       return;
@@ -44,45 +49,45 @@ export async function prerender(nitro: Nitro) {
   }
 
   // Build with prerender preset
-  nitro.logger.info("Initializing prerenderer");
-  nitro._prerenderedRoutes = [];
+  fastnode.logger.info("Initializing prerenderer");
+  fastnode._prerenderedRoutes = [];
   const prerendererConfig = {
-    ...nitro.options._config,
+    ...fastnode.options._config,
     static: false,
     compressPublicAssets: false,
-    rootDir: nitro.options.rootDir,
-    renderer: nitro.options.renderer,
-    services: nitro.options.services,
-    virtual: { ...nitro.options.virtual },
+    rootDir: fastnode.options.rootDir,
+    renderer: fastnode.options.renderer,
+    services: fastnode.options.services,
+    virtual: { ...fastnode.options.virtual },
     logLevel: 0,
-    preset: "nitro-prerender",
-    builder: prerenderBuilder(nitro),
-    deps: { ...nitro.options.deps, paths: { ...viteDepPaths(nitro) } },
+    preset: "fastnode-prerender",
+    builder: prerenderBuilder(fastnode),
+    deps: { ...fastnode.options.deps, paths: { ...viteDepPaths(fastnode) } },
   };
-  await nitro.hooks.callHook("prerender:config", prerendererConfig);
-  const nitroRenderer = await createNitro(prerendererConfig, {
-    c12: { envName: [nitro.options.envName, "prerender"] },
+  await fastnode.hooks.callHook("prerender:config", prerendererConfig);
+  const fastNodeRenderer = await createFastNode(prerendererConfig, {
+    c12: { envName: [fastnode.options.envName, "prerender"] },
   });
-  nitroRenderer._pageTemplate = nitro._pageTemplate;
-  nitroRenderer._serviceLoader = nitro._serviceLoader;
+  fastNodeRenderer._pageTemplate = fastnode._pageTemplate;
+  fastNodeRenderer._serviceLoader = fastnode._serviceLoader;
   const prerenderStartTime = Date.now();
-  await nitro.hooks.callHook("prerender:init", nitroRenderer);
-  await nitroRenderer.routing.sync();
+  await fastnode.hooks.callHook("prerender:init", fastNodeRenderer);
+  await fastNodeRenderer.routing.sync();
 
-  // Set path to preview prerendered routes relative to the "host" nitro preset
-  let path = relative(nitro.options.output.dir, nitro.options.output.publicDir);
+  // Set path to preview prerendered routes relative to the "host" fastnode preset
+  let path = relative(fastnode.options.output.dir, fastnode.options.output.publicDir);
   if (!path.startsWith(".")) {
     path = `./${path}`;
   }
-  nitroRenderer.options.commands.preview = `npx serve ${path}`;
-  nitroRenderer.options.output.dir = nitro.options.output.dir;
+  fastNodeRenderer.options.commands.preview = `npx serve ${path}`;
+  fastNodeRenderer.options.output.dir = fastnode.options.output.dir;
 
   // Run prerender server in an isolate worker
-  const prerenderer = await startPrerenderer(nitroRenderer);
+  const prerenderer = await startPrerenderer(fastNodeRenderer);
 
   // Create route rule matcher
   const routeRules = createRouter<NormalizedRouteRules>();
-  for (const [route, rules] of Object.entries(nitro.options.routeRules)) {
+  for (const [route, rules] of Object.entries(fastnode.options.routeRules)) {
     addRoute(routeRules, undefined, route, rules);
   }
 
@@ -94,7 +99,7 @@ export async function prerender(nitro: Nitro) {
         .reverse()
     ) as NormalizedRouteRules;
 
-  const publicAssetBases: string[] = nitro.options.publicAssets
+  const publicAssetBases: string[] = fastnode.options.publicAssets
     .filter(
       (a): a is PublicAssetDir & { baseURL: string } =>
         !!a.baseURL && a.baseURL !== "/" && !a.fallthrough
@@ -104,14 +109,14 @@ export async function prerender(nitro: Nitro) {
   for (const route of routes) {
     const base = publicAssetBases.find((base) => decodePath(route).startsWith(base));
     if (base) {
-      nitro.logger.warn(
+      fastnode.logger.warn(
         `Skipping prerender of \`${route}\`: \`${base}\` is a public assets directory, which only serves its own files. Move the route out of it.`
       );
     }
   }
 
-  const scannedPublicAssets = nitro.options.prerender.ignoreUnprefixedPublicAssets
-    ? new Set(await scanUnprefixedPublicAssets(nitro))
+  const scannedPublicAssets = fastnode.options.prerender.ignoreUnprefixedPublicAssets
+    ? new Set(await scanUnprefixedPublicAssets(fastnode))
     : new Set<string>();
 
   // Original path of crawled links whose route (relative to `baseURL`) differs from it
@@ -124,11 +129,11 @@ export async function prerender(nitro: Nitro) {
   // Keyed by the resolved path rather than `fileName`, so aliases pointing at one
   // file still collide. On a case-insensitive filesystem, `/About` and `/about` are one
   // file too, so the key is lower-cased there.
-  const caseInsensitiveFS = await isCaseInsensitiveFS(nitro.options.output.publicDir);
+  const caseInsensitiveFS = await isCaseInsensitiveFS(fastnode.options.output.publicDir);
   const outputKey = (filePath: string) => (caseInsensitiveFS ? filePath.toLowerCase() : filePath);
 
   const ctx: PrerenderRenderContext = {
-    nitro,
+    fastnode,
     routes,
     generatedRoutes: new Set(),
     crawledLinkPaths,
@@ -145,8 +150,8 @@ export async function prerender(nitro: Nitro) {
   };
 
   // Start prerendering
-  nitro.logger.info(
-    nitro.options.prerender.crawlLinks
+  fastnode.logger.info(
+    fastnode.options.prerender.crawlLinks
       ? `Prerendering ${routes.size} initial routes with crawler`
       : `Prerendering ${routes.size} routes`
   );
@@ -154,8 +159,8 @@ export async function prerender(nitro: Nitro) {
   clearLinkParents();
 
   await runParallel(routes, (route) => generateRouteOrFail(ctx, route), {
-    concurrency: nitro.options.prerender.concurrency || 1,
-    interval: nitro.options.prerender.interval,
+    concurrency: fastnode.options.prerender.concurrency || 1,
+    interval: fastnode.options.prerender.interval,
   });
 
   await prerenderer.close();
@@ -165,54 +170,54 @@ export async function prerender(nitro: Nitro) {
     route.linkedFrom = getLinkParents(route.route);
   }
 
-  await nitro.hooks.callHook("prerender:done", {
-    prerenderedRoutes: nitro._prerenderedRoutes,
+  await fastnode.hooks.callHook("prerender:done", {
+    prerenderedRoutes: fastnode._prerenderedRoutes,
     failedRoutes: [...failedRoutes],
   });
 
   // Every route failed and nothing was written: fail regardless of `failOnError` (#4591)
-  if (failedRoutes.size > 0 && nitro._prerenderedRoutes.length === 0) {
-    logPrerenderErrors(nitro, failedRoutes);
+  if (failedRoutes.size > 0 && fastnode._prerenderedRoutes.length === 0) {
+    logPrerenderErrors(fastnode, failedRoutes);
     throw new Error(
-      `Prerendered 0 routes. All ${failedRoutes.size} route(s) failed, so nothing was written to \`${prettyPath(nitro.options.output.publicDir)}\`.` +
-        missingRendererHint(nitro)
+      `Prerendered 0 routes. All ${failedRoutes.size} route(s) failed, so nothing was written to \`${prettyPath(fastnode.options.output.publicDir)}\`.` +
+        missingRendererHint(fastnode)
     );
   }
 
-  const ignoreStatusCodes = nitro.options.prerender.ignoreStatusCodes || [];
+  const ignoreStatusCodes = fastnode.options.prerender.ignoreStatusCodes || [];
   const fatalRoutes = new Set(
     [...failedRoutes].filter((route) => !ignoreStatusCodes.includes(route.error!.status!))
   );
-  if (nitro.options.prerender.failOnError && fatalRoutes.size > 0) {
-    logPrerenderErrors(nitro, fatalRoutes);
+  if (fastnode.options.prerender.failOnError && fatalRoutes.size > 0) {
+    logPrerenderErrors(fastnode, fatalRoutes);
     throw new Error("Exiting due to prerender errors.", {
       cause: `${fatalRoutes.size} route(s) failed to prerender:\n${formatFailedRoutes(fatalRoutes)}\n\nFix the routes above, add them to \`prerender.ignore\`, add their status codes to \`prerender.ignoreStatusCodes\`, or set \`prerender.failOnError\` to \`false\` to continue the build.`,
     });
   }
 
   const prerenderTimeInMs = Date.now() - prerenderStartTime;
-  nitro.logger.info(
-    `Prerendered ${nitro._prerenderedRoutes.length} routes in ${prerenderTimeInMs / 1000} seconds`
+  fastnode.logger.info(
+    `Prerendered ${fastnode._prerenderedRoutes.length} routes in ${prerenderTimeInMs / 1000} seconds`
   );
 
-  if (nitro.options.compressPublicAssets) {
-    await compressPublicAssets(nitro);
+  if (fastnode.options.compressPublicAssets) {
+    await compressPublicAssets(fastnode);
   }
 }
 
-function logPrerenderErrors(nitro: Nitro, failedRoutes: Set<PrerenderRoute>) {
-  nitro.logger.log("\nErrors prerendering:");
+function logPrerenderErrors(fastnode: FastNode, failedRoutes: Set<PrerenderRoute>) {
+  fastnode.logger.log("\nErrors prerendering:");
   for (const route of failedRoutes) {
-    nitro.logger.log(formatPrerenderRoute(route));
+    fastnode.logger.log(formatPrerenderRoute(route));
   }
-  nitro.logger.log("");
+  fastnode.logger.log("");
 }
 
-function missingRendererHint(nitro: Nitro): string {
-  if (nitro.options.renderer) {
+function missingRendererHint(fastnode: FastNode): string {
+  if (fastnode.options.renderer) {
     return "";
   }
-  if (nitro.options.builder === "vite") {
+  if (fastnode.options.builder === "vite") {
     return " No Vite SSR entry was detected. If the app renders HTML, place `entry-server` in `app/`, `src/` or the project root, or set `environments.ssr.build.rollupOptions.input` in the Vite config.";
   }
   return " No `renderer` is configured. Check that the app has a route or renderer able to serve the prerendered routes.";

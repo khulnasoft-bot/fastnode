@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 
 import app from "../../../src/build/virtual/app.ts";
 
-function createNitroStub(opts: {
+function createFastNodeStub(opts: {
   routes?: boolean;
   routeRules?: boolean;
   routedMiddleware?: boolean;
@@ -11,7 +11,7 @@ function createNitroStub(opts: {
   plugins?: boolean;
   methodRoutes?: boolean;
   webSocketRoutes?: boolean;
-}): Nitro {
+}): FastNode {
   return {
     options: {
       plugins: opts.plugins ? ["plugin.ts"] : [],
@@ -34,20 +34,20 @@ function createNitroStub(opts: {
       routedMiddleware: { hasRoutes: () => !!opts.routedMiddleware },
       globalMiddleware: opts.globalMiddleware ? [{}] : [],
     },
-  } as unknown as Nitro;
+  } as unknown as FastNode;
 }
 
 describe("virtual/app template", () => {
   it("does not override `~getMiddleware`, so h3 can precompose the middleware chain", () => {
     const template = app(
-      createNitroStub({ routeRules: true, routedMiddleware: true, globalMiddleware: true })
+      createFastNodeStub({ routeRules: true, routedMiddleware: true, globalMiddleware: true })
     ).template();
     expect(template).not.toContain("~getMiddleware");
   });
 
   it("registers route rules, global and routed middleware in that order", () => {
     const template = app(
-      createNitroStub({ routeRules: true, routedMiddleware: true, globalMiddleware: true })
+      createFastNodeStub({ routeRules: true, routedMiddleware: true, globalMiddleware: true })
     ).template();
     const routeRules = template.indexOf("push(createRouteRulesMiddleware())");
     const global = template.indexOf("push(...globalMiddleware)");
@@ -59,7 +59,7 @@ describe("virtual/app template", () => {
 
   it("registers the `cache` rule after global and routed middleware", () => {
     const template = app(
-      createNitroStub({ routeRules: true, routedMiddleware: true, globalMiddleware: true })
+      createFastNodeStub({ routeRules: true, routedMiddleware: true, globalMiddleware: true })
     ).template();
     const routed = template.indexOf("push(createRoutedMiddleware(findRoutedMiddleware))");
     const cache = template.indexOf("push(createCacheRuleMiddleware())");
@@ -68,7 +68,7 @@ describe("virtual/app template", () => {
   });
 
   it("resolves `event.context.routeRules` in `~findRoute`, before any middleware", () => {
-    const template = app(createNitroStub({ routeRules: true })).template();
+    const template = app(createFastNodeStub({ routeRules: true })).template();
     const findRoute = template.indexOf('h3App["~findRoute"] = (event) => {');
     const routeRules = template.indexOf(
       "event.context.routeRules = getRouteRules(event.req.method, event.url.pathname).routeRules;"
@@ -80,7 +80,7 @@ describe("virtual/app template", () => {
   });
 
   it("still overrides `~findRoute` for route rules when there are no routes", () => {
-    const template = app(createNitroStub({ routes: false, routeRules: true })).template();
+    const template = app(createFastNodeStub({ routes: false, routeRules: true })).template();
     expect(template).toContain('h3App["~findRoute"] = (event) => {');
     expect(template).toContain("event.context.routeRules = getRouteRules(");
     expect(template).toContain("return undefined;");
@@ -88,20 +88,22 @@ describe("virtual/app template", () => {
   });
 
   it("only imports the runtime helpers it needs", () => {
-    expect(app(createNitroStub({ routeRules: true })).template()).toContain(
-      'import { createRouteRulesMiddleware, createCacheRuleMiddleware, getRouteRules } from "#nitro/runtime/app";'
+    expect(app(createFastNodeStub({ routeRules: true })).template()).toContain(
+      'import { createRouteRulesMiddleware, createCacheRuleMiddleware, getRouteRules } from "#fastnode/runtime/app";'
     );
-    expect(app(createNitroStub({ routedMiddleware: true })).template()).toContain(
-      'import { createRoutedMiddleware } from "#nitro/runtime/app";'
+    expect(app(createFastNodeStub({ routedMiddleware: true })).template()).toContain(
+      'import { createRoutedMiddleware } from "#fastnode/runtime/app";'
     );
-    expect(app(createNitroStub({ routeRules: true, routedMiddleware: true })).template()).toContain(
-      'import { createRouteRulesMiddleware, createRoutedMiddleware, createCacheRuleMiddleware, getRouteRules } from "#nitro/runtime/app";'
+    expect(
+      app(createFastNodeStub({ routeRules: true, routedMiddleware: true })).template()
+    ).toContain(
+      'import { createRouteRulesMiddleware, createRoutedMiddleware, createCacheRuleMiddleware, getRouteRules } from "#fastnode/runtime/app";'
     );
   });
 
   it("does not compose in the template nor import `h3/rules`", () => {
     const template = app(
-      createNitroStub({ routeRules: true, routedMiddleware: true, globalMiddleware: true })
+      createFastNodeStub({ routeRules: true, routedMiddleware: true, globalMiddleware: true })
     ).template();
     expect(template).toContain('import { H3Core } from "h3";');
     expect(template).not.toContain("composeMiddleware");
@@ -109,52 +111,52 @@ describe("virtual/app template", () => {
   });
 
   it("does not import the runtime helpers when nothing is path-dependent", () => {
-    const template = app(createNitroStub({ globalMiddleware: true })).template();
-    expect(template).not.toContain("#nitro/runtime/app");
+    const template = app(createFastNodeStub({ globalMiddleware: true })).template();
+    expect(template).not.toContain("#fastnode/runtime/app");
     expect(template).not.toContain('~findRoute"] = (event) => {\n    event.context.routeRules');
     expect(template).toContain("push(...globalMiddleware)");
   });
 
   it("falls back to `405` matching only when there are method-specific routes", () => {
-    const withMethods = app(createNitroStub({ methodRoutes: true })).template();
+    const withMethods = app(createFastNodeStub({ methodRoutes: true })).template();
     expect(withMethods).toContain(
       "return findRoute(event.req.method, event.url.pathname) ?? findMethodNotAllowed(event.req.method, event.url.pathname);"
     );
     expect(withMethods).toContain(
       'const findMethodNotAllowed = createMethodNotAllowedMatcher(findRoute, ["GET","HEAD","POST"]);'
     );
-    const withoutMethods = app(createNitroStub({})).template();
+    const withoutMethods = app(createFastNodeStub({})).template();
     expect(withoutMethods).not.toContain("findMethodNotAllowed");
     expect(withoutMethods).not.toContain("createMethodNotAllowedMatcher");
   });
 
   it("leaves matching `HEAD` requests with `GET` routes to the router", () => {
-    expect(app(createNitroStub({ methodRoutes: true })).template()).not.toContain(
+    expect(app(createFastNodeStub({ methodRoutes: true })).template()).not.toContain(
       'findRoute("HEAD"'
     );
   });
 
   it("resets h3's cached dispatcher after plugins ran", () => {
     const reset = 'app.h3["~dispatch"] = app.h3["~composed"] = undefined;';
-    const withPlugins = app(createNitroStub({ plugins: true })).template();
+    const withPlugins = app(createFastNodeStub({ plugins: true })).template();
     const plugins = withPlugins.indexOf("for (let i = 0; i < plugins.length; i++)");
     expect(plugins).toBeGreaterThan(-1);
     expect(withPlugins.indexOf(reset)).toBeGreaterThan(plugins);
-    expect(app(createNitroStub({})).template()).not.toContain(reset);
+    expect(app(createFastNodeStub({})).template()).not.toContain(reset);
   });
 
   it("only imports the async plugins runtime when there are plugins", () => {
-    const withPlugins = app(createNitroStub({ plugins: true })).template();
-    expect(withPlugins).toContain(`from "#nitro/runtime/async-plugins"`);
-    expect(app(createNitroStub({})).template()).not.toContain("async-plugins");
+    const withPlugins = app(createFastNodeStub({ plugins: true })).template();
+    expect(withPlugins).toContain(`from "#fastnode/runtime/async-plugins"`);
+    expect(app(createFastNodeStub({})).template()).not.toContain("async-plugins");
   });
 
   it("matches WebSocket routes for upgrade requests only, when there are any", () => {
-    const withWebSocket = app(createNitroStub({ webSocketRoutes: true })).template();
+    const withWebSocket = app(createFastNodeStub({ webSocketRoutes: true })).template();
     expect(withWebSocket).toContain("findWebSocketRoute");
     expect(withWebSocket.indexOf("findWebSocketRoute(")).toBeLessThan(
       withWebSocket.indexOf("findRoute(event.req.method")
     );
-    expect(app(createNitroStub({})).template()).not.toContain("findWebSocketRoute");
+    expect(app(createFastNodeStub({})).template()).not.toContain("findWebSocketRoute");
   });
 });

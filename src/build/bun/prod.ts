@@ -1,4 +1,4 @@
-import type { BunConfig, Nitro } from "nitro/types";
+import type { BunConfig, FastNode } from "fastnode/types";
 import type { RollupOutput } from "rollup";
 import { formatCompatibilityDate } from "compatx";
 import { relative } from "pathe";
@@ -9,50 +9,55 @@ import { writeBuildInfo } from "../info.ts";
 import type { PluginContainer } from "./_plugins.ts";
 import { bundle } from "./_bundle.ts";
 
-export async function buildProduction(nitro: Nitro, config: BunConfig, container: PluginContainer) {
+export async function buildProduction(
+  fastnode: FastNode,
+  config: BunConfig,
+  container: PluginContainer
+) {
   const buildStartTime = Date.now();
 
-  await scanHandlers(nitro);
+  await scanHandlers(fastnode);
 
-  if (nitro.options.compressPublicAssets) {
-    await compressPublicAssets(nitro);
+  if (fastnode.options.compressPublicAssets) {
+    await compressPublicAssets(fastnode);
   }
 
   let output: RollupOutput | undefined;
-  if (!nitro.options.static) {
-    nitro.logger.info(
-      `Building server (builder: \`bun\`, preset: \`${nitro.options.preset}\`, compatibility date: \`${formatCompatibilityDate(nitro.options.compatibilityDate)}\`)`
+  if (!fastnode.options.static) {
+    fastnode.logger.info(
+      `Building server (builder: \`bun\`, preset: \`${fastnode.options.preset}\`, compatibility date: \`${formatCompatibilityDate(fastnode.options.compatibilityDate)}\`)`
     );
-    output = (await bundle(nitro, config, container)).output;
+    output = (await bundle(fastnode, config, container)).output;
   }
 
-  await writeBuildInfo(nitro, output);
+  await writeBuildInfo(fastnode, output);
 
-  if (!nitro.options.static) {
-    if (nitro.options.logging.buildSuccess) {
-      nitro.logger.success(`Server built in ${Date.now() - buildStartTime}ms`);
+  if (!fastnode.options.static) {
+    if (fastnode.options.logging.buildSuccess) {
+      fastnode.logger.success(`Server built in ${Date.now() - buildStartTime}ms`);
     }
-    if (nitro.options.logLevel > 1) {
+    if (fastnode.options.logLevel > 1) {
       process.stdout.write(
-        (await generateFSTree(nitro.options.output.serverDir, {
-          compressedSizes: nitro.options.logging.compressedSizes,
+        (await generateFSTree(fastnode.options.output.serverDir, {
+          compressedSizes: fastnode.options.logging.compressedSizes,
         })) || ""
       );
     }
   }
 
-  await nitro.hooks.callHook("compiled", nitro);
+  await fastnode.hooks.callHook("compiled", fastnode);
 
   // Show deploy and preview hints
-  const rOutput = relative(process.cwd(), nitro.options.output.dir);
+  const rOutput = relative(process.cwd(), fastnode.options.output.dir);
   const rewriteRelativePaths = (input: string) => {
     return input.replace(/([\s:])\.\/(\S*)/g, `$1${rOutput}/$2`);
   };
-  const previewCommand = nitro.options.framework.previewCommand || "npx nitro preview";
-  nitro.logger.success(`You can preview this build using \`${previewCommand}\``);
-  if (nitro.options.commands.deploy) {
-    const deployCommand = nitro.options.framework.deployCommand || "npx nitro deploy --prebuilt";
-    nitro.logger.success(
+  const previewCommand = fastnode.options.framework.previewCommand || "npx fastnode preview";
+  fastnode.logger.success(`You can preview this build using \`${previewCommand}\``);
+  if (fastnode.options.commands.deploy) {
+    const deployCommand =
+      fastnode.options.framework.deployCommand || "npx fastnode deploy --prebuilt";
+    fastnode.logger.success(
       rewriteRelativePaths(`You can deploy this build using \`${deployCommand}\``)
     );
   }

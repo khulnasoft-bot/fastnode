@@ -1,5 +1,5 @@
 import type { Plugin as VitePlugin } from "vite";
-import type { NitroPluginContext } from "./types.ts";
+import type { FastNodePluginContext } from "./types.ts";
 import { normalizeAliases, resolveAlias } from "pathe/utils";
 
 /**
@@ -9,11 +9,11 @@ import { normalizeAliases, resolveAlias } from "pathe/utils";
  * created, so the hook filter statically skips ids that are never aliased to a builtin (relative,
  * absolute and virtual ones), which are most of the ids of a server build.
  */
-export function nitroServerAliases(ctx: NitroPluginContext): VitePlugin {
+export function fastNodeServerAliases(ctx: FastNodePluginContext): VitePlugin {
   let source: Record<string, string> | undefined;
   let aliases: Record<string, string> = {};
   return {
-    name: "nitro:server-aliases",
+    name: "fastnode:server-aliases",
     enforce: "pre",
     applyToEnvironment: (env) => env.name !== "client" && env.config?.consumer !== "client",
 

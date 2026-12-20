@@ -1,20 +1,20 @@
-import type { Nitro } from "../nitro.ts";
-import type { NitroOpenAPIConfig } from "../openapi.ts";
+import type { FastNode } from "../fastnode.ts";
+import type { FastNodeOpenAPIConfig } from "../openapi.ts";
 import type { RouteRuleConfig } from "../route-rules.ts";
 
 /**
- * Options for the optional dependencies Nitro installs on demand.
+ * Options for the optional dependencies FastNode installs on demand.
  *
- * @see https://nitro.build/config/build#deps
+ * @see https://fastnode.build/config/build#deps
  */
-export interface NitroDepsOptions {
+export interface FastNodeDepsOptions {
   /**
    * Explicit packages to use, by package name, as a path or `file://` URL to the package
    * directory or entry (e.g. `import.meta.resolve("unstorage")`). Relative paths resolve
    * against `rootDir`.
    *
    * By default, these packages are resolved from the project root and installed on demand. A
-   * framework built on top of Nitro can pass its own copies, so the versions it depends on are
+   * framework built on top of FastNode can pass its own copies, so the versions it depends on are
    * the ones that run. `deps.paths.vite` and `vite.path` are aliases.
    */
   paths?: Record<string, string>;
@@ -33,26 +33,26 @@ export interface NitroDepsOptions {
 }
 
 /**
- * Server entry exporting a `fetch` handler, fetched with `fetchService()` from `nitro/services`.
+ * Server entry exporting a `fetch` handler, fetched with `fetchService()` from `fastnode/services`.
  *
- * @see https://nitro.build/config/build#services
+ * @see https://fastnode.build/config/build#services
  */
-export interface NitroServiceConfig {
+export interface FastNodeServiceConfig {
   /** Path to the service entry. */
   entry: string;
 }
 
 /**
- * @deprecated Use {@link NitroServiceConfig}.
+ * @deprecated Use {@link FastNodeServiceConfig}.
  */
-export type ViteServiceConfig = NitroServiceConfig;
+export type ViteServiceConfig = FastNodeServiceConfig;
 
 /**
  * Configuration for a public asset directory served in development and
  * bundled in production.
  *
- * @see https://nitro.build/config/assets#publicassets
- * @see https://nitro.build/docs/assets
+ * @see https://fastnode.build/config/assets#publicassets
+ * @see https://fastnode.build/docs/assets
  */
 export interface PublicAssetDir {
   /** URL prefix under which these assets are served. */
@@ -71,7 +71,7 @@ export interface PublicAssetDir {
   /**
    * Pass `false` to disable ignore patterns when scanning the directory,
    * or pass an array of glob patterns to ignore (overrides global
-   * `nitro.ignore` patterns).
+   * `fastnode.ignore` patterns).
    */
   ignore?: false | string[];
 }
@@ -79,7 +79,7 @@ export interface PublicAssetDir {
 /**
  * Pre-compression options for public assets and prerendered routes.
  *
- * @see https://nitro.build/config/assets#compresspublicassets
+ * @see https://fastnode.build/config/assets#compresspublicassets
  */
 export interface CompressOptions {
   /** Enable gzip pre-compression. */
@@ -105,8 +105,8 @@ export interface BrotliCompressOptions {
 /**
  * Configuration for a server-side asset directory bundled at build time.
  *
- * @see https://nitro.build/config/assets#serverassets
- * @see https://nitro.build/docs/assets#server-assets
+ * @see https://fastnode.build/config/assets#serverassets
+ * @see https://fastnode.build/docs/assets#server-assets
  */
 export interface ServerAssetDir {
   /** Logical name used to access the asset group at runtime. */
@@ -122,7 +122,7 @@ export interface ServerAssetDir {
 /**
  * Tracing channel options.
  *
- * @see https://nitro.build/config/advanced#tracingchannel
+ * @see https://fastnode.build/config/advanced#tracingchannel
  */
 export interface TracingChannelOptions {
   srvx?: boolean;
@@ -157,19 +157,19 @@ export interface LegacyUnenvPreset {
  * Server runtime configuration accessible via `useRuntimeConfig()`.
  *
  * Values can be overridden at runtime using environment variables with
- * the `NITRO_` prefix. An alternative prefix can be configured via
- * `nitro.envPrefix` or `NITRO_ENV_PREFIX`.
+ * the `FASTNODE_` prefix. An alternative prefix can be configured via
+ * `fastnode.envPrefix` or `FASTNODE_ENV_PREFIX`.
  *
- * @see https://nitro.build/config/general#runtimeconfig
+ * @see https://fastnode.build/config/general#runtimeconfig
  */
-export interface NitroRuntimeConfig {
-  nitro?: {
+export interface FastNodeRuntimeConfig {
+  fastnode?: {
     envPrefix?: string;
     envExpansion?: boolean;
     routeRules?: {
       [path: string]: RouteRuleConfig;
     };
-    openAPI?: NitroOpenAPIConfig;
+    openAPI?: FastNodeOpenAPIConfig;
   };
   [key: string]: any;
 }

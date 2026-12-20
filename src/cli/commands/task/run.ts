@@ -43,7 +43,7 @@ export default defineCommand({
         },
         {
           cwd,
-          buildDir: options?.buildDir || ".nitro",
+          buildDir: options?.buildDir || ".fastnode",
         }
       );
       consola.success("Result:", result);

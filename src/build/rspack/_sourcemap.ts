@@ -78,8 +78,8 @@ export function hookResultCode(
 
 /**
  * `output.devtoolModuleFilenameTemplate`: source map sources of modules without a file on disk are
- * namespaced with `virtual:` (like `nitro:sourcemap` does with Rollup), so that consumers do not look
- * for missing files. These are Nitro virtual modules (their placeholder file is empty), Rspack
+ * namespaced with `virtual:` (like `fastnode:sourcemap` does with Rollup), so that consumers do not look
+ * for missing files. These are FastNode virtual modules (their placeholder file is empty), Rspack
  * runtime modules and modules of `VirtualModulesPlugin` (e.g. WASM bindings of `unwasm`).
  */
 export function moduleFilenameTemplate(opts: {
@@ -107,10 +107,10 @@ export class SourcemapPathTransformPlugin implements RspackPluginInstance {
 
   apply(compiler: Compiler) {
     const { Compilation, sources } = compiler.rspack;
-    compiler.hooks.thisCompilation.tap("nitro:sourcemap-path-transform", (compilation) => {
+    compiler.hooks.thisCompilation.tap("fastnode:sourcemap-path-transform", (compilation) => {
       compilation.hooks.processAssets.tap(
         {
-          name: "nitro:sourcemap-path-transform",
+          name: "fastnode:sourcemap-path-transform",
           stage: Compilation.PROCESS_ASSETS_STAGE_DEV_TOOLING + 1,
         },
         (assets) => {

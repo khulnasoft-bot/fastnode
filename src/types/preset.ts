@@ -1,12 +1,12 @@
 import type { DateString } from "compatx";
 import type { ProviderName } from "std-env";
-import type { NitroConfig } from "./config/index.ts";
+import type { FastNodeConfig } from "./config/index.ts";
 
 export type { PresetName, PresetNameInput, PresetOptions } from "../presets/index.ts";
 
-export type NitroPreset = NitroConfig | (() => NitroConfig);
+export type FastNodePreset = FastNodeConfig | (() => FastNodeConfig);
 
-export interface NitroPresetMeta {
+export interface FastNodePresetMeta {
   name: string;
   stdName?: ProviderName;
   aliases?: string[];

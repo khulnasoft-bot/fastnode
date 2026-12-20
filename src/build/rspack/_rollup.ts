@@ -1,4 +1,4 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import type { RspackPluginInstance } from "@rspack/core";
 import { SourcemapPathTransformPlugin } from "./_sourcemap.ts";
 
@@ -37,8 +37,8 @@ const CONFIG_KEYS = new Set(["output", "plugins", "external", "platform"]);
  * Options of `rollupConfig` and `rolldownConfig` (set by presets and users) that the `rspack`
  * builder applies. `rolldownConfig` takes precedence, like with the `rolldown` builder.
  */
-export function rollupOptions(nitro: Nitro, rspack: Rspack) {
-  const configs = [nitro.options.rolldownConfig, nitro.options.rollupConfig].filter(
+export function rollupOptions(fastnode: FastNode, rspack: Rspack) {
+  const configs = [fastnode.options.rolldownConfig, fastnode.options.rollupConfig].filter(
     Boolean
   ) as RollupLikeConfig[];
   const outputs = configs.map((config) =>
@@ -77,7 +77,7 @@ export function rollupOptions(nitro: Nitro, rspack: Rspack) {
   }
 
   if (unsupported.size > 0) {
-    nitro.logger.warn(
+    fastnode.logger.warn(
       `The \`rspack\` builder ignores these \`rollupConfig\` / \`rolldownConfig\` options: ${[...unsupported].map((key) => `\`${key}\``).join(", ")}. Use \`rspackConfig\` instead.`
     );
   }

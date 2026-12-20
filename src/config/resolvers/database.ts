@@ -1,8 +1,8 @@
-import type { NitroOptions } from "nitro/types";
+import type { FastNodeOptions } from "fastnode/types";
 import { resolveDatabaseConnections } from "../../utils/database.ts";
 import { ensureLibDeps } from "../../utils/dep.ts";
 
-export async function resolveDatabaseOptions(options: NitroOptions) {
+export async function resolveDatabaseOptions(options: FastNodeOptions) {
   if (!options.experimental.database) {
     return;
   }

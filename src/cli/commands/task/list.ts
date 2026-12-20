@@ -20,7 +20,7 @@ export default defineCommand({
 
     const tasks = await listTasks({
       cwd,
-      buildDir: options?.buildDir || ".nitro",
+      buildDir: options?.buildDir || ".fastnode",
     });
     for (const [name, task] of Object.entries(tasks)) {
       consola.log(` - \`${name}\`${task.meta?.description ? ` - ${task.meta.description}` : ""}`);

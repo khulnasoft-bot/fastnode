@@ -1,4 +1,4 @@
-import type { BunConfig, Nitro } from "nitro/types";
+import type { BunConfig, FastNode } from "fastnode/types";
 import type { RollupOutput } from "rollup";
 import { writeOutput } from "./_output.ts";
 import { isFile } from "./_hooks.ts";
@@ -7,14 +7,14 @@ import type { BunBuildMessage, BunBuildOutput } from "./_types.ts";
 
 /** Bundles with `Bun.build` and writes the output to the server dir. */
 export async function bundle(
-  nitro: Nitro,
+  fastnode: FastNode,
   config: BunConfig,
   container: PluginContainer
 ): Promise<{ output: RollupOutput; inputs: string[] }> {
   await container.buildStart();
   let result: BunBuildOutput;
   try {
-    // Nitro writes the output itself (`outdir` is ignored), and reads module ids from the metafile
+    // FastNode writes the output itself (`outdir` is ignored), and reads module ids from the metafile
     const { outdir: _outdir, ...options } = config;
     result = await getBun().build({ ...options, metafile: true, throw: false });
     if (!result.success) {
@@ -31,18 +31,18 @@ export async function bundle(
 
   for (const log of result.logs) {
     if (log.level === "warning" || log.level === "error") {
-      nitro.logger.warn(formatLog(log));
+      fastnode.logger.warn(formatLog(log));
     } else {
-      nitro.logger.debug(formatLog(log));
+      fastnode.logger.debug(formatLog(log));
     }
   }
 
   const output = await writeOutput(container, {
     outputs: result.outputs,
     meta: (path) => result.metafile?.outputs[path],
-    dir: nitro.options.output.serverDir,
+    dir: fastnode.options.output.serverDir,
     format: config.format === "cjs" || config.format === "iife" ? config.format : "es",
-    sourcemap: !!nitro.options.sourcemap,
+    sourcemap: !!fastnode.options.sourcemap,
   });
 
   const inputs = [

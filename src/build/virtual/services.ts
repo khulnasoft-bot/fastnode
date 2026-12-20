@@ -1,15 +1,15 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 
-export default function services(nitro: Nitro) {
+export default function services(fastnode: FastNode) {
   return {
-    id: "#nitro/virtual/services",
-    template: () => servicesTemplate(nitro),
+    id: "#fastnode/virtual/services",
+    template: () => servicesTemplate(fastnode),
   };
 }
 
-export function servicesTemplate(nitro: Nitro): string {
-  const names = Object.keys(nitro.options.services);
-  const loader = nitro._serviceLoader;
+export function servicesTemplate(fastnode: FastNode): string {
+  const names = Object.keys(fastnode.options.services);
+  const loader = fastnode._serviceLoader;
   if (!loader) {
     return `export const services = {};`;
   }
@@ -41,7 +41,7 @@ function lazyService(name, loader) {
       return loader().then(_mod => {
         const m = typeof _mod.default?.fetch === "function" ? _mod.default : _mod
         if (typeof m.fetch !== "function") {
-          throw new TypeError(\`[nitro] Service "\${name}" entry does not export a \\\`fetch\\\` handler.\`)
+          throw new TypeError(\`[fastnode] Service "\${name}" entry does not export a \\\`fetch\\\` handler.\`)
         }
         mod ??= m
         return m.fetch(req)

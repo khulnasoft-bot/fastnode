@@ -3,13 +3,13 @@ import { ChunkNames } from "../../../src/build/rspack/_chunks.ts";
 
 describe("rspack: chunk names", () => {
   it("matches Windows module paths with route handlers", () => {
-    const nitro = {
-      options: { builder: "rspack", buildDir: "C:/app/.nitro", tasks: {} },
+    const fastnode = {
+      options: { builder: "rspack", buildDir: "C:/app/.fastnode", tasks: {} },
       routing: {
         routes: { routes: [{ data: [{ route: "/api/echo", handler: "C:/app/routes/echo.ts" }] }] },
       },
     };
-    const chunkNames = new ChunkNames(nitro as any, { toId: (resource) => resource });
+    const chunkNames = new ChunkNames(fastnode as any, { toId: (resource) => resource });
     const chunk = {
       id: "1",
       name: undefined,

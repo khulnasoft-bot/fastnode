@@ -1,7 +1,7 @@
-import { defineHandler } from "nitro";
+import { defineHandler } from "fastnode";
 
 // Module-level `new URL(x, import.meta.url)` must not throw on Workers where
-// `import.meta.url` is `undefined`. See https://github.com/nitrojs/nitro/issues/5148
+// `import.meta.url` is `undefined`. See https://github.com/khulnasoft-bot/fastnode/issues/5148
 const resolveFromMeta = (path: string) =>
   new URL(/* webpackIgnore: true */ path, import.meta.url).href;
 const staticUrl = new URL("../../fixture/server/files/test.txt", import.meta.url).href;

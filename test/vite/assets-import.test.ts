@@ -6,7 +6,7 @@ import type { ViteDevServer } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const { createServer, createBuilder } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 const rootDir = fileURLToPath(new URL("./assets-import-fixture", import.meta.url));
@@ -98,7 +98,7 @@ describe("vite: `?assets` imports", () => {
         const builder = await createBuilder({
           root: rootDir,
           logLevel: "warn",
-          nitro: { preset: "standard" },
+          fastnode: { preset: "standard" },
         });
         await builder.buildApp();
       } finally {
@@ -145,7 +145,7 @@ describe("vite: `?assets` imports", () => {
     });
 
     it("does not copy server build metadata to the public output", () => {
-      expect(existsSync(join(outDir, "public/nitro-service.json"))).toBe(false);
+      expect(existsSync(join(outDir, "public/fastnode-service.json"))).toBe(false);
     });
   });
 });

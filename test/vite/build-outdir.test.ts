@@ -2,10 +2,10 @@ import { fileURLToPath } from "node:url";
 import { join, resolve } from "pathe";
 import type { InlineConfig, Plugin } from "vite";
 import { describe, expect, it } from "vitest";
-import { nitro } from "../../src/vite.ts";
+import { fastnode } from "../../src/vite.ts";
 
 const { createBuilder } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 const rootDir = fileURLToPath(new URL("./build-outdir-fixture", import.meta.url));
@@ -47,10 +47,10 @@ async function build(name: string, viteConfig: InlineConfig = {}, laterPlugins: 
         worker: { consumer: "server" },
       },
       ...viteConfig,
-      // The spy comes first, as it reads the config before Nitro does
+      // The spy comes first, as it reads the config before FastNode does
       plugins: [
         plugin,
-        nitro({ preset: "standard", output: { dir: join(rootDir, ".output", name) } }),
+        fastnode({ preset: "standard", output: { dir: join(rootDir, ".output", name) } }),
         ...laterPlugins,
       ],
     });
@@ -61,7 +61,7 @@ async function build(name: string, viteConfig: InlineConfig = {}, laterPlugins: 
   return seen;
 }
 
-// https://github.com/nitrojs/nitro/issues/3596
+// https://github.com/khulnasoft-bot/fastnode/issues/3596
 describe("vite: root `build.outDir`", () => {
   it("defaults to where the client build is written", async () => {
     const seen = await build("default");
@@ -82,7 +82,7 @@ describe("vite: root `build.outDir`", () => {
     expect(seen.rootOutDir).toBe("dist");
   }, 60_000);
 
-  it("keeps the one set by a plugin listed after Nitro", async () => {
+  it("keeps the one set by a plugin listed after FastNode", async () => {
     const later: Plugin = {
       name: "test:later",
       config: () => ({ build: { outDir: "later-dist" } }),

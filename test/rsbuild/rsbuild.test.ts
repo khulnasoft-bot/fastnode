@@ -1,17 +1,17 @@
 import { fileURLToPath } from "node:url";
 import { createRsbuild, type RsbuildConfig, type RsbuildPlugin } from "@rsbuild/core";
 import { describe, expect, test } from "vitest";
-import { nitro, type NitroRsbuildPluginAPI } from "../../src/rsbuild.ts";
+import { fastnode, type FastNodeRsbuildPluginAPI } from "../../src/rsbuild.ts";
 import { type FixtureContext, htmlHeaders, setupFixture } from "./_utils.ts";
 
 describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
   describe("spa", () => {
     const spaConfig: RsbuildConfig = {
-      plugins: [nitro({ serverDir: "./", features: { websocket: true }, ...testConfig })],
+      plugins: [fastnode({ serverDir: "./", features: { websocket: true }, ...testConfig })],
     };
     const ctx = setupFixture("spa-fixture", mode, spaConfig);
 
-    test("serves nitro routes", async () => {
+    test("serves fastnode routes", async () => {
       const res = await ctx.fetch("/api/hello");
       expect(res.status).toBe(200);
       expect(await res.json()).toEqual({ api: "hello" });
@@ -42,7 +42,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
       expect(await res.text()).toContain("User-agent");
     });
 
-    test.runIf(mode === "prod")("rsbuild preview serves the nitro build", async () => {
+    test.runIf(mode === "prod")("rsbuild preview serves the fastnode build", async () => {
       const rsbuild = await createRsbuild({
         cwd: fileURLToPath(new URL("spa-fixture", import.meta.url)),
         config: { ...spaConfig, logLevel: "warn", server: { port: 0, host: "127.0.0.1" } },
@@ -71,38 +71,38 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
   });
 
   describe("ssr", () => {
-    let nitroAPI: NitroRsbuildPluginAPI | undefined;
+    let fastNodeAPI: FastNodeRsbuildPluginAPI | undefined;
     const ctx = setupFixture("ssr-fixture", mode, {
       source: { entry: { index: "./src/entry-client.js" } },
       html: { template: "./index.html" },
       plugins: [
-        nitro({
+        fastnode({
           serverDir: "./",
-          runtimeConfig: { greeting: "from nitro" },
+          runtimeConfig: { greeting: "from fastnode" },
           services: { api: { entry: "./src/api-entry.js" } },
           ...testConfig,
         }),
         {
-          name: "use-nitro",
+          name: "use-fastnode",
           setup(api) {
-            nitroAPI = api.useExposed("nitro");
+            fastNodeAPI = api.useExposed("fastnode");
           },
         },
       ],
     });
 
-    test("serves nitro routes", async () => {
+    test("serves fastnode routes", async () => {
       const res = await ctx.fetch("/api/hello");
       expect(await res.json()).toEqual({ api: "hello" });
     });
 
-    test("exposes `nitro` with `routing.hasRoute`", () => {
-      const { hasRoute } = nitroAPI!.nitro!.routing;
+    test("exposes `fastnode` with `routing.hasRoute`", () => {
+      const { hasRoute } = fastNodeAPI!.fastnode!.routing;
       expect(hasRoute("GET", "/api/hello")).toBe(true);
       expect(hasRoute("GET", "/")).toBe(false);
       expect(hasRoute("GET", "/about")).toBe(false);
       // Dev app route
-      expect(hasRoute("GET", "/_nitro/dev/reload")).toBe(mode === "dev");
+      expect(hasRoute("GET", "/_fastnode/dev/reload")).toBe(mode === "dev");
     });
 
     test("fetches services of the `services` option", async () => {
@@ -110,8 +110,8 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
       expect(res.status).toBe(200);
       expect(await res.json()).toEqual({
         service: "api",
-        greeting: "from nitro",
-        page: '<p id="ssr">/api/service from nitro</p>',
+        greeting: "from fastnode",
+        page: '<p id="ssr">/api/service from fastnode</p>',
       });
     });
 
@@ -120,7 +120,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
         const res = await ctx.fetch(path, { headers: htmlHeaders });
         expect(res.status, path).toBe(200);
         const body = await res.text();
-        expect(body).toContain(`<p id="ssr">${path} from nitro</p>`);
+        expect(body).toContain(`<p id="ssr">${path} from fastnode</p>`);
         expect(body).not.toContain("<!--ssr-outlet-->");
         expect(body).toMatch(/<script\b[^>]*\bsrc="[^"]+"/);
       }
@@ -149,10 +149,10 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
         source: { entry: { index: "./src/entry-client.js" } },
         html: { template: "./index.html" },
         plugins: [
-          nitro({
+          fastnode({
             serverDir: "./",
             baseURL: "/app/",
-            runtimeConfig: { greeting: "from nitro" },
+            runtimeConfig: { greeting: "from fastnode" },
             output: { dir: ".output/base" },
             ...testConfig,
           }),
@@ -161,7 +161,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
       { outDir: ".output/base" }
     );
 
-    test("serves nitro routes under the base", async () => {
+    test("serves fastnode routes under the base", async () => {
       const res = await ctx.fetch("/app/api/hello");
       expect(await res.json()).toEqual({ api: "hello" });
     });
@@ -171,7 +171,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
         const res = await ctx.fetch(path, { headers: htmlHeaders });
         expect(res.status, path).toBe(200);
         const body = await res.text();
-        expect(body).toContain(`<p id="ssr">${path} from nitro</p>`);
+        expect(body).toContain(`<p id="ssr">${path} from fastnode</p>`);
         const scripts = [...body.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]!);
         expect(scripts.length).toBeGreaterThan(0);
         for (const src of scripts) {
@@ -196,9 +196,9 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
           client: { source: { entry: { index: "./src/entry-client.js" } } },
         },
         plugins: [
-          nitro({
+          fastnode({
             serverDir: "./",
-            runtimeConfig: { greeting: "from nitro" },
+            runtimeConfig: { greeting: "from fastnode" },
             output: { dir: ".output/envs" },
             ...testConfig,
           }),
@@ -211,7 +211,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
       const res = await ctx.fetch("/about", { headers: htmlHeaders });
       expect(res.status).toBe(200);
       const body = await res.text();
-      expect(body).toContain('<p id="ssr">/about from nitro</p>');
+      expect(body).toContain('<p id="ssr">/about from fastnode</p>');
       const scripts = [...body.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]!);
       expect(scripts.length).toBeGreaterThan(0);
       for (const src of scripts) {
@@ -227,7 +227,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
       source: { entry: { index: "./src/entry-client.js" } },
       // Dynamic imports are compiled when loaded by default
       dev: { lazyCompilation: false },
-      plugins: [nitro({ serverDir: "./", ...testConfig })],
+      plugins: [fastnode({ serverDir: "./", ...testConfig })],
     });
 
     test("renders pages with the client assets", async () => {
@@ -271,8 +271,8 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
         const asset = await ctx.fetch(href);
         expect(asset.status, href).toBe(200);
       }
-      const nitroAssets = await ctx.fetch("/api/assets").then((r) => r.json());
-      expect(nitroAssets).toEqual(result.client);
+      const fastNodeAssets = await ctx.fetch("/api/assets").then((r) => r.json());
+      expect(fastNodeAssets).toEqual(result.client);
     });
   });
 
@@ -284,7 +284,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
         source: { entry: { index: "./src/entry-client.js" } },
         dev: { lazyCompilation: false },
         plugins: [
-          nitro({
+          fastnode({
             serverDir: "./",
             baseURL: "/app/",
             output: { dir: ".output/base" },
@@ -332,7 +332,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
     };
     const pluginEnvsConfig: RsbuildConfig = {
       plugins: [
-        nitro({ serverDir: "./", output: { dir: ".output/plugin" }, ...testConfig }),
+        fastnode({ serverDir: "./", output: { dir: ".output/plugin" }, ...testConfig }),
         frameworkPlugin,
       ],
     };
@@ -340,7 +340,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
       outDir: ".output/plugin",
     });
 
-    test.runIf(mode === "prod")("rsbuild preview serves the nitro build", async () => {
+    test.runIf(mode === "prod")("rsbuild preview serves the fastnode build", async () => {
       const rsbuild = await createRsbuild({
         cwd: fileURLToPath(new URL("ssr-fetch-fixture", import.meta.url)),
         config: { ...pluginEnvsConfig, logLevel: "warn", server: { port: 0, host: "127.0.0.1" } },
@@ -375,7 +375,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
       mode,
       {
         plugins: [
-          nitro({
+          fastnode({
             serverDir: "./",
             baseURL: "/app/",
             output: { dir: ".output/base" },
@@ -386,7 +386,7 @@ describe.each(["dev", "prod"] as const)("rsbuild (%s)", (mode) => {
       { outDir: ".output/base" }
     );
 
-    test("serves nitro routes under the base", async () => {
+    test("serves fastnode routes under the base", async () => {
       const res = await ctx.fetch("/app/api/hello");
       expect(res.status).toBe(200);
       expect(await res.json()).toEqual({ api: "hello" });

@@ -1,6 +1,6 @@
 function unsupported(name: string): never {
   throw new Error(
-    `[nitro] \`${name}\` from \`cloudflare:workers\` is not available during prerendering.`
+    `[fastnode] \`${name}\` from \`cloudflare:workers\` is not available during prerendering.`
   );
 }
 

@@ -4,16 +4,16 @@ import PmX from 'undocs/src/app/components/global/Pm-x.vue'
 import Reveal from './Reveal.vue'
 
 defineProps<{
-  /** Rendered as a package-manager tabbed `x` command, e.g. `create-nitro-app`. */
+  /** Rendered as a package-manager tabbed `x` command, e.g. `create-fastnode-app`. */
   command?: string
 }>()
 </script>
 
 <template>
-  <section class="border-t border-border">
+  <section class="cta-glow border-t border-border">
     <Container>
       <Reveal>
-        <div class="mx-auto max-w-2xl py-20 text-center sm:py-28">
+        <div class="mx-auto max-w-2xl py-20 text-center sm:py-32">
           <h2 class="text-heading-24 sm:text-heading-32 text-foreground text-balance">
             <slot name="title" />
           </h2>

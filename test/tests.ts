@@ -10,11 +10,11 @@ import {
   build,
   copyPublicAssets,
   createDevServer,
-  createNitro,
+  createFastNode,
   prepare,
   prerender,
-} from "nitro/builder";
-import type { Nitro, NitroConfig } from "nitro/types";
+} from "fastnode/builder";
+import type { FastNode, FastNodeConfig } from "fastnode/types";
 import { join, resolve } from "pathe";
 import { afterAll, beforeAll, describe, it } from "vitest";
 import { cloneFixtureDir, workerTmpDir } from "./_fixture.ts";
@@ -29,7 +29,7 @@ import { getEngineEnv } from "../src/config/env.ts";
 
 export interface Context {
   preset: string;
-  nitro?: Nitro;
+  fastnode?: FastNode;
   rootDir: string;
   outDir: string;
   fetch: (url: string, opts?: RequestInit) => Promise<any>;
@@ -42,7 +42,7 @@ export interface Context {
   // [key: string]: unknown;
 }
 
-// https://github.com/nitrojs/nitro/pull/1240
+// https://github.com/khulnasoft-bot/fastnode/pull/1240
 export const describeIf = (condition: boolean, title: string, factory: () => any) =>
   condition
     ? describe(title, factory)
@@ -59,13 +59,13 @@ export const getPresetTmpDir = (preset: string) => {
     return workerTmpDir(preset);
   }
 
-  return resolve(getEngineEnv().NITRO_TEST_TMP_DIR || join(tmpdir(), "nitro-tests"), preset);
+  return resolve(getEngineEnv().FASTNODE_TEST_TMP_DIR || join(tmpdir(), "fastnode-tests"), preset);
 };
 
 export async function setupTest(
   preset: string,
   opts: {
-    config?: NitroConfig;
+    config?: FastNodeConfig;
     compatibilityDate?: DateString;
     outDirSuffix?: string;
   } = {}
@@ -83,7 +83,7 @@ export async function setupTest(
 
   const ctx: Context = {
     preset,
-    isDev: preset === "nitro-dev",
+    isDev: preset === "fastnode-dev",
     isWorker: [
       "cloudflare-worker",
       "cloudflare-module",
@@ -95,11 +95,11 @@ export async function setupTest(
     rootDir,
     outDir: resolve(rootDir, presetTmpDir, ".output"),
     env: {
-      NITRO_HELLO: "world",
+      FASTNODE_HELLO: "world",
       CUSTOM_HELLO_THERE: "general",
       SECRET: "secret",
       APP_DOMAIN: "test.com",
-      NITRO_DYNAMIC: "from-env",
+      FASTNODE_DYNAMIC: "from-env",
     },
     fetch: (url, opts) =>
       fetch(new URL(url, ctx.server!.url), {
@@ -118,25 +118,25 @@ export async function setupTest(
     dev: ctx.isDev,
     rootDir: ctx.rootDir,
     runtimeConfig: {
-      nitro: {
+      fastnode: {
         envPrefix: "CUSTOM_",
       },
       hello: "",
       helloThere: "",
     },
-    buildDir: resolve(rootDir, presetTmpDir, ".nitro"),
+    buildDir: resolve(rootDir, presetTmpDir, ".fastnode"),
     serveStatic: !ctx.isDev && !ctx.isWorker,
     output: {
       dir: ctx.outDir,
     },
   });
-  const nitro = (ctx.nitro = await createNitro(config, {
+  const fastnode = (ctx.fastnode = await createFastNode(config, {
     compatibilityDate: opts.compatibilityDate || formatDate(new Date()),
   }));
 
   // Isolate the default sqlite database per preset build (defaults to `<cwd>/.data/db.sqlite`),
   // otherwise parallel test files race on the same file ("database is locked").
-  const defaultDatabase = nitro.options.database?.default;
+  const defaultDatabase = fastnode.options.database?.default;
   if (defaultDatabase?.connector === "sqlite" && !defaultDatabase.options?.path) {
     defaultDatabase.options = {
       ...defaultDatabase.options,
@@ -146,32 +146,32 @@ export async function setupTest(
 
   if (ctx.isDev) {
     // Setup development server
-    const devServer = createDevServer(ctx.nitro);
+    const devServer = createDevServer(ctx.fastnode);
     const server = await devServer.listen({ port: 0 });
     ctx.server = {
       url: server.url!,
       close: () => server.close(),
     };
-    await prepare(ctx.nitro);
+    await prepare(ctx.fastnode);
     const ready = new Promise<void>((resolve) => {
-      ctx.nitro!.hooks.hook("dev:reload", () => resolve());
+      ctx.fastnode!.hooks.hook("dev:reload", () => resolve());
     });
-    await build(ctx.nitro);
+    await build(ctx.fastnode);
     await ready;
   } else {
     // Production build
-    await prepare(nitro);
-    await copyPublicAssets(nitro);
-    await prerender(nitro);
-    await build(nitro);
+    await prepare(fastnode);
+    await copyPublicAssets(fastnode);
+    await prerender(fastnode);
+    await build(fastnode);
   }
 
   afterAll(async () => {
     if (ctx.server) {
       await ctx.server.close();
     }
-    if (ctx.nitro) {
-      await ctx.nitro.close();
+    if (ctx.fastnode) {
+      await ctx.fastnode.close();
     }
   });
 
@@ -210,7 +210,7 @@ export type CallHandler = (
   callOpts?: { binary?: boolean }
 ) => Promise<TestHandlerResult>;
 
-export function testNitro(
+export function testFastNode(
   ctx: Context,
   getHandler: () => TestHandler | Promise<TestHandler>,
   additionalTests?: (

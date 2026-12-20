@@ -2,13 +2,13 @@ import type { ConfigWatcher, ResolvedConfig } from "c12";
 import type { CompatibilityDates } from "compatx";
 import type { LogLevel } from "../_consola.ts";
 import type { PresetName } from "../../presets/index.ts";
-import type { Nitro } from "../nitro.ts";
-import type { NitroConfig, NitroConfigLayer } from "./nitro-config.ts";
-import type { NitroRuntimeConfig } from "./shared.ts";
+import type { FastNode } from "../fastnode.ts";
+import type { FastNodeConfig, FastNodeConfigLayer } from "./fastnode-config.ts";
+import type { FastNodeRuntimeConfig } from "./shared.ts";
 
-export interface NitroCoreOptions {
-  _config: NitroConfig;
-  _c12: ResolvedConfig<NitroConfig> | ConfigWatcher<NitroConfig>;
+export interface FastNodeCoreOptions {
+  _config: FastNodeConfig;
+  _c12: ResolvedConfig<FastNodeConfig> | ConfigWatcher<FastNodeConfig>;
   _cli?: {
     command?: string;
   };
@@ -20,24 +20,24 @@ export interface NitroCoreOptions {
    * added with `extends` (local directories, config files, npm packages, or
    * remote sources). Presets and inline config overrides are not included.
    */
-  layers: NitroConfigLayer[];
+  layers: FastNodeConfigLayer[];
 
   /**
    * Opt-in date for deployment provider and runtime compatibility features.
    *
-   * Providers introduce new features that Nitro presets can leverage, but
+   * Providers introduce new features that FastNode presets can leverage, but
    * some need to be explicitly opted into. Set to the latest tested date
    * in `YYYY-MM-DD` format.
    *
    * @default "latest"
-   * @see https://nitro.build/config/general#compatibilitydate
+   * @see https://fastnode.build/config/general#compatibilitydate
    */
   compatibilityDate: CompatibilityDates;
 
   /**
-   * Enables debugging nitro (build time) hooks in the console.
+   * Enables debugging fastnode (build time) hooks in the console.
    *
-   * @see https://nitro.build/config/general#debug
+   * @see https://fastnode.build/config/general#debug
    */
   debug: boolean;
 
@@ -46,10 +46,10 @@ export interface NitroCoreOptions {
    *
    * Determines how the production bundle is built and optimized for a
    * specific hosting provider or runtime. Auto-detected in known
-   * environments when not set. Use the `NITRO_PRESET` environment
+   * environments when not set. Use the `FASTNODE_PRESET` environment
    * variable as an alternative.
    *
-   * @see https://nitro.build/config/general#preset
+   * @see https://fastnode.build/config/general#preset
    */
   preset: PresetName;
 
@@ -61,7 +61,7 @@ export interface NitroCoreOptions {
    *
    * Note: This does not enable prerendering on its own — configure `prerender` options separately.
    *
-   * @see https://nitro.build/config/general#static
+   * @see https://fastnode.build/config/general#static
    */
   static: boolean;
 
@@ -70,7 +70,7 @@ export interface NitroCoreOptions {
    *
    * Defaults to `3`, or `1` when a testing environment is detected.
    *
-   * @see https://nitro.build/config/general#loglevel
+   * @see https://fastnode.build/config/general#loglevel
    * @see https://github.com/unjs/consola
    */
   logLevel: LogLevel;
@@ -79,35 +79,35 @@ export interface NitroCoreOptions {
    * Server runtime configuration accessible via `useRuntimeConfig()`.
    *
    * Values can be overridden at runtime using environment variables with
-   * the `NITRO_` prefix. An alternative prefix can be configured via
-   * `runtimeConfig.nitro.envPrefix` or `NITRO_ENV_PREFIX`.
+   * the `FASTNODE_` prefix. An alternative prefix can be configured via
+   * `runtimeConfig.fastnode.envPrefix` or `FASTNODE_ENV_PREFIX`.
    *
-   * **Note:** The `nitro` namespace is reserved for internal use.
+   * **Note:** The `fastnode` namespace is reserved for internal use.
    *
    * @example
    * ```ts
    * runtimeConfig: {
-   *   apiSecret: "default-secret", // override with NITRO_API_SECRET
+   *   apiSecret: "default-secret", // override with FASTNODE_API_SECRET
    * }
    * ```
    *
-   * @see https://nitro.build/config/general#runtimeconfig
+   * @see https://fastnode.build/config/general#runtimeconfig
    */
-  runtimeConfig: NitroRuntimeConfig;
+  runtimeConfig: FastNodeRuntimeConfig;
 
   /**
    * Project workspace root directory.
    *
    * Auto-detected from the workspace (e.g. pnpm workspace) when not set.
    *
-   * @see https://nitro.build/config/directories#workspacedir
+   * @see https://fastnode.build/config/directories#workspacedir
    */
   workspaceDir: string;
 
   /**
    * Project main root directory.
    *
-   * @see https://nitro.build/config/directories#rootdir
+   * @see https://fastnode.build/config/directories#rootdir
    */
   rootDir: string;
 
@@ -119,7 +119,7 @@ export interface NitroCoreOptions {
    * the root directory, or `"./server"` to use a `server/` subdirectory.
    *
    * @default false
-   * @see https://nitro.build/config/directories#serverdir
+   * @see https://fastnode.build/config/directories#serverdir
    */
   serverDir: string | false;
 
@@ -127,7 +127,7 @@ export interface NitroCoreOptions {
    * Additional directories to scan and auto-register files such as API
    * route handlers.
    *
-   * @see https://nitro.build/config/directories#scandirs
+   * @see https://fastnode.build/config/directories#scandirs
    */
   scanDirs: string[];
 
@@ -135,7 +135,7 @@ export interface NitroCoreOptions {
    * Directory name to scan for API route handlers.
    *
    * @default "api"
-   * @see https://nitro.build/config/directories#apidir
+   * @see https://fastnode.build/config/directories#apidir
    */
   apiDir: string;
 
@@ -143,22 +143,22 @@ export interface NitroCoreOptions {
    * Directory name to scan for route handlers.
    *
    * @default "routes"
-   * @see https://nitro.build/config/directories#routesdir
+   * @see https://fastnode.build/config/directories#routesdir
    */
   routesDir: string;
 
   /**
-   * Nitro's temporary working directory for build-related files.
+   * FastNode's temporary working directory for build-related files.
    *
-   * @default "node_modules/.nitro"
-   * @see https://nitro.build/config/directories#builddir
+   * @default "node_modules/.fastnode"
+   * @see https://fastnode.build/config/directories#builddir
    */
   buildDir: string;
 
   /**
    * Output directories for the production bundle.
    *
-   * @see https://nitro.build/config/directories#output
+   * @see https://fastnode.build/config/directories#output
    */
   output: {
     /** Production output root directory. */

@@ -2,17 +2,17 @@ import { Miniflare } from "miniflare";
 import { join } from "node:path";
 import { isWindows } from "std-env";
 import { describe, expect, test } from "vitest";
-import { nitro } from "../../src/rsbuild.ts";
+import { fastnode } from "../../src/rsbuild.ts";
 import { htmlHeaders, setupFixture, type FixtureOptions } from "./_utils.ts";
 
 const cfConfig = {
   serverDir: "./",
   preset: "cloudflare-module",
   compatibilityDate: "2026-07-01",
-  runtimeConfig: { greeting: "from nitro" },
+  runtimeConfig: { greeting: "from fastnode" },
   output: { dir: ".output/cf" },
   // Fixtures are shared with `rsbuild.test.ts` (running in parallel)
-  buildDir: "node_modules/.nitro-cf",
+  buildDir: "node_modules/.fastnode-cf",
 } as const;
 
 const fixtureOptions: FixtureOptions = {
@@ -36,7 +36,7 @@ const fixtureOptions: FixtureOptions = {
   },
 };
 
-// TODO: rspack on Windows (https://github.com/nitrojs/nitro/issues/4948)
+// TODO: rspack on Windows (https://github.com/khulnasoft-bot/fastnode/issues/4948)
 describe.skipIf(isWindows).each(["dev", "prod"] as const)("rsbuild cloudflare (%s)", (mode) => {
   describe("ssr", () => {
     const ctx = setupFixture(
@@ -45,12 +45,12 @@ describe.skipIf(isWindows).each(["dev", "prod"] as const)("rsbuild cloudflare (%
       {
         source: { entry: { index: "./src/entry-client.js" } },
         html: { template: "./index.html" },
-        plugins: [nitro(cfConfig)],
+        plugins: [fastnode(cfConfig)],
       },
       fixtureOptions
     );
 
-    test("serves nitro routes", async () => {
+    test("serves fastnode routes", async () => {
       const res = await ctx.fetch("/api/hello");
       expect(res.status).toBe(200);
       expect(await res.json()).toEqual({ api: "hello" });
@@ -60,7 +60,7 @@ describe.skipIf(isWindows).each(["dev", "prod"] as const)("rsbuild cloudflare (%
       const res = await ctx.fetch("/about", { headers: htmlHeaders });
       expect(res.status).toBe(200);
       const body = await res.text();
-      expect(body).toContain('<p id="ssr">/about from nitro</p>');
+      expect(body).toContain('<p id="ssr">/about from fastnode</p>');
       const scripts = [...body.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map((m) => m[1]!);
       expect(scripts.length).toBeGreaterThan(0);
       for (const src of scripts) {
@@ -76,7 +76,7 @@ describe.skipIf(isWindows).each(["dev", "prod"] as const)("rsbuild cloudflare (%
       mode,
       {
         source: { entry: { index: "./src/entry-client.js" } },
-        plugins: [nitro(cfConfig)],
+        plugins: [fastnode(cfConfig)],
       },
       fixtureOptions
     );

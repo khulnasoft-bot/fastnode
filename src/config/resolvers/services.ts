@@ -1,18 +1,18 @@
-import type { NitroOptions, NitroServiceConfig } from "nitro/types";
+import type { FastNodeOptions, FastNodeServiceConfig } from "fastnode/types";
 import { resolveModulePath } from "exsolve";
 import { isAbsolute, resolve } from "pathe";
 
 export const SERVICE_EXTENSIONS = [".ts", ".js", ".mts", ".mjs", ".tsx", ".jsx"];
 
-export function resolveServicesOptions(options: NitroOptions) {
+export function resolveServicesOptions(options: FastNodeOptions) {
   options.services = resolveServices(options, options.services);
 }
 
 /** Resolves the path entries of services (bare specifiers are resolved by the builder). */
 export function resolveServices(
-  options: Pick<NitroOptions, "rootDir" | "scanDirs">,
-  services: Record<string, NitroServiceConfig> | undefined
-): Record<string, NitroServiceConfig> {
+  options: Pick<FastNodeOptions, "rootDir" | "scanDirs">,
+  services: Record<string, FastNodeServiceConfig> | undefined
+): Record<string, FastNodeServiceConfig> {
   return Object.fromEntries(
     Object.entries(services || {}).map(([name, service]) => {
       if (typeof service?.entry !== "string") {
@@ -28,7 +28,7 @@ export function resolveServices(
 
 /** Resolves a service entry from the root and scan directories (with or without extension). */
 export function resolveServiceEntry(
-  options: Pick<NitroOptions, "rootDir" | "scanDirs">,
+  options: Pick<FastNodeOptions, "rootDir" | "scanDirs">,
   entry: string
 ): string {
   return (

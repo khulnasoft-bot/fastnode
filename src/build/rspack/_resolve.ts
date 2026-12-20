@@ -85,7 +85,7 @@ export class ModuleResolver {
     }
     // `require()` from bundled CommonJS gets `module.exports` (not the namespace) with Node.js
     if (id && kind === "require-call") {
-      if (this.opts.host.nitro.options.node) {
+      if (this.opts.host.fastnode.options.node) {
         return `node-commonjs ${id.startsWith("file:") ? fileURLToPath(id) : id}`;
       }
       // Externals are ES modules: the default export of a builtin is its `module.exports`. Other
@@ -117,7 +117,7 @@ export class ModuleResolver {
           return;
         }
         const importer = this.importer(opts.issuer);
-        this.opts.host.nitro.logger.warn(
+        this.opts.host.fastnode.logger.warn(
           `Could not resolve \`${request}\`${importer ? ` (imported by \`${importer}\`)` : ""}, treating it as external.`
         );
         return request;
@@ -178,7 +178,7 @@ export class ModuleResolver {
   /** Directory imports of a module resolve from (the root directory for virtual modules). */
   resolveDir(importer: string | undefined): string {
     const path = importer?.split("?")[0];
-    return path && isAbsolute(path) ? dirname(path) : this.opts.host.nitro.options.rootDir;
+    return path && isAbsolute(path) ? dirname(path) : this.opts.host.fastnode.options.rootDir;
   }
 }
 

@@ -2,13 +2,13 @@ import type { ChokidarOptions } from "chokidar";
 import type { ProxyServerOptions } from "httpxy";
 import type { RunnerName, RunnerReloadOptions } from "env-runner";
 
-export interface NitroDevOptions {
+export interface FastNodeDevOptions {
   /**
    * Whether the current build targets development mode.
    *
    * Defaults to `true` during development and `false` for production.
    *
-   * @see https://nitro.build/config/advanced#dev
+   * @see https://fastnode.build/config/advanced#dev
    */
   dev: boolean;
 
@@ -17,17 +17,17 @@ export interface NitroDevOptions {
    *
    * Defaults to `"development"` in development and `"production"` otherwise. A custom
    * name (for example `"staging"`) can be set with the `--envName` CLI flag or the
-   * `c12.envName` load option of `createNitro()`. Available in server code as
+   * `c12.envName` load option of `createFastNode()`. Available in server code as
    * `import.meta.envName`.
    *
-   * @see https://nitro.build/docs/configuration#environment-specific-config
+   * @see https://fastnode.build/docs/configuration#environment-specific-config
    */
   envName: string;
 
   /**
    * Development server options.
    *
-   * @see https://nitro.build/config/dev#devserver
+   * @see https://fastnode.build/config/dev#devserver
    */
   devServer: {
     /** Port number for the dev server. */
@@ -60,7 +60,7 @@ export interface NitroDevOptions {
   /**
    * File watcher options for development mode.
    *
-   * @see https://nitro.build/config/dev#watchoptions
+   * @see https://fastnode.build/config/dev#watchoptions
    * @see https://github.com/paulmillr/chokidar
    */
   watchOptions: ChokidarOptions;
@@ -78,7 +78,7 @@ export interface NitroDevOptions {
    * }
    * ```
    *
-   * @see https://nitro.build/config/dev#devproxy
+   * @see https://fastnode.build/config/dev#devproxy
    * @see https://github.com/unjs/httpxy
    */
   devProxy: Record<string, string | ProxyServerOptions>;
@@ -86,7 +86,7 @@ export interface NitroDevOptions {
   /**
    * Build logging behavior.
    *
-   * @see https://nitro.build/config/general#logging
+   * @see https://fastnode.build/config/general#logging
    */
   logging: {
     /** Report compressed bundle sizes after build. */

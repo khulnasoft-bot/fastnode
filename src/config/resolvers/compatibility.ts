@@ -1,6 +1,6 @@
-import type { NitroOptions } from "nitro/types";
+import type { FastNodeOptions } from "fastnode/types";
 import { resolveCompatibilityDatesFromEnv } from "compatx";
 
-export async function resolveCompatibilityOptions(options: NitroOptions) {
+export async function resolveCompatibilityOptions(options: FastNodeOptions) {
   options.compatibilityDate = resolveCompatibilityDatesFromEnv(options.compatibilityDate);
 }

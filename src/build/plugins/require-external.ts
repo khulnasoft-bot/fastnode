@@ -2,22 +2,22 @@ import type { Plugin, ResolvedId } from "rollup";
 import { fileURLToPath } from "node:url";
 
 /** External id the Vite service environments import to `require()` a dependency lazily. */
-export const REQUIRE_EXTERNAL_PREFIX = "nitro-require-external:";
+export const REQUIRE_EXTERNAL_PREFIX = "fastnode-require-external:";
 
-const LOADER_PREFIX = "\0nitro-require-loader:";
+const LOADER_PREFIX = "\0fastnode-require-loader:";
 
 /**
- * Resolves a `nitro-require-external:<id>` import (emitted by the Vite service environments, see
+ * Resolves a `fastnode-require-external:<id>` import (emitted by the Vite service environments, see
  * `vite/_require-externals.ts`) to a function that calls `require("<id>")`, so the dependency is
  * resolved like any other import of the build and only evaluated when the function is called.
  */
 export function requireExternal(): Plugin {
   const loaders = new Map<string, { dep: string; resolved: ResolvedId }>();
   return {
-    name: "nitro:require-external",
+    name: "fastnode:require-external",
     resolveId: {
       order: "pre",
-      filter: { id: /^nitro-require-external:/ },
+      filter: { id: /^fastnode-require-external:/ },
       async handler(id, importer) {
         // The `require()` of the loader itself
         if (importer?.startsWith(LOADER_PREFIX)) {
@@ -40,7 +40,7 @@ export function requireExternal(): Plugin {
       },
     },
     load: {
-      filter: { id: /^\0nitro-require-loader:/ },
+      filter: { id: /^\0fastnode-require-loader:/ },
       handler(id) {
         const loader = loaders.get(id);
         if (loader) {

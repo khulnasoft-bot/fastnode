@@ -1,11 +1,11 @@
-import type { Nitro } from "nitro/types";
+import type { FastNode } from "fastnode/types";
 import type { ViteDevServer } from "vite";
-import type { NitroPluginContext } from "./types.ts";
+import type { FastNodePluginContext } from "./types.ts";
 import type { FetchableDevEnvironment } from "./dev.ts";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, join, relative } from "pathe";
 
-const RENDERER_TEMPLATE_ID = "#nitro/virtual/renderer-template";
+const RENDERER_TEMPLATE_ID = "#fastnode/virtual/renderer-template";
 
 // Backstop for a worker that does not answer (e.g. restarting): the request is dispatched anyway.
 const INVALIDATE_ACK_TIMEOUT = 5000;
@@ -21,12 +21,12 @@ const INVALIDATE_ACK_TIMEOUT = 5000;
  * request is dispatched. Requests to other routes are never delayed.
  */
 export function setupDevPageTemplate(
-  ctx: NitroPluginContext,
+  ctx: FastNodePluginContext,
   server: ViteDevServer,
-  nitroEnv: FetchableDevEnvironment
+  fastNodeEnv: FetchableDevEnvironment
 ): { sync: (req: Request) => Promise<void>; close: () => void } {
-  const nitro = ctx.nitro!;
-  const template = nitro.options.renderer?.template;
+  const fastnode = ctx.fastnode!;
+  const template = fastnode.options.renderer?.template;
 
   // HTML compiled into the module
   let compiledHTML: string | undefined;
@@ -46,15 +46,15 @@ export function setupDevPageTemplate(
         (await server.transformIndexHtml(_htmlTemplateURL(template, server.config.root), html))
       );
     } catch (error) {
-      nitro.logger.warn("Failed to transform HTML via Vite:", error);
+      fastnode.logger.warn("Failed to transform HTML via Vite:", error);
       // Transformed again by the next page request
       stale = true;
       return html;
     }
   };
 
-  nitro._pageTemplate = {
-    ...nitro._pageTemplate,
+  fastnode._pageTemplate = {
+    ...fastnode._pageTemplate,
     html: async () => (compiledHTML ??= await transformHTML()),
   };
 
@@ -67,7 +67,7 @@ export function setupDevPageTemplate(
     stale = true;
   });
 
-  const invalidator = createModuleInvalidator(nitroEnv);
+  const invalidator = createModuleInvalidator(fastNodeEnv);
 
   const sync = async () => {
     const html = await transformHTML();
@@ -76,9 +76,9 @@ export function setupDevPageTemplate(
     }
     compiledHTML = html;
     // A module not loaded yet is rendered with the new HTML when imported
-    const mod = nitroEnv.moduleGraph.getModuleById(RENDERER_TEMPLATE_ID);
+    const mod = fastNodeEnv.moduleGraph.getModuleById(RENDERER_TEMPLATE_ID);
     if (mod) {
-      nitroEnv.moduleGraph.invalidateModule(mod);
+      fastNodeEnv.moduleGraph.invalidateModule(mod);
       await invalidator.invalidate(RENDERER_TEMPLATE_ID);
     }
   };
@@ -100,7 +100,7 @@ export function setupDevPageTemplate(
           // invalidating the module again even if the HTML is the same
           stale = true;
           compiledHTML = undefined;
-          nitro.logger.error("Failed to update the page template:", error);
+          fastnode.logger.error("Failed to update the page template:", error);
         });
     }
     return queued;
@@ -109,7 +109,7 @@ export function setupDevPageTemplate(
   const bundledDev = !!server.environments.client.bundledDev;
   return {
     sync: (req) => {
-      const page = _pageRequest(nitro, req);
+      const page = _pageRequest(fastnode, req);
       if (!page) {
         return Promise.resolve();
       }
@@ -127,14 +127,14 @@ export function setupDevPageTemplate(
  * messages are not ordered with each other (workerd), so requests depending on the invalidation
  * wait for the acknowledgement of the worker.
  */
-function createModuleInvalidator(nitroEnv: FetchableDevEnvironment) {
+function createModuleInvalidator(fastNodeEnv: FetchableDevEnvironment) {
   const pending = new Map<string, () => void>();
   const onMessage = (message: any) => {
-    if (message?.type === "custom" && message.event === "nitro:invalidated") {
+    if (message?.type === "custom" && message.event === "fastnode:invalidated") {
       pending.get(message.data?.id)?.();
     }
   };
-  nitroEnv.devServer.onMessage(onMessage);
+  fastNodeEnv.devServer.onMessage(onMessage);
   let counter = 0;
   return {
     invalidate: (moduleId: string) =>
@@ -147,14 +147,14 @@ function createModuleInvalidator(nitroEnv: FetchableDevEnvironment) {
           resolve();
         }
         pending.set(id, done);
-        nitroEnv.devServer.sendMessage({
+        fastNodeEnv.devServer.sendMessage({
           type: "custom",
-          event: "nitro:invalidate",
-          data: { id, env: nitroEnv.name, moduleId },
+          event: "fastnode:invalidate",
+          data: { id, env: fastNodeEnv.name, moduleId },
         });
       }),
     close: () => {
-      nitroEnv.devServer.offMessage(onMessage);
+      fastNodeEnv.devServer.offMessage(onMessage);
       for (const done of [...pending.values()]) {
         done();
       }
@@ -166,12 +166,12 @@ function createModuleInvalidator(nitroEnv: FetchableDevEnvironment) {
  * Whether a request is routed to the page renderer: `document` for navigations (and requests
  * accepting HTML), `other` for the rest (e.g. `fetch()` calls), `undefined` for other routes.
  */
-function _pageRequest(nitro: Nitro, req: Request): "document" | "other" | undefined {
+function _pageRequest(fastnode: FastNode, req: Request): "document" | "other" | undefined {
   if (req.method !== "GET" && req.method !== "HEAD") {
     return;
   }
-  const match = nitro.routing.routes.match("GET", new URL(req.url).pathname);
-  const handler = nitro.options.renderer?.handler;
+  const match = fastnode.routing.routes.match("GET", new URL(req.url).pathname);
+  const handler = fastnode.options.renderer?.handler;
   if (![match].flat().some((h) => h?.handler === handler)) {
     return;
   }

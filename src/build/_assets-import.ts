@@ -15,19 +15,19 @@ export type ImportAssetsResult = AssetsResult & {
 };
 
 /** Provides `mergeAssets()` to the generated `?assets` modules. */
-export const ASSETS_RUNTIME_ID = "virtual:nitro-assets/runtime";
+export const ASSETS_RUNTIME_ID = "virtual:fastnode-assets/runtime";
 
 /** Resolved id of the `?assets` imports of client environments. */
-export const ASSETS_EMPTY_ID = "\0virtual:nitro-assets/empty";
+export const ASSETS_EMPTY_ID = "\0virtual:fastnode-assets/empty";
 
 /**
  * Imported by the `?assets` modules of server builds (`__assets_manifest[env][key]`), kept external
  * and rewritten to the relative path of {@link ASSETS_MANIFEST_FILE}.
  */
-export const ASSETS_MANIFEST_ID = "virtual:nitro-assets/manifest";
+export const ASSETS_MANIFEST_ID = "virtual:fastnode-assets/manifest";
 
 /** Written next to the server chunks importing {@link ASSETS_MANIFEST_ID}. */
-export const ASSETS_MANIFEST_FILE = "__nitro_assets_manifest.js";
+export const ASSETS_MANIFEST_FILE = "__fastnode_assets_manifest.js";
 
 export const EMPTY_ASSETS: AssetsResult = { js: [], css: [] };
 
@@ -70,10 +70,10 @@ export function serializeAssetsManifest(
   const json = JSON.stringify(
     manifest,
     (_key, v) =>
-      v instanceof RuntimeURL ? `__nitro_assets_runtime_${runtimes.push(v.code) - 1}__` : v,
+      v instanceof RuntimeURL ? `__fastnode_assets_runtime_${runtimes.push(v.code) - 1}__` : v,
     2
   );
-  return `export default ${json.replace(/"__nitro_assets_runtime_(\d+)__"/g, (_, i) => runtimes[Number(i)]!)};\n`;
+  return `export default ${json.replace(/"__fastnode_assets_runtime_(\d+)__"/g, (_, i) => runtimes[Number(i)]!)};\n`;
 }
 
 export function parseIdQuery(id: string): {

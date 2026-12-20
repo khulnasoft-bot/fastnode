@@ -8,22 +8,22 @@ import type {
   Plugin as VitePlugin,
 } from "vite";
 import type { InputOption } from "rollup";
-import type { NitroPluginConfig, NitroPluginContext } from "./types.ts";
+import type { FastNodePluginConfig, FastNodePluginContext } from "./types.ts";
 import { normalizeAliases, resolveAlias } from "pathe/utils";
 import { escapeRegExp } from "../../utils/regex.ts";
 import { defu } from "defu";
-import type { Nitro, NitroConfig } from "nitro/types";
+import type { FastNode, FastNodeConfig } from "fastnode/types";
 import { resolveServices } from "../../config/resolvers/services.ts";
 import { importVite, viteImportOptions } from "./_import.ts";
 import { getEngineEnv } from "../../config/env.ts";
 
-const debug = getEngineEnv().NITRO_DEBUG
-  ? (...args: any[]) => console.log("[nitro]", ...args)
+const debug = getEngineEnv().FASTNODE_DEBUG
+  ? (...args: any[]) => console.log("[fastnode]", ...args)
   : () => {};
 
 export { debug };
 
-export function createContext(pluginConfig: NitroPluginConfig): NitroPluginContext {
+export function createContext(pluginConfig: FastNodePluginConfig): FastNodePluginContext {
   return {
     pluginConfig,
     services: {},
@@ -32,33 +32,33 @@ export function createContext(pluginConfig: NitroPluginConfig): NitroPluginConte
 }
 
 /**
- * The dev environments and module runner are created from the `vite` Nitro imports, which has
+ * The dev environments and module runner are created from the `vite` FastNode imports, which has
  * to be the one running the dev server (in a monorepo, another version can be hoisted next to
  * the app).
  */
-export async function checkViteVersion(ctx: NitroPluginContext, runningVersion?: string) {
-  const nitro = useNitro(ctx);
-  const { version } = await importVite(viteImportOptions(nitro));
+export async function checkViteVersion(ctx: FastNodePluginContext, runningVersion?: string) {
+  const fastnode = useFastNode(ctx);
+  const { version } = await importVite(viteImportOptions(fastnode));
   if (runningVersion && version !== runningVersion) {
-    nitro.logger.warn(
-      `Nitro resolved \`vite@${version}\` but \`vite@${runningVersion}\` is running. ` +
+    fastnode.logger.warn(
+      `FastNode resolved \`vite@${version}\` but \`vite@${runningVersion}\` is running. ` +
         `Set the \`vite.path\` option to the running \`vite\` package (e.g. \`import.meta.resolve("vite")\`).`
     );
   }
 }
 
-export function useNitro(ctx: NitroPluginContext) {
-  if (!ctx.nitro) {
-    throw new Error("Nitro instance is not initialized yet.");
+export function useFastNode(ctx: FastNodePluginContext) {
+  if (!ctx.fastnode) {
+    throw new Error("FastNode instance is not initialized yet.");
   }
-  return ctx.nitro;
+  return ctx.fastnode;
 }
 
-export function nitroEnvAliases(_aliases: Record<string, string>, keys: string[]): VitePlugin {
+export function fastNodeEnvAliases(_aliases: Record<string, string>, keys: string[]): VitePlugin {
   const aliases = normalizeAliases(_aliases);
   const keysRE = keys.map((key) => escapeRegExp(key.replace(/\/$/, ""))).join("|");
   return {
-    name: "nitro:env-aliases",
+    name: "fastnode:env-aliases",
     resolveId: {
       order: "pre",
       filter: { id: new RegExp(`^(?:${keysRE})(?:/|$)`) },
@@ -170,12 +170,15 @@ export async function flattenPlugins(
   });
 }
 
-export function applyInlineViteOptions(nitro: Nitro, nitroConfig: NitroConfig) {
-  if (nitroConfig.vite) {
-    nitro.options.vite = defu(nitroConfig.vite, nitro.options.vite);
+export function applyInlineViteOptions(fastnode: FastNode, fastNodeConfig: FastNodeConfig) {
+  if (fastNodeConfig.vite) {
+    fastnode.options.vite = defu(fastNodeConfig.vite, fastnode.options.vite);
   }
-  if (nitroConfig.services) {
-    Object.assign(nitro.options.services, resolveServices(nitro.options, nitroConfig.services));
+  if (fastNodeConfig.services) {
+    Object.assign(
+      fastnode.options.services,
+      resolveServices(fastnode.options, fastNodeConfig.services)
+    );
   }
 }
 

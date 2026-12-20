@@ -130,7 +130,7 @@ async function renderFileUrls(
 
 /**
  * Bun writes the sources of source maps relative to the working directory, and virtual modules
- * in its namespace: they are namespaced as `virtual:<id>` instead (same as `nitro:sourcemap`).
+ * in its namespace: they are namespaced as `virtual:<id>` instead (same as `fastnode:sourcemap`).
  */
 function relocateSources(container: PluginContainer, code: string, dir: string): string {
   const map = JSON.parse(code) as { sources?: string[] };

@@ -7,8 +7,8 @@ export type DatabaseConnectionName = "default" | (string & {});
 /**
  * Database connection configuration specifying a db0 connector and options.
  *
- * @see https://nitro.build/config/storage#database
- * @see https://nitro.build/docs/database
+ * @see https://fastnode.build/config/storage#database
+ * @see https://fastnode.build/docs/database
  */
 export type DatabaseConnectionConfig = [DatabaseConnectorName] extends [never]
   ? { connector: string; options?: Record<string, JsonValue> }

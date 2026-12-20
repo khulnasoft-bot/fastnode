@@ -1,4 +1,4 @@
-import type { BunConfig, Nitro } from "nitro/types";
+import type { BunConfig, FastNode } from "fastnode/types";
 import { basename, join, resolve } from "pathe";
 import { debounce } from "perfect-debounce";
 import { formatCompatibilityDate } from "compatx";
@@ -8,13 +8,13 @@ import type { PluginContainer } from "./_plugins.ts";
 import { bundle } from "./_bundle.ts";
 import { isFile } from "./_hooks.ts";
 
-export async function watchDev(nitro: Nitro, config: BunConfig, container: PluginContainer) {
-  const entry = resolve(nitro.options.output.serverDir, "index.mjs");
-  const watchOptions = { ...nitro.options.watchOptions, ignoreInitial: true };
+export async function watchDev(fastnode: FastNode, config: BunConfig, container: PluginContainer) {
+  const entry = resolve(fastnode.options.output.serverDir, "index.mjs");
+  const watchOptions = { ...fastnode.options.watchOptions, ignoreInitial: true };
 
   // `Bun.build` has no watch mode: modules of the last build are watched to rebuild
   const watchedFiles = new Set<string>();
-  const modulesWatcher = createWatcher(nitro, [], watchOptions).on("all", (event) => {
+  const modulesWatcher = createWatcher(fastnode, [], watchOptions).on("all", (event) => {
     if (event === "add" || event === "change" || event === "unlink") {
       rebuild();
     }
@@ -38,24 +38,24 @@ export async function watchDev(nitro: Nitro, config: BunConfig, container: Plugi
     }
     const start = Date.now();
     try {
-      await nitro.hooks.callHook("dev:start");
+      await fastnode.hooks.callHook("dev:start");
       if (rescan) {
-        await scanHandlers(nitro);
-        nitro.routing.sync();
+        await scanHandlers(fastnode);
+        fastnode.routing.sync();
         rescan = false;
       }
-      const { inputs } = await bundle(nitro, config, container);
+      const { inputs } = await bundle(fastnode, config, container);
       watch(inputs);
-      await nitro.hooks.callHook("compiled", nitro);
-      if (nitro.options.logging.buildSuccess) {
-        nitro.logger.success(`Server built in ${Date.now() - start}ms`);
+      await fastnode.hooks.callHook("compiled", fastnode);
+      if (fastnode.options.logging.buildSuccess) {
+        fastnode.logger.success(`Server built in ${Date.now() - start}ms`);
       }
-      await nitro.hooks.callHook("dev:reload", { entry });
+      await fastnode.hooks.callHook("dev:reload", { entry });
     } catch (error) {
       // Files with errors may not be part of the last successful build (e.g. a new import)
       watch(errorFiles(error));
-      nitro.logger.error(error);
-      await nitro.hooks.callHook("dev:error", error);
+      fastnode.logger.error(error);
+      await fastnode.hooks.callHook("dev:error", error);
     }
   });
   const reload = () => {
@@ -63,9 +63,9 @@ export async function watchDev(nitro: Nitro, config: BunConfig, container: Plugi
     return rebuild();
   };
 
-  const scanDirs = nitro.options.scanDirs.flatMap((dir) => [
-    join(dir, nitro.options.apiDir || "api"),
-    join(dir, nitro.options.routesDir || "routes"),
+  const scanDirs = fastnode.options.scanDirs.flatMap((dir) => [
+    join(dir, fastnode.options.apiDir || "api"),
+    join(dir, fastnode.options.routesDir || "routes"),
     join(dir, "middleware"),
     join(dir, "plugins"),
     join(dir, "modules"),
@@ -73,7 +73,7 @@ export async function watchDev(nitro: Nitro, config: BunConfig, container: Plugi
   ]);
 
   const watchReloadEvents = new Set(["add", "addDir", "unlink", "unlinkDir"]);
-  const scanDirsWatcher = createWatcher(nitro, scanDirs, watchOptions).on("all", (event) => {
+  const scanDirsWatcher = createWatcher(fastnode, scanDirs, watchOptions).on("all", (event) => {
     if (watchReloadEvents.has(event)) {
       reload();
     } else if (event === "change") {
@@ -83,7 +83,7 @@ export async function watchDev(nitro: Nitro, config: BunConfig, container: Plugi
   });
 
   const serverEntryRe = /^server\.[mc]?[jt]sx?$/;
-  const rootDirWatcher = createWatcher(nitro, nitro.options.rootDir, {
+  const rootDirWatcher = createWatcher(fastnode, fastnode.options.rootDir, {
     ...watchOptions,
     depth: 0,
   }).on("all", (event, path) => {
@@ -92,17 +92,17 @@ export async function watchDev(nitro: Nitro, config: BunConfig, container: Plugi
     }
   });
 
-  nitro.hooks.hook("close", () => {
+  fastnode.hooks.hook("close", () => {
     closed = true;
     modulesWatcher.close();
     scanDirsWatcher.close();
     rootDirWatcher.close();
   });
 
-  nitro.hooks.hook("build:reload", () => reload());
+  fastnode.hooks.hook("build:reload", () => reload());
 
-  nitro.logger.info(
-    `Starting dev watcher (builder: \`bun\`, preset: \`${nitro.options.preset}\`, compatibility date: \`${formatCompatibilityDate(nitro.options.compatibilityDate)}\`)`
+  fastnode.logger.info(
+    `Starting dev watcher (builder: \`bun\`, preset: \`${fastnode.options.preset}\`, compatibility date: \`${formatCompatibilityDate(fastnode.options.compatibilityDate)}\`)`
   );
 
   await reload();

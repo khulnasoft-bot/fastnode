@@ -4,12 +4,12 @@ import { dirname, join } from "pathe";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { scanHandlers } from "../../../src/scanner/handlers.ts";
 import { scanAndSyncOptions } from "../../../src/scanner/sync.ts";
-import type { Nitro, NitroConfig } from "nitro/types";
+import type { FastNode, FastNodeConfig } from "fastnode/types";
 
 let dir: string;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), "nitro-scan-sync-"));
+  dir = mkdtempSync(join(tmpdir(), "fastnode-scan-sync-"));
 });
 
 afterEach(() => {
@@ -27,7 +27,7 @@ function remove(path: string) {
   rmSync(file(path));
 }
 
-function createNitro(options: Partial<NitroConfig> = {}) {
+function createFastNode(options: Partial<FastNodeConfig> = {}) {
   return {
     options: {
       scanDirs: [dir],
@@ -40,30 +40,34 @@ function createNitro(options: Partial<NitroConfig> = {}) {
     },
     logger: console,
     routing: { sync: () => {} },
-  } as unknown as Nitro;
+  } as unknown as FastNode;
 }
 
 describe("scan: plugins sync", () => {
   it("adds scanned plugins in scan order after config plugins", async () => {
     write("plugins/b.ts");
     write("plugins/a.ts");
-    const nitro = createNitro({ plugins: ["config"] });
-    await scanAndSyncOptions(nitro);
-    expect(nitro.options.plugins).toEqual(["config", file("plugins/a.ts"), file("plugins/b.ts")]);
+    const fastnode = createFastNode({ plugins: ["config"] });
+    await scanAndSyncOptions(fastnode);
+    expect(fastnode.options.plugins).toEqual([
+      "config",
+      file("plugins/a.ts"),
+      file("plugins/b.ts"),
+    ]);
   });
 
   it("keeps added plugins in scan order before module plugins", async () => {
     write("plugins/b.ts");
     write("plugins/d.ts");
-    const nitro = createNitro({ plugins: ["config"] });
-    await scanAndSyncOptions(nitro);
-    nitro.options.plugins.push("module");
+    const fastnode = createFastNode({ plugins: ["config"] });
+    await scanAndSyncOptions(fastnode);
+    fastnode.options.plugins.push("module");
 
     write("plugins/c.ts");
     write("plugins/a.ts");
     write("plugins/e.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.plugins).toEqual([
+    await scanHandlers(fastnode);
+    expect(fastnode.options.plugins).toEqual([
       "config",
       ...["a", "b", "c", "d", "e"].map((name) => file(`plugins/${name}.ts`)),
       "module",
@@ -71,58 +75,58 @@ describe("scan: plugins sync", () => {
   });
 
   it("appends a plugin when no other scanned plugin is registered", async () => {
-    const nitro = createNitro({ plugins: ["config"] });
-    await scanAndSyncOptions(nitro);
-    nitro.options.plugins.push("module");
+    const fastnode = createFastNode({ plugins: ["config"] });
+    await scanAndSyncOptions(fastnode);
+    fastnode.options.plugins.push("module");
 
     write("plugins/a.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.plugins).toEqual(["config", "module", file("plugins/a.ts")]);
+    await scanHandlers(fastnode);
+    expect(fastnode.options.plugins).toEqual(["config", "module", file("plugins/a.ts")]);
   });
 
   it("removes deleted plugins and restores them in place when re-added", async () => {
     write("plugins/a.ts");
     write("plugins/b.ts");
-    const nitro = createNitro({ plugins: ["config"] });
-    await scanAndSyncOptions(nitro);
-    nitro.options.plugins.push("module");
-    const initial = [...nitro.options.plugins];
+    const fastnode = createFastNode({ plugins: ["config"] });
+    await scanAndSyncOptions(fastnode);
+    fastnode.options.plugins.push("module");
+    const initial = [...fastnode.options.plugins];
 
     remove("plugins/a.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.plugins).toEqual(["config", file("plugins/b.ts"), "module"]);
+    await scanHandlers(fastnode);
+    expect(fastnode.options.plugins).toEqual(["config", file("plugins/b.ts"), "module"]);
 
     write("plugins/a.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.plugins).toEqual(initial);
+    await scanHandlers(fastnode);
+    expect(fastnode.options.plugins).toEqual(initial);
 
     remove("plugins/a.ts");
     remove("plugins/b.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.plugins).toEqual(["config", "module"]);
+    await scanHandlers(fastnode);
+    expect(fastnode.options.plugins).toEqual(["config", "module"]);
   });
 
   it("does not re-add a scanned plugin removed by a module", async () => {
     write("plugins/a.ts");
     write("plugins/b.ts");
-    const nitro = createNitro();
-    await scanAndSyncOptions(nitro);
-    nitro.options.plugins = nitro.options.plugins.filter((p) => p !== file("plugins/a.ts"));
+    const fastnode = createFastNode();
+    await scanAndSyncOptions(fastnode);
+    fastnode.options.plugins = fastnode.options.plugins.filter((p) => p !== file("plugins/a.ts"));
 
     write("plugins/c.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.plugins).toEqual([file("plugins/b.ts"), file("plugins/c.ts")]);
+    await scanHandlers(fastnode);
+    expect(fastnode.options.plugins).toEqual([file("plugins/b.ts"), file("plugins/c.ts")]);
   });
 
   it("leaves plugins from config alone", async () => {
     write("plugins/a.ts");
-    const nitro = createNitro({ plugins: [file("plugins/a.ts"), "config"] });
-    await scanAndSyncOptions(nitro);
-    expect(nitro.options.plugins).toEqual([file("plugins/a.ts"), "config"]);
+    const fastnode = createFastNode({ plugins: [file("plugins/a.ts"), "config"] });
+    await scanAndSyncOptions(fastnode);
+    expect(fastnode.options.plugins).toEqual([file("plugins/a.ts"), "config"]);
 
     remove("plugins/a.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.plugins).toEqual([file("plugins/a.ts"), "config"]);
+    await scanHandlers(fastnode);
+    expect(fastnode.options.plugins).toEqual([file("plugins/a.ts"), "config"]);
   });
 });
 
@@ -130,59 +134,59 @@ describe("scan: tasks sync", () => {
   it("adds, removes and re-adds scanned tasks", async () => {
     write("tasks/a.ts");
     write("tasks/db/migrate.ts");
-    const nitro = createNitro({ tasks: { config: { handler: "config" } } });
-    await scanAndSyncOptions(nitro);
-    expect(nitro.options.tasks).toEqual({
+    const fastnode = createFastNode({ tasks: { config: { handler: "config" } } });
+    await scanAndSyncOptions(fastnode);
+    expect(fastnode.options.tasks).toEqual({
       config: { handler: "config" },
       a: { handler: file("tasks/a.ts"), description: "" },
       "db:migrate": { handler: file("tasks/db/migrate.ts"), description: "" },
     });
 
     remove("tasks/a.ts");
-    await scanHandlers(nitro);
-    expect(Object.keys(nitro.options.tasks)).toEqual(["config", "db:migrate"]);
+    await scanHandlers(fastnode);
+    expect(Object.keys(fastnode.options.tasks)).toEqual(["config", "db:migrate"]);
 
     write("tasks/a.ts");
     write("tasks/b.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.tasks.a).toEqual({ handler: file("tasks/a.ts"), description: "" });
-    expect(nitro.options.tasks.b).toEqual({ handler: file("tasks/b.ts"), description: "" });
+    await scanHandlers(fastnode);
+    expect(fastnode.options.tasks.a).toEqual({ handler: file("tasks/a.ts"), description: "" });
+    expect(fastnode.options.tasks.b).toEqual({ handler: file("tasks/b.ts"), description: "" });
   });
 
   it("does nothing without `experimental.tasks`", async () => {
     write("tasks/a.ts");
-    const nitro = createNitro({ experimental: { tasks: false } });
-    await scanAndSyncOptions(nitro);
-    await scanHandlers(nitro);
-    expect(nitro.options.tasks).toEqual({});
+    const fastnode = createFastNode({ experimental: { tasks: false } });
+    await scanAndSyncOptions(fastnode);
+    await scanHandlers(fastnode);
+    expect(fastnode.options.tasks).toEqual({});
   });
 
   it("leaves config tasks with a handler alone", async () => {
     write("tasks/a.ts");
-    const nitro = createNitro({ tasks: { a: { handler: "config" } } });
-    await scanAndSyncOptions(nitro);
-    expect(nitro.options.tasks).toEqual({ a: { handler: "config" } });
+    const fastnode = createFastNode({ tasks: { a: { handler: "config" } } });
+    await scanAndSyncOptions(fastnode);
+    expect(fastnode.options.tasks).toEqual({ a: { handler: "config" } });
 
     remove("tasks/a.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.tasks).toEqual({ a: { handler: "config" } });
+    await scanHandlers(fastnode);
+    expect(fastnode.options.tasks).toEqual({ a: { handler: "config" } });
   });
 
   it("only fills and removes the handler of config tasks without one", async () => {
     write("tasks/a.ts");
-    const nitro = createNitro({ tasks: { a: { description: "config" } } });
-    await scanAndSyncOptions(nitro);
-    expect(nitro.options.tasks).toEqual({
+    const fastnode = createFastNode({ tasks: { a: { description: "config" } } });
+    await scanAndSyncOptions(fastnode);
+    expect(fastnode.options.tasks).toEqual({
       a: { description: "config", handler: file("tasks/a.ts") },
     });
 
     remove("tasks/a.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.tasks).toEqual({ a: { description: "config" } });
+    await scanHandlers(fastnode);
+    expect(fastnode.options.tasks).toEqual({ a: { description: "config" } });
 
     write("tasks/a.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.tasks).toEqual({
+    await scanHandlers(fastnode);
+    expect(fastnode.options.tasks).toEqual({
       a: { description: "config", handler: file("tasks/a.ts") },
     });
   });
@@ -190,59 +194,59 @@ describe("scan: tasks sync", () => {
   it("keeps scanned tasks changed by a module", async () => {
     write("tasks/a.ts");
     write("tasks/b.ts");
-    const nitro = createNitro();
-    await scanAndSyncOptions(nitro);
-    nitro.options.tasks.a.description = "module";
+    const fastnode = createFastNode();
+    await scanAndSyncOptions(fastnode);
+    fastnode.options.tasks.a.description = "module";
 
     remove("tasks/a.ts");
     remove("tasks/b.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.tasks).toEqual({ a: { description: "module" } });
+    await scanHandlers(fastnode);
+    expect(fastnode.options.tasks).toEqual({ a: { description: "module" } });
   });
 
   it("does not re-add a scanned task removed by a module", async () => {
     write("tasks/a.ts");
-    const nitro = createNitro();
-    await scanAndSyncOptions(nitro);
-    delete nitro.options.tasks.a;
+    const fastnode = createFastNode();
+    await scanAndSyncOptions(fastnode);
+    delete fastnode.options.tasks.a;
 
     write("tasks/b.ts");
-    await scanHandlers(nitro);
-    expect(Object.keys(nitro.options.tasks)).toEqual(["b"]);
+    await scanHandlers(fastnode);
+    expect(Object.keys(fastnode.options.tasks)).toEqual(["b"]);
   });
 
   it("falls back to the same task of another scan dir", async () => {
     write("layer/tasks/a.ts");
     write("tasks/a.ts");
-    const nitro = createNitro({ scanDirs: [dir, join(dir, "layer")] });
-    await scanAndSyncOptions(nitro);
-    expect(nitro.options.tasks.a.handler).toBe(file("tasks/a.ts"));
+    const fastnode = createFastNode({ scanDirs: [dir, join(dir, "layer")] });
+    await scanAndSyncOptions(fastnode);
+    expect(fastnode.options.tasks.a.handler).toBe(file("tasks/a.ts"));
 
     remove("tasks/a.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.tasks).toEqual({
+    await scanHandlers(fastnode);
+    expect(fastnode.options.tasks).toEqual({
       a: { handler: file("layer/tasks/a.ts"), description: "" },
     });
 
     remove("layer/tasks/a.ts");
-    await scanHandlers(nitro);
-    expect(nitro.options.tasks).toEqual({});
+    await scanHandlers(fastnode);
+    expect(fastnode.options.tasks).toEqual({});
   });
 
   it("does not treat inherited keys as existing tasks", async () => {
     write("tasks/constructor.ts");
-    const nitro = createNitro();
-    await scanAndSyncOptions(nitro);
-    expect(Object.hasOwn(nitro.options.tasks, "constructor")).toBe(true);
-    expect(nitro.options.tasks.constructor).toEqual({
+    const fastnode = createFastNode();
+    await scanAndSyncOptions(fastnode);
+    expect(Object.hasOwn(fastnode.options.tasks, "constructor")).toBe(true);
+    expect(fastnode.options.tasks.constructor).toEqual({
       handler: file("tasks/constructor.ts"),
       description: "",
     });
     expect(Object.hasOwn(Object, "handler")).toBe(false);
 
     remove("tasks/constructor.ts");
-    await scanHandlers(nitro);
-    expect(Object.hasOwn(nitro.options.tasks, "constructor")).toBe(false);
+    await scanHandlers(fastnode);
+    expect(Object.hasOwn(fastnode.options.tasks, "constructor")).toBe(false);
     expect(Object.hasOwn(Object, "handler")).toBe(false);
   });
 });

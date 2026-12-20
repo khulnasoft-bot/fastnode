@@ -1,5 +1,5 @@
-import { useRuntimeConfig } from "nitro/runtime-config";
-import { fetchService } from "nitro/services";
+import { useRuntimeConfig } from "fastnode/runtime-config";
+import { fetchService } from "fastnode/services";
 
 export default {
   async fetch(req) {

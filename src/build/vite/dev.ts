@@ -1,4 +1,4 @@
-import type { NitroPluginContext } from "./types.ts";
+import type { FastNodePluginContext } from "./types.ts";
 import type { DevEnvironment, DevEnvironmentContext, ResolvedConfig, ViteDevServer } from "vite";
 import type { FetchFunctionOptions, FetchResult } from "vite/module-runner";
 import type { RunnerRPCHooks, UpgradeContext } from "env-runner";
@@ -21,7 +21,7 @@ import { _isWorkerdRunner } from "./env.ts";
 import { setupDevPageTemplate } from "./_page-template-dev.ts";
 import { ASSET_EXT_RE } from "../../utils/regex.ts";
 import { isViteRoute } from "./_middleware-route.ts";
-import { matchNitroRoute } from "../../routing/nitro.ts";
+import { matchFastNodeRoute } from "../../routing/fastnode.ts";
 
 // https://vite.dev/guide/api-environment-runtimes.html#modulerunner
 
@@ -35,11 +35,11 @@ const WORKERD_BUILTIN_RE = /^(?:cloudflare|workerd):/;
 
 export type FetchHandler = (req: Request) => Promise<Response>;
 
-type NitroDevRequest = IncomingMessage & {
-  _nitroHandled?: boolean;
-  _nitroAssetCheck?: boolean;
-  _nitroDevRoute?: boolean;
-  _nitroURL?: string;
+type FastNodeDevRequest = IncomingMessage & {
+  _fastNodeHandled?: boolean;
+  _fastNodeAssetCheck?: boolean;
+  _fastNodeDevRoute?: boolean;
+  _fastNodeURL?: string;
 };
 
 export interface DevServer extends RunnerRPCHooks {
@@ -152,7 +152,7 @@ function _defineFetchableDevEnvironment({
       this.#onInit?.();
       this.devServer.sendMessage({
         type: "custom",
-        event: "nitro:vite-env",
+        event: "fastnode:vite-env",
         data: { name: this.name, entry: this.#entry },
       });
     }
@@ -167,9 +167,9 @@ function _defineFetchableDevEnvironment({
 
 // ---- Vite Dev Server Integration ----
 
-export async function configureViteDevServer(ctx: NitroPluginContext, server: ViteDevServer) {
-  const nitro = ctx.nitro!;
-  const nitroEnv = server.environments.nitro as FetchableDevEnvironment;
+export async function configureViteDevServer(ctx: FastNodePluginContext, server: ViteDevServer) {
+  const fastnode = ctx.fastnode!;
+  const fastNodeEnv = server.environments.fastnode as FetchableDevEnvironment;
 
   const viteBase = server.config.base || "/";
 
@@ -179,38 +179,38 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
   const reloadSignal = new DevReloadSignal();
   ctx.devApp!.reloadSignal = reloadSignal;
 
-  // `nitro.routing.hasRoute`: dev app routes too, never what Vite serves itself
-  nitro._devHasRoute = (method, url) =>
+  // `fastnode.routing.hasRoute`: dev app routes too, never what Vite serves itself
+  fastnode._devHasRoute = (method, url) =>
     !isViteRoute(server, url) &&
-    (matchNitroRoute(nitro, method, url).explicit || ctx.devApp!.hasRoute(method, url));
+    (matchFastNodeRoute(fastnode, method, url).explicit || ctx.devApp!.hasRoute(method, url));
 
   // Page template, compiled into the renderer template module
-  const pageTemplate = setupDevPageTemplate(ctx, server, nitroEnv);
+  const pageTemplate = setupDevPageTemplate(ctx, server, fastNodeEnv);
 
-  nitroEnv.onClose = () => {
+  fastNodeEnv.onClose = () => {
     reloadSignal.close();
     pageTemplate.close();
   };
 
-  // Restart with nitro.config changes
-  const nitroConfigFile = nitro.options._c12.configFile;
-  if (nitroConfigFile) {
-    server.config.configFileDependencies.push(nitroConfigFile);
+  // Restart with fastnode.config changes
+  const fastNodeConfigFile = fastnode.options._c12.configFile;
+  if (fastNodeConfigFile) {
+    server.config.configFileDependencies.push(fastNodeConfigFile);
   }
 
   // Websocket (`httpServer` is null in middleware mode, the parent server handles upgrades)
   // In workerd, routes can accept upgrades without crossws (e.g. with a Durable Object)
   const websocket =
-    (nitro.options.features.websocket ?? nitro.options.experimental.websocket) ||
+    (fastnode.options.features.websocket ?? fastnode.options.experimental.websocket) ||
     _isWorkerdRunner(ctx);
-  const wsProxy = Object.values(nitro.options.devProxy).some(
+  const wsProxy = Object.values(fastnode.options.devProxy).some(
     (opts) => typeof opts === "object" && opts.ws
   );
   if (websocket || wsProxy) {
     const viteHmrBase = _getViteHmrBase(server);
     server.httpServer?.on("upgrade", (req, socket, head) => {
       // Vite HMR WebSocket connection. Other `vite-*` upgrades (e.g. the HMR socket of a proxied
-      // upstream Vite on another path) are never claimed by Vite and must reach Nitro.
+      // upstream Vite on another path) are never claimed by Vite and must reach FastNode.
       if (viteHmrBase && _isViteHmrUpgrade(req, viteHmrBase)) {
         return;
       }
@@ -218,18 +218,18 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
         return;
       }
       if (websocket) {
-        nitroEnv.devServer.upgrade?.({ node: { req, socket, head } });
+        fastNodeEnv.devServer.upgrade?.({ node: { req, socket, head } });
       }
     });
   }
 
   // Rebuild on scan dir changes
   const reload = debounce(async () => {
-    await rescanHandlers(nitro, nitroEnv);
-    nitroEnv.hot.send({ type: "full-reload" });
+    await rescanHandlers(fastnode, fastNodeEnv);
+    fastNodeEnv.hot.send({ type: "full-reload" });
     ctx.devApp?.reloadSignal.bump();
   });
-  watchScanDirs(nitro, server, () => reload());
+  watchScanDirs(fastnode, server, () => reload());
 
   // Vite only installs a `SIGTERM` handler, so Ctrl+C (`SIGINT`) tears the process down before
   // any `close` hook runs and leaves the dev worker (and its resources) behind (#4586). In
@@ -243,36 +243,36 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
       }
     };
     process.once("SIGINT", onSigint);
-    nitro.hooks.hook("close", () => {
+    fastnode.hooks.hook("close", () => {
       process.off("SIGINT", onSigint);
     });
   }
 
-  // Point CLI commands (`nitro fetch`) to this dev server
+  // Point CLI commands (`fastnode fetch`) to this dev server
   server.httpServer?.once("listening", () => {
     const url = _getListenURL(server);
     if (url) {
-      writeDevBuildInfo(nitro, { url }).catch((error) => {
-        nitro.logger.warn(
+      writeDevBuildInfo(fastnode, { url }).catch((error) => {
+        fastnode.logger.warn(
           `Failed to write dev build info: ${error instanceof Error ? error.message : String(error)}`
         );
       });
     }
   });
 
-  const nitroDevMiddleware = async (
-    nodeReq: NitroDevRequest,
+  const fastNodeDevMiddleware = async (
+    nodeReq: FastNodeDevRequest,
     nodeRes: ServerResponse,
     next: (error?: unknown) => void
   ) => {
     // Skip for vite internal requests or if already handled
-    if (!nodeReq.url || nodeReq._nitroHandled || isViteRoute(server, nodeReq.url)) {
+    if (!nodeReq.url || nodeReq._fastNodeHandled || isViteRoute(server, nodeReq.url)) {
       return next();
     }
-    nodeReq._nitroHandled = true;
+    nodeReq._fastNodeHandled = true;
 
     const viteURL = nodeReq.url;
-    nodeReq.url = withBase(nodeReq._nitroURL || nodeReq.url, nitro.options.baseURL || "/");
+    nodeReq.url = withBase(nodeReq._fastNodeURL || nodeReq.url, fastnode.options.baseURL || "/");
     try {
       // Create web API compat request
       const req = new NodeRequest({ req: nodeReq, res: nodeRes });
@@ -282,13 +282,13 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
       if (nodeRes.writableEnded || nodeRes.headersSent) {
         return;
       }
-      if (devAppRes.status !== 404 || nodeReq._nitroDevRoute) {
+      if (devAppRes.status !== 404 || nodeReq._fastNodeDevRoute) {
         return await sendNodeResponse(nodeRes, devAppRes);
       }
 
-      // Dispatch the request to the nitro environment
+      // Dispatch the request to the fastnode environment
       await pageTemplate.sync(req);
-      const envRes = await nitroEnv.dispatchFetch(req);
+      const envRes = await fastNodeEnv.dispatchFetch(req);
       if (nodeRes.writableEnded || nodeRes.headersSent) {
         return;
       }
@@ -299,7 +299,7 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
       // (#4252, TanStack/router#7403), and `text/plain` is the bridge default for bare string
       // returns.
       if (
-        nodeReq._nitroAssetCheck &&
+        nodeReq._fastNodeAssetCheck &&
         envRes.ok &&
         /^text\/html\b/i.test(envRes.headers.get("content-type") || "")
       ) {
@@ -307,12 +307,12 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
         return next();
       }
       // The dev worker reloads lazily, so the page checks that it renders again before reloading.
-      // Nitro routes are served outside the Vite `base`.
+      // FastNode routes are served outside the Vite `base`.
       return await sendNodeResponse(
         nodeRes,
         withDevErrorRecovery(req, envRes, {
           signal: ctx.devApp!.reloadSignal,
-          base: nitro.options.baseURL,
+          base: fastnode.options.baseURL,
           poll: true,
         })
       );
@@ -327,25 +327,25 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
   // Only a scanned user route file catch-all is transparent; the SSR renderer, a custom server
   // entry and `routes:`/`handlers:` registrations are opaque (see .agents/vite-dev.md §2).
   const isOpaqueHandler = (h?: { handler?: string }) =>
-    !!h?.handler && !nitro.scannedHandlers.some((s) => s.handler === h.handler);
+    !!h?.handler && !fastnode.scannedHandlers.some((s) => s.handler === h.handler);
 
   // Handle server routes first to avoid conflicts with static assets served by Vite from the root
   // https://github.com/vitejs/vite/pull/20866
-  const nitroDevMiddlewarePre = (
-    req: NitroDevRequest,
+  const fastNodeDevMiddlewarePre = (
+    req: FastNodeDevRequest,
     res: ServerResponse,
     next: (error?: unknown) => void
   ) => {
     // Vite's base middleware strips `base` from `req.url` before the post middleware runs.
-    req._nitroURL = req.url;
+    req._fastNodeURL = req.url;
 
-    // Vite-internal prefixes (/@vite/client, /__vue-router/auto-routes, ...) are never Nitro's.
+    // Vite-internal prefixes (/@vite/client, /__vue-router/auto-routes, ...) are never FastNode's.
     if (/^\/(?:__|@)/.test(withoutBase(req.url!, viteBase))) {
       return next();
     }
 
-    const { handlers: matchedHandlers, explicit } = matchNitroRoute(
-      nitro,
+    const { handlers: matchedHandlers, explicit } = matchFastNodeRoute(
+      fastnode,
       req.method || "",
       req.url!
     );
@@ -353,19 +353,19 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
     // An explicit user route is a deterministic match and always wins, regardless of how the
     // browser tags the request (#4108, #4241, #4252, #4270) — no heuristic may override it.
     if (explicit) {
-      return nitroDevMiddleware(req, res, next);
+      return fastNodeDevMiddleware(req, res, next);
     }
 
     // Explicit dev app routes (dev handlers, dev proxies and public asset dirs without
     // fallthrough) are explicit too; their response (even a 404) is final, since falling through
-    // to the Nitro env would let the SSR catch-all answer an asset load (#4234).
+    // to the FastNode env would let the SSR catch-all answer an asset load (#4234).
     if (ctx.devApp!.hasRoute(req.method || "", req.url!)) {
-      req._nitroDevRoute = true;
-      return nitroDevMiddleware(req, res, next);
+      req._fastNodeDevRoute = true;
+      return fastNodeDevMiddleware(req, res, next);
     }
 
     // Otherwise the request is unmatched or matched only by the SSR catch-all `/**` — genuinely
-    // ambiguous between a page navigation (-> Nitro) and an asset load (-> Vite). A wrong guess
+    // ambiguous between a page navigation (-> FastNode) and an asset load (-> Vite). A wrong guess
     // here only affects the catch-all fallback, never an explicit route.
     res.setHeader("vary", "sec-fetch-dest, accept");
     const fetchDest = req.headers["sec-fetch-dest"];
@@ -382,7 +382,7 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
     // request-time marker: `fetch()` sends no usable `Sec-Fetch-Dest` and the extension can be
     // anything, so the only disambiguation left is that Vite's `serveStaticMiddleware` can
     // serve it as a real file under the project root. Mirrors its skip rules (`.html` files
-    // are left for Nitro) — #4230.
+    // are left for FastNode) — #4230.
     const isAssetByFile = () => {
       const urlPath = req.url!.split(/[?#]/, 1)[0];
       // Vite only serves root files under its base; outside it, the probe would only leak existence.
@@ -425,32 +425,32 @@ export async function configureViteDevServer(ctx: NitroPluginContext, server: Vi
           // never does — so it stays authoritative for extensions left out of `ASSET_EXT_RE` (#4433).
           /[?&]import(?:[&=]|$)/.test(req.url!) || isAssetByExt || isAssetByFile());
 
-    // Non-asset requests go to Nitro: the catch-all (`matchedHandlers` are all catch-all here,
+    // Non-asset requests go to FastNode: the catch-all (`matchedHandlers` are all catch-all here,
     // since explicit routes already returned) renders them, and bare (extensionless) unmatched
-    // URLs default to Nitro as page navigations.
+    // URLs default to FastNode as page navigations.
     if (!isAsset && (matchedHandlers.length > 0 || !ext)) {
-      return nitroDevMiddleware(req, res, next);
+      return fastNodeDevMiddleware(req, res, next);
     }
 
     if (isAsset) {
       // Opaque catch-alls (the SSR renderer, a custom server entry, config-registered `/**`)
-      // route requests Nitro cannot see in `nitro.routing.routes` (#4252, #4531), so an
+      // route requests FastNode cannot see in `fastnode.routing.routes` (#4252, #4531), so an
       // asset-tagged miss from Vite must still be dispatched — the response content-type then
-      // decides (`_nitroAssetCheck`).
-      // A user-file root catch-all is transparent: Nitro sees everything it can handle, so
+      // decides (`_fastNodeAssetCheck`).
+      // A user-file root catch-all is transparent: FastNode sees everything it can handle, so
       // Vite stays the definitive asset handler and a Vite miss must not fall back into it.
       if (matchedHandlers.every(isOpaqueHandler)) {
-        req._nitroAssetCheck = true;
+        req._fastNodeAssetCheck = true;
       } else {
-        req._nitroHandled = true;
+        req._fastNodeHandled = true;
       }
     }
     next();
   };
-  server.middlewares.use(nitroDevMiddlewarePre);
+  server.middlewares.use(fastNodeDevMiddlewarePre);
 
   return () => {
-    server.middlewares.use(nitroDevMiddleware);
+    server.middlewares.use(fastNodeDevMiddleware);
   };
 }
 

@@ -5,7 +5,7 @@ import { join } from "pathe";
 import { afterAll, beforeAll, describe, expect, it, test } from "vitest";
 
 const { createServer, createBuilder, version } = (await import(
-  process.env.NITRO_VITE_PKG || "vite"
+  process.env.FASTNODE_VITE_PKG || "vite"
 )) as typeof import("vite");
 
 const rootDir = fileURLToPath(new URL("./ssr-outlet-fixture", import.meta.url));

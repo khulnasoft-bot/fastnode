@@ -24,8 +24,8 @@ describe("preview", () => {
   let rootDir: string;
 
   beforeEach(async () => {
-    rootDir = await mkdtemp(join(tmpdir(), "nitro-preview-"));
-    await writeFile(join(rootDir, "nitro.config.mjs"), "export default {};");
+    rootDir = await mkdtemp(join(tmpdir(), "fastnode-preview-"));
+    await writeFile(join(rootDir, "fastnode.config.mjs"), "export default {};");
     vi.spyOn(consola, "box").mockImplementation(() => {});
   });
 
@@ -38,8 +38,8 @@ describe("preview", () => {
   async function writeBuild(date: Date) {
     await mkdir(join(rootDir, ".output"), { recursive: true });
     await writeFile(
-      join(rootDir, ".output/nitro.json"),
-      JSON.stringify({ date: date.toJSON(), preset: "node-server", versions: { nitro: "3" } })
+      join(rootDir, ".output/fastnode.json"),
+      JSON.stringify({ date: date.toJSON(), preset: "node-server", versions: { fastnode: "3" } })
     );
   }
 
@@ -71,7 +71,9 @@ describe("preview", () => {
     const warn = vi.spyOn(consola, "warn").mockImplementation(() => {});
     const preview = await startPreview({ rootDir });
     await preview.close();
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining("`nitro.config.mjs` changed after"));
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("`fastnode.config.mjs` changed after")
+    );
   });
 
   it("does not warn for a build newer than the config", async () => {
@@ -87,11 +89,11 @@ describe("preview", () => {
     async () => {
       await mkdir(join(rootDir, ".output/server"), { recursive: true });
       await writeFile(
-        join(rootDir, ".output/nitro.json"),
+        join(rootDir, ".output/fastnode.json"),
         JSON.stringify({
           date: new Date(Date.now() + 60_000).toJSON(),
           preset: "bun",
-          versions: { nitro: "3" },
+          versions: { fastnode: "3" },
           serverEntry: "server/index.mjs",
           commands: { preview: "bun run ./server/index.mjs" },
         })
@@ -126,11 +128,11 @@ describe("preview", () => {
       await symlink("../wrangler/bin/wrangler.mjs", join(rootDir, "node_modules/.bin/wrangler"));
       await mkdir(join(rootDir, ".output"), { recursive: true });
       await writeFile(
-        join(rootDir, ".output/nitro.json"),
+        join(rootDir, ".output/fastnode.json"),
         JSON.stringify({
           date: new Date(Date.now() + 60_000).toJSON(),
           preset: "cloudflare-module",
-          versions: { nitro: "3" },
+          versions: { fastnode: "3" },
           commands: { preview: "npx wrangler --cwd ./ dev" },
         })
       );

@@ -1,5 +1,5 @@
-import { defineRouteMeta } from "nitro";
-import { defineHandler } from "nitro/h3";
+import { defineRouteMeta } from "fastnode";
+import { defineHandler } from "fastnode/h3";
 
 defineRouteMeta({
   openAPI: {

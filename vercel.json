@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "docs": {
+      "root": "docs"
+    },
+    "playground": {
+      "root": "playground",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/playground",
+      "destination": {
+        "service": "playground"
+      }
+    },
+    {
+      "source": "/playground/(.*)",
+      "destination": {
+        "service": "playground"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "docs"
+      }
+    }
+  ]
+}
